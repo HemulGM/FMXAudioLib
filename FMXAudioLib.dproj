@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{D7E01713-60B5-4970-9BA1-10C938554073}</ProjectGuid>
+        <ProjectVersion>20.4</ProjectVersion>
+        <FrameworkType>None</FrameworkType>
+        <Base>True</Base>
+        <MainSource>FMXAudioLib.dpk</MainSource>
+        <AppType>Package</AppType>
+        <TargetedPlatforms>693395</TargetedPlatforms>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <ProjectName Condition="'$(ProjectName)'==''">FMXAudioLib</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Android' and '$(Base)'=='true') or '$(Base_Android)'!=''">
+        <Base_Android>true</Base_Android>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Android64' and '$(Base)'=='true') or '$(Base_Android64)'!=''">
+        <Base_Android64>true</Base_Android64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='iOSDevice64' and '$(Base)'=='true') or '$(Base_iOSDevice64)'!=''">
+        <Base_iOSDevice64>true</Base_iOSDevice64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='iOSSimARM64' and '$(Base)'=='true') or '$(Base_iOSSimARM64)'!=''">
+        <Base_iOSSimARM64>true</Base_iOSSimARM64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Linux64' and '$(Base)'=='true') or '$(Base_Linux64)'!=''">
+        <Base_Linux64>true</Base_Linux64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='OSX64' and '$(Base)'=='true') or '$(Base_OSX64)'!=''">
+        <Base_OSX64>true</Base_OSX64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='OSXARM64' and '$(Base)'=='true') or '$(Base_OSXARM64)'!=''">
+        <Base_OSXARM64>true</Base_OSXARM64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Base)'=='true') or '$(Base_Win64)'!=''">
+        <Base_Win64>true</Base_Win64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win32)'!=''">
+        <Cfg_1_Win32>true</Cfg_1_Win32>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win64)'!=''">
+        <Cfg_1_Win64>true</Cfg_1_Win64>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win32)'!=''">
+        <Cfg_2_Win32>true</Cfg_2_Win32>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win64)'!=''">
+        <Cfg_2_Win64>true</Cfg_2_Win64>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
+        <DCC_ExeOutput>.\$(Platform)\$(Config)</DCC_ExeOutput>
+        <DCC_UnitSearchPath>.\Source;.\Source\ui;Dependencies\PCMAudio;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
+        <SanitizedProjectName>FMXAudioLib</SanitizedProjectName>
+        <GenDll>true</GenDll>
+        <GenPackage>true</GenPackage>
+        <DCC_Description>Standalone Delphi audio runtime</DCC_Description>
+        <DCC_BplOutput>.\$(Platform)\$(Config)</DCC_BplOutput>
+        <DCC_DcpOutput>.\$(Platform)\$(Config)</DCC_DcpOutput>
+        <DCC_CBuilderOutput>None</DCC_CBuilderOutput>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win64)'!=''">
+        <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;$(DCC_Namespace)</DCC_Namespace>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+        <DCC_DebugInfoInExe>true</DCC_DebugInfoInExe>
+        <DCC_RemoteDebug>true</DCC_RemoteDebug>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
+        <DCC_RemoteDebug>false</DCC_RemoteDebug>
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Win32)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <ItemGroup>
+        <DCCReference Include="Source\FMXAudio.HLS.Model.pas" />
+        <DCCReference Include="Source\FMXAudio.HLS.Crypto.pas" />
+        <DCCReference Include="Source\FMXAudio.HLS.Cenc.pas" />
+
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="Source\FMXAudio.Sources.Network.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.OS.Windows.Taskbar.pas" />
+        <DCCReference Include="Source\FMXAudio.Network.pas" />
+        <DCCReference Include="Source\FMXAudio.Playlists.pas" />
+        <DCCReference Include="Source\FMXAudio.HLS.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.AudioBitReader.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.AudioCRC.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.AudioTypes.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.FLACBitReader.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.FLACFrameDecoder.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.FLACPredictor.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.FLACRiceCoder.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.FLACStreamDecoder.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.FLACTypes.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.OggPageReader.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.OggTypes.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.VorbisCodebook.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.VorbisDecoder.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.VorbisFloor.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.VorbisResidue.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.VorbisSetup.pas" />
+        <DCCReference Include="Source\FMXAudio.Codec.VorbisTypes.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.Compressed.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.ADTS.pas" />
+        <DCCReference Include="Source\FMXAudio.ASF.pas" />
+        <DCCReference Include="Source\FMXAudio.Streams.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.Standard.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.Tables.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.WMA.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.SBR.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.PS.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.SSR.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.LD.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.ER.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.USAC.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.USAC.LPC.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.USAC.LPD.pas" />
+        <DCCReference Include="Source\FMXAudio.AAC.Tables.pas" />
+        <DCCReference Include="Source\FMXAudio.Audio.PCM.pas" />
+        <DCCReference Include="Source\FMXAudio.Bitstream.pas" />
+        <DCCReference Include="Source\FMXAudio.Engine.pas" />
+        <DCCReference Include="Source\FMXAudio.MP4.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.Celt.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.CeltBands.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.CeltMath.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.CeltTables.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.EntDec.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.Silk.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.SilkMath.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.SilkTables.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.Stream.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Core.Types.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.Packet.pas" />
+        <DCCReference Include="Source\FMXAudio.Opus.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Android.AudioTrack.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Apple.AudioQueue.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Backend.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Factory.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Linux.Alsa.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Null.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Windows.MMSystem.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.MP4.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.PCM.pas" />
+        <DCCReference Include="Source\FMXAudio.Transform.pas" />
+        <DCCReference Include="Source\FMXAudio.Types.pas" />
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <DCCReference Include="Source\FMXAudio.MP3.BitStream.pas" />
+        <DCCReference Include="Source\FMXAudio.MP3.Frame.pas" />
+        <DCCReference Include="Source\FMXAudio.MP3.Huffman.pas" />
+        <DCCReference Include="Source\FMXAudio.MP3.Layer3.pas" />
+        <DCCReference Include="Source\FMXAudio.MP3.ScaleFactors.pas" />
+        <DCCReference Include="Source\FMXAudio.MP3.Types.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.MP3.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.WAV.pas" />
+        <DCCReference Include="Source\FMXAudio.Player.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.OS.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.OS.Windows.Identity.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.Artwork.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.OS.Android.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.OS.Windows.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.OS.Windows.WinRT.pas" />
+        <DCCReference Include="Source\ui\FMXAudio.UI.Player.pas" />
+        <DCCReference Include="Source\FMXAudio.Ogg.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.Convert.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.Ogg.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.OggOpus.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.OggPCM.pas" />
+        <DCCReference Include="Source\FMXAudio.Sources.OggSpeex.pas" />
+        <DCCReference Include="Source\FMXAudio.Speex.pas" />
+        <DCCReference Include="Source\FMXAudio.Speex.Tables.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.Lossless.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.Packet.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.Pro.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.ProTables.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.Voice.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.VoiceFilter.pas" />
+        <DCCReference Include="Source\FMXAudio.WMA.VoiceTables.pas" />
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Package</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">FMXAudioLib.dpk</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">True</Platform>
+                <Platform value="Android">True</Platform>
+                <Platform value="Android64">True</Platform>
+                <Platform value="OSX64">True</Platform>
+                <Platform value="OSXARM64">True</Platform>
+                <Platform value="iOSDevice64">True</Platform>
+                <Platform value="iOSSimARM64">True</Platform>
+                <Platform value="Linux64">True</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')" />
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')" />
+    <Import Project="$(MSBuildProjectName).deployproj" Condition="Exists('$(MSBuildProjectName).deployproj')" />
+</Project>

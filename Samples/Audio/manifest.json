@@ -1,0 +1,338 @@
+[
+  {
+    "file": "wav/sample-audio-10s-8khz-mono.wav",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-10s-8khz-mono.wav",
+    "sha256": "4caad26d37fc072173182b0b38b6f8f5d93701f94d3592408100bda443131e4b",
+    "bytes": 80180,
+    "metadata": {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-10s-8khz-mono.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-10s-8khz-mono.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 80180,
+      "label": "10s \u2022 8-bit 8 kHz mono (telephony)",
+      "sha256": "4caad26d37fc072173182b0b38b6f8f5d93701f94d3592408100bda443131e4b",
+      "meta": {
+        "duration": 10.0,
+        "bitrateKbps": 64,
+        "sampleRate": 8000,
+        "channels": 1,
+        "codec": "pcm_u8"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/wav"
+  },
+  {
+    "file": "wav/sample-audio-3s-16bit-44khz.wav",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "145915951cd6203592ce1a456a586e653ad239c7edeb370aab2ccf99661b8abd",
+    "bytes": 529380,
+    "metadata": {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-3s-16bit-44khz.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-3s-16bit-44khz.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 529380,
+      "label": "3s \u2022 16-bit 44.1 kHz",
+      "sha256": "145915951cd6203592ce1a456a586e653ad239c7edeb370aab2ccf99661b8abd",
+      "meta": {
+        "duration": 3.0,
+        "bitrateKbps": 1411,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "pcm_s16le"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/wav"
+  },
+  {
+    "file": "mp3/sample-audio-15s-mono-64kbps.mp3",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-15s-mono-64kbps.mp3",
+    "sha256": "5777ab41edf3d9327d59e6d868c3d5c40543f2115e64f9c05abcb8c825e2c04c",
+    "bytes": 120743,
+    "metadata": {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-15s-mono-64kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-15s-mono-64kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 120743,
+      "label": "15s \u2022 64 kbps mono",
+      "sha256": "5777ab41edf3d9327d59e6d868c3d5c40543f2115e64f9c05abcb8c825e2c04c",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 64,
+        "sampleRate": 44100,
+        "channels": 1,
+        "codec": "mp3"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/mp3"
+  },
+  {
+    "file": "mp3/sample-audio-15s-128kbps.mp3",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-15s-128kbps.mp3",
+    "sha256": "414a857680104e085d6e37091cdb8b8d99c32e9b1192e9165eaf8aecb49b30ce",
+    "bytes": 241324,
+    "metadata": {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-15s-128kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-15s-128kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 241324,
+      "label": "15s \u2022 128 kbps",
+      "sha256": "414a857680104e085d6e37091cdb8b8d99c32e9b1192e9165eaf8aecb49b30ce",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "mp3"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/mp3"
+  },
+  {
+    "file": "ogg/sample-audio-15s.ogg",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/ogg/sample-audio-15s.ogg",
+    "sha256": "2884a9543e41a121f80c5b7c1030f992e45db7b6d22a2236b867e5f007f95ddc",
+    "bytes": 83142,
+    "metadata": {
+      "category": "audio",
+      "format": "ogg",
+      "path": "audio/ogg/sample-audio-15s.ogg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/ogg/sample-audio-15s.ogg",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/ogg",
+      "bytes": 83142,
+      "label": "15s \u2022 Vorbis q5",
+      "sha256": "2884a9543e41a121f80c5b7c1030f992e45db7b6d22a2236b867e5f007f95ddc",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 44,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "vorbis"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/ogg"
+  },
+  {
+    "file": "ogg/sample-audio-60s.ogg",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/ogg/sample-audio-60s.ogg",
+    "sha256": "7c0505d8af95ca1fe6b04926372742328b2604711f8f34fcbf0cfdaca9834385",
+    "bytes": 323401,
+    "metadata": {
+      "category": "audio",
+      "format": "ogg",
+      "path": "audio/ogg/sample-audio-60s.ogg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/ogg/sample-audio-60s.ogg",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/ogg",
+      "bytes": 323401,
+      "label": "60s \u2022 Vorbis q5",
+      "sha256": "7c0505d8af95ca1fe6b04926372742328b2604711f8f34fcbf0cfdaca9834385",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 43,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "vorbis"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/ogg"
+  },
+  {
+    "file": "wma/sample-audio-15s.wma",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/wma/sample-audio-15s.wma",
+    "sha256": "8a38c8c05cf514f7e04e52580235a3ca482db196b72995aa411d1f7d85a40a95",
+    "bytes": 260090,
+    "metadata": {
+      "category": "audio",
+      "format": "wma",
+      "path": "audio/wma/sample-audio-15s.wma",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wma/sample-audio-15s.wma",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wma",
+      "bytes": 260090,
+      "label": "15s \u2022 WMA 128 kbps",
+      "sha256": "8a38c8c05cf514f7e04e52580235a3ca482db196b72995aa411d1f7d85a40a95",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 138,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "wmav2"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/wma"
+  },
+  {
+    "file": "wma/sample-audio-60s.wma",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/wma/sample-audio-60s.wma",
+    "sha256": "d47806f41bee2599c7799792d33b87bfac53a508beca90823bcd9e8639c66e6a",
+    "bytes": 1034490,
+    "metadata": {
+      "category": "audio",
+      "format": "wma",
+      "path": "audio/wma/sample-audio-60s.wma",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wma/sample-audio-60s.wma",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wma",
+      "bytes": 1034490,
+      "label": "60s \u2022 WMA 128 kbps",
+      "sha256": "d47806f41bee2599c7799792d33b87bfac53a508beca90823bcd9e8639c66e6a",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 137,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "wmav2"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/wma"
+  },
+  {
+    "file": "aac/sample-audio-15s-128kbps.aac",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/aac/sample-audio-15s-128kbps.aac",
+    "sha256": "05b5ab37486861c17ae0fbf183378a23cee559812f4934b7031cfd2c5a3f51fd",
+    "bytes": 247025,
+    "metadata": {
+      "category": "audio",
+      "format": "aac",
+      "path": "audio/aac/sample-audio-15s-128kbps.aac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/aac/sample-audio-15s-128kbps.aac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/aac",
+      "bytes": 247025,
+      "label": "15s \u2022 ADTS 128 kbps",
+      "sha256": "05b5ab37486861c17ae0fbf183378a23cee559812f4934b7031cfd2c5a3f51fd",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 131,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/aac"
+  },
+  {
+    "file": "aac/sample-audio-60s-128kbps.aac",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/aac/sample-audio-60s-128kbps.aac",
+    "sha256": "1f58abb4a59d3f2e9524aae9fffbb1e4da9c077cc8f432b86de5db8743dd4e67",
+    "bytes": 988671,
+    "metadata": {
+      "category": "audio",
+      "format": "aac",
+      "path": "audio/aac/sample-audio-60s-128kbps.aac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/aac/sample-audio-60s-128kbps.aac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/aac",
+      "bytes": 988671,
+      "label": "60s \u2022 ADTS 128 kbps",
+      "sha256": "1f58abb4a59d3f2e9524aae9fffbb1e4da9c077cc8f432b86de5db8743dd4e67",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 131,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/aac"
+  },
+  {
+    "file": "flac/sample-audio-10s.flac",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/flac/sample-audio-10s.flac",
+    "sha256": "da2ce48b3bf13f72494acefdfe0caa3861e8501fb02d3ec488ad862b2ccd98ab",
+    "bytes": 347853,
+    "metadata": {
+      "category": "audio",
+      "format": "flac",
+      "path": "audio/flac/sample-audio-10s.flac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/flac/sample-audio-10s.flac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/flac",
+      "bytes": 347853,
+      "label": "10s \u2022 lossless",
+      "sha256": "da2ce48b3bf13f72494acefdfe0caa3861e8501fb02d3ec488ad862b2ccd98ab",
+      "meta": {
+        "duration": 10.0,
+        "bitrateKbps": 278,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "flac"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/flac"
+  },
+  {
+    "file": "flac/sample-audio-30s.flac",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/flac/sample-audio-30s.flac",
+    "sha256": "b178031bf62815347df84d903cc87a33f1294af3d40acdefdcf3a144649f7625",
+    "bytes": 1055733,
+    "metadata": {
+      "category": "audio",
+      "format": "flac",
+      "path": "audio/flac/sample-audio-30s.flac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/flac/sample-audio-30s.flac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/flac",
+      "bytes": 1055733,
+      "label": "30s \u2022 lossless",
+      "sha256": "b178031bf62815347df84d903cc87a33f1294af3d40acdefdcf3a144649f7625",
+      "meta": {
+        "duration": 30.0,
+        "bitrateKbps": 281,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "flac"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/flac"
+  },
+  {
+    "file": "m4a/sample-audio-15s-128kbps.m4a",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/m4a/sample-audio-15s-128kbps.m4a",
+    "sha256": "bb9002bd9727e6b8eb761b37634a55f457f0fbe3fcbbf0a34982b2a228d2a815",
+    "bytes": 246037,
+    "metadata": {
+      "category": "audio",
+      "format": "m4a",
+      "path": "audio/m4a/sample-audio-15s-128kbps.m4a",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/m4a/sample-audio-15s-128kbps.m4a",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/m4a",
+      "bytes": 246037,
+      "label": "15s \u2022 AAC 128 kbps",
+      "sha256": "bb9002bd9727e6b8eb761b37634a55f457f0fbe3fcbbf0a34982b2a228d2a815",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 131,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/m4a"
+  },
+  {
+    "file": "m4a/sample-audio-60s-192kbps.m4a",
+    "url": "https://pnb-freetoolsforweb.s3.us-east-2.amazonaws.com/samples/audio/m4a/sample-audio-60s-192kbps.m4a",
+    "sha256": "a0f02f14309e7026370384391291906fa926ade72ce2405c33b0a467d629ad8f",
+    "bytes": 1460801,
+    "metadata": {
+      "category": "audio",
+      "format": "m4a",
+      "path": "audio/m4a/sample-audio-60s-192kbps.m4a",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/m4a/sample-audio-60s-192kbps.m4a",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/m4a",
+      "bytes": 1460801,
+      "label": "60s \u2022 AAC 192 kbps",
+      "sha256": "a0f02f14309e7026370384391291906fa926ade72ce2405c33b0a467d629ad8f",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 194,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    "source_page": "https://freetoolsforweb.com/sample-files/audio/m4a"
+  }
+]

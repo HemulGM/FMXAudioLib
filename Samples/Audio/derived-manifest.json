@@ -1,0 +1,44 @@
+[
+  {
+    "file": "ogg/sample-libopus-48000.ogg",
+    "derived_from": "wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "f6eb188ee916561ff20cc11740c1fb4477bee5c6fde3ca0decd958d7b5148383",
+    "bytes": 50472,
+    "license": "same as FreeToolsForWeb source sample; see manifest.json"
+  },
+  {
+    "file": "ogg/sample-libspeex-16000.ogg",
+    "derived_from": "wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "3e87569be1ddbdac21cb28b9555b72284fa42284a97829a50256a681b513e265",
+    "bytes": 11220,
+    "license": "same as FreeToolsForWeb source sample; see manifest.json"
+  },
+  {
+    "file": "ogg/sample-libspeex-32000.ogg",
+    "derived_from": "wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "03ffe9b41d9412cdcd2e015b7cd95ef299cab5c776742c75ec794d61fbd0c57c",
+    "bytes": 11895,
+    "license": "same as FreeToolsForWeb source sample; see manifest.json"
+  },
+  {
+    "file": "ogg/sample-libspeex-8000.ogg",
+    "derived_from": "wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "070e52da88f318835ea724a6b40b2c64a47e07ccc26286a246dec34f0cf5b7f5",
+    "bytes": 6383,
+    "license": "same as FreeToolsForWeb source sample; see manifest.json"
+  },
+  {
+    "file": "ogg/sample-pcm-draft1-planar.ogg",
+    "derived_from": "wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "cd133215d1a40aae11c74a659b16eb4e90cf056a2e56b28303a0a1bb30f24ca8",
+    "bytes": 538563,
+    "license": "same as FreeToolsForWeb source sample; see manifest.json"
+  },
+  {
+    "file": "ogg/sample-pcm-draft2-s16.ogg",
+    "derived_from": "wav/sample-audio-3s-16bit-44khz.wav",
+    "sha256": "ea519239e1de47984446c107612f6242b4ccdca1fdb2a73fda40cf6ca6a3cf34",
+    "bytes": 538611,
+    "license": "same as FreeToolsForWeb source sample; see manifest.json"
+  }
+]

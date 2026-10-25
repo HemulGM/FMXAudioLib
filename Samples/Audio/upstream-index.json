@@ -1,0 +1,3829 @@
+{
+  "source": "Pine & Birch",
+  "url": "https://www.pine-and-birch.com/sample-files",
+  "license": "Free for any use, including commercial. No attribution required.",
+  "licenseNote": "Fonts under fonts/ are SIL Open Font License 1.1; the licence text ships beside them under fonts/_license/.",
+  "generated": "2026-09-24",
+  "schemaVersion": 2,
+  "totalFiles": 244,
+  "totalBytes": 3019253684,
+  "countsByCategory": {
+    "archives": 20,
+    "audio": 26,
+    "data": 40,
+    "documents": 43,
+    "edge-cases": 21,
+    "fonts": 24,
+    "images": 40,
+    "videos": 30
+  },
+  "countsByFormat": {
+    "3gp": 2,
+    "7z": 2,
+    "_pack": 4,
+    "aac": 2,
+    "ai": 2,
+    "aiff": 2,
+    "avi": 2,
+    "avif": 2,
+    "bin": 7,
+    "bmp": 2,
+    "csv": 11,
+    "doc": 3,
+    "docx": 4,
+    "eps": 2,
+    "epub": 2,
+    "flac": 2,
+    "flv": 2,
+    "geojson": 1,
+    "gif": 3,
+    "gz": 1,
+    "heic": 2,
+    "html": 1,
+    "ico": 4,
+    "ics": 1,
+    "jpg": 5,
+    "json": 4,
+    "log": 2,
+    "m4a": 2,
+    "m4v": 1,
+    "md": 1,
+    "mkv": 3,
+    "mov": 3,
+    "mp3": 6,
+    "mp4": 10,
+    "mpeg": 2,
+    "obj": 1,
+    "odp": 2,
+    "ods": 2,
+    "odt": 2,
+    "ogg": 2,
+    "opus": 2,
+    "otf": 6,
+    "pack": 21,
+    "pdf": 7,
+    "png": 5,
+    "pptx": 3,
+    "psd": 2,
+    "rtf": 2,
+    "sql": 1,
+    "sqlite": 1,
+    "srt": 1,
+    "stl": 1,
+    "svg": 3,
+    "tar": 2,
+    "tar-bz2": 1,
+    "tar-gz": 3,
+    "tar-xz": 1,
+    "tiff": 3,
+    "toml": 1,
+    "tsv": 1,
+    "ttf": 6,
+    "txt": 6,
+    "vcf": 1,
+    "vtt": 1,
+    "wav": 5,
+    "webm": 3,
+    "webp": 4,
+    "wma": 2,
+    "wmv": 2,
+    "woff": 6,
+    "woff2": 6,
+    "xls": 3,
+    "xlsx": 4,
+    "xml": 3,
+    "yaml": 1,
+    "zip": 10
+  },
+  "files": [
+    {
+      "category": "archives",
+      "format": "7z",
+      "path": "archives/7z/sample-archive-small.7z",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/7z/sample-archive-small.7z",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/7z",
+      "bytes": 740624,
+      "label": "10 files \u2022 LZMA2",
+      "sha256": "0cf4c30d2d604f64e364f4a974d5e7df83dd6d4d484aa596a6973a71c83e0e24",
+      "meta": {
+        "entries": 10,
+        "compression": "lzma2"
+      }
+    },
+    {
+      "category": "archives",
+      "format": "7z",
+      "path": "archives/7z/sample-archive-medium.7z",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/7z/sample-archive-medium.7z",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/7z",
+      "bytes": 2418831,
+      "label": "7 files \u2022 LZMA2",
+      "sha256": "6dde0809281072a463b245955a4cf7b25aba1b59b07e1c5651714ab39ed667e6",
+      "meta": {
+        "entries": 7,
+        "compression": "lzma2"
+      }
+    },
+    {
+      "category": "archives",
+      "format": "gz",
+      "path": "archives/gz/sample-data-10000-rows.csv.gz",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/gz/sample-data-10000-rows.csv.gz",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/gz",
+      "bytes": 110330,
+      "label": "gzip of sample-data-10000-rows.csv",
+      "sha256": "6211d3e3052bcc9ec6924afb21767efc7e8e66ca20ef26af7ab651f1f9eeedca",
+      "meta": {
+        "original": "sample-data-10000-rows.csv",
+        "originalBytes": 1002023
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar",
+      "path": "archives/tar/sample-archive-small.tar",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar/sample-archive-small.tar",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar",
+      "bytes": 819200,
+      "label": "10 files",
+      "sha256": "ad8fa01e34fbf8ea6d1e29e30fa9bcf8d0d893cbce564203ee438f607026cbd6",
+      "meta": {
+        "entries": 10
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar",
+      "path": "archives/tar/sample-archive-medium.tar",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar/sample-archive-medium.tar",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar",
+      "bytes": 3010560,
+      "label": "7 files",
+      "sha256": "76738dc19b5bfa2876a7a2e05f9eb113e77df3dbf21a7e4d93cc4626f297b8e6",
+      "meta": {
+        "entries": 7
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar-bz2",
+      "path": "archives/tar-bz2/sample-archive-small.tar.bz2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar-bz2/sample-archive-small.tar.bz2",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar-bz2",
+      "bytes": 758933,
+      "label": "10 files",
+      "sha256": "86b4932ead476cba66b3bd9f59e0d25efb7fa35d29d4f16d8d384543eb10bb81",
+      "meta": {
+        "entries": 10
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar-gz",
+      "path": "archives/tar-gz/sample-archive-small.tar.gz",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar-gz/sample-archive-small.tar.gz",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar-gz",
+      "bytes": 745060,
+      "label": "10 files",
+      "sha256": "a73a212a5c329fbbd322773aef0314e180b54eafe4de1522a2d1062131e198df",
+      "meta": {
+        "entries": 10
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar-gz",
+      "path": "archives/tar-gz/sample-archive-medium.tar.gz",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar-gz/sample-archive-medium.tar.gz",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar-gz",
+      "bytes": 2853488,
+      "label": "7 files",
+      "sha256": "1b5fd8b82617f1e30153006ec3b11a796fef95d720ed152b1de65cc80ca50e52",
+      "meta": {
+        "entries": 7
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar-gz",
+      "path": "archives/tar-gz/sample-archive-large.tar.gz",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar-gz/sample-archive-large.tar.gz",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar-gz",
+      "bytes": 5760239,
+      "label": "18 files",
+      "sha256": "19e9a72d07920badf0ca05674cc01f08e2f431b9bb5028c463c1282e7352203e",
+      "meta": {
+        "entries": 18
+      }
+    },
+    {
+      "category": "archives",
+      "format": "tar-xz",
+      "path": "archives/tar-xz/sample-archive-small.tar.xz",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/tar-xz/sample-archive-small.tar.xz",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/tar-xz",
+      "bytes": 740464,
+      "label": "10 files",
+      "sha256": "79fc5da36c2a5fae30255ffd579564d18698fc371ad8af122cf04a7df2c14c40",
+      "meta": {
+        "entries": 10
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-empty.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-empty.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 22,
+      "label": "empty archive (0 entries)",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "meta": {
+        "entries": 0
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-nested.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-nested.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 1054,
+      "label": "nested: ZIPs inside a ZIP",
+      "sha256": "2542abce981168633c0a9e05fa169bc61ff5f2b14cf3baff020f5faf5f9e997d",
+      "meta": {
+        "entries": 3,
+        "nested": true
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-100-files.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-100-files.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 35459,
+      "label": "100 small text files",
+      "sha256": "86a8c141b178a76e7d0c6e7291750d1a2dfa08b417ec136e62445caafd4baf00",
+      "meta": {
+        "entries": 100
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-small.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-small.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 745525,
+      "label": "10 files \u2022 DEFLATE",
+      "sha256": "e07ace57fae7001e9701517d7a22c2d033b271c9f7cf55bfd319324a35d78001",
+      "meta": {
+        "entries": 10,
+        "compression": "deflate"
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-stored-uncompressed.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-stored-uncompressed.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 801052,
+      "label": "STORED (no compression) method",
+      "sha256": "a64e4283b4918be24b1d128356a882ea85ed3c6b3e603b7a5bfbd14c5e444b42",
+      "meta": {
+        "entries": 6,
+        "compression": "store"
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-medium.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-medium.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 2854421,
+      "label": "7 files \u2022 DEFLATE",
+      "sha256": "c53b263916caf16a6b72e680c7c6e2e372a03e712775ea9ad3612d722b330e83",
+      "meta": {
+        "entries": 7,
+        "compression": "deflate"
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-large.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-large.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 5762117,
+      "label": "18 files \u2022 DEFLATE",
+      "sha256": "b9475fed9dbb0fb50f9de4955ddfdc31fc1cce4e539271545a0e73a499f0c101",
+      "meta": {
+        "entries": 18,
+        "compression": "deflate"
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-50mb.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-50mb.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 48001968,
+      "label": "50 MB \u2022 stored (uncompressed) blocks",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-100mb.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-100mb.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 100003788,
+      "label": "100 MB \u2022 stored (uncompressed) blocks",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "archives",
+      "format": "zip",
+      "path": "archives/zip/sample-archive-500mb.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/archives/zip/sample-archive-500mb.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/archives/zip",
+      "bytes": 500017788,
+      "label": "500 MB \u2022 stored (uncompressed) blocks",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "audio",
+      "format": "_pack",
+      "path": "audio/audio-sample-pack.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/audio-sample-pack.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/audio",
+      "bytes": 1749783,
+      "label": "one small file of every audio format (9 files)",
+      "sha256": "3a2af8b53675d156cb1d9a39823b1773e1f86155234f696add1ff27836f6f771",
+      "meta": {
+        "entries": 9,
+        "contains": [
+          "audio/aac/sample-audio-15s-128kbps.aac",
+          "audio/aiff/sample-audio-3s.aiff",
+          "audio/flac/sample-audio-10s.flac",
+          "audio/m4a/sample-audio-15s-128kbps.m4a",
+          "audio/mp3/sample-audio-15s-mono-64kbps.mp3",
+          "audio/ogg/sample-audio-15s.ogg",
+          "audio/opus/sample-audio-15s-64kbps.opus",
+          "audio/wav/sample-audio-10s-8khz-mono.wav",
+          "audio/wma/sample-audio-15s.wma"
+        ]
+      }
+    },
+    {
+      "category": "audio",
+      "format": "aac",
+      "path": "audio/aac/sample-audio-15s-128kbps.aac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/aac/sample-audio-15s-128kbps.aac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/aac",
+      "bytes": 247025,
+      "label": "15s \u2022 ADTS 128 kbps",
+      "sha256": "05b5ab37486861c17ae0fbf183378a23cee559812f4934b7031cfd2c5a3f51fd",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 131,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "aac",
+      "path": "audio/aac/sample-audio-60s-128kbps.aac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/aac/sample-audio-60s-128kbps.aac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/aac",
+      "bytes": 988671,
+      "label": "60s \u2022 ADTS 128 kbps",
+      "sha256": "1f58abb4a59d3f2e9524aae9fffbb1e4da9c077cc8f432b86de5db8743dd4e67",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 131,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "aiff",
+      "path": "audio/aiff/sample-audio-3s.aiff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/aiff/sample-audio-3s.aiff",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/aiff",
+      "bytes": 529334,
+      "label": "3s \u2022 16-bit 44.1 kHz",
+      "sha256": "61970a89c75cd79f27cc3bd72ea9cc606ce9819a17b0d8cdc24a2af8e3a39932",
+      "meta": {
+        "duration": 3.0,
+        "bitrateKbps": 1411,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "pcm_s16be"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "aiff",
+      "path": "audio/aiff/sample-audio-10s.aiff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/aiff/sample-audio-10s.aiff",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/aiff",
+      "bytes": 1764134,
+      "label": "10s \u2022 16-bit 44.1 kHz",
+      "sha256": "c51a29aac41bf819ea300d384c1e8f19dcd63dc318f469190ee7c8d41029d574",
+      "meta": {
+        "duration": 10.0,
+        "bitrateKbps": 1411,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "pcm_s16be"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "flac",
+      "path": "audio/flac/sample-audio-10s.flac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/flac/sample-audio-10s.flac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/flac",
+      "bytes": 347853,
+      "label": "10s \u2022 lossless",
+      "sha256": "da2ce48b3bf13f72494acefdfe0caa3861e8501fb02d3ec488ad862b2ccd98ab",
+      "meta": {
+        "duration": 10.0,
+        "bitrateKbps": 278,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "flac"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "flac",
+      "path": "audio/flac/sample-audio-30s.flac",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/flac/sample-audio-30s.flac",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/flac",
+      "bytes": 1055733,
+      "label": "30s \u2022 lossless",
+      "sha256": "b178031bf62815347df84d903cc87a33f1294af3d40acdefdcf3a144649f7625",
+      "meta": {
+        "duration": 30.0,
+        "bitrateKbps": 281,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "flac"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "m4a",
+      "path": "audio/m4a/sample-audio-15s-128kbps.m4a",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/m4a/sample-audio-15s-128kbps.m4a",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/m4a",
+      "bytes": 246037,
+      "label": "15s \u2022 AAC 128 kbps",
+      "sha256": "bb9002bd9727e6b8eb761b37634a55f457f0fbe3fcbbf0a34982b2a228d2a815",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 131,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "m4a",
+      "path": "audio/m4a/sample-audio-60s-192kbps.m4a",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/m4a/sample-audio-60s-192kbps.m4a",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/m4a",
+      "bytes": 1460801,
+      "label": "60s \u2022 AAC 192 kbps",
+      "sha256": "a0f02f14309e7026370384391291906fa926ade72ce2405c33b0a467d629ad8f",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 194,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "aac"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-15s-mono-64kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-15s-mono-64kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 120743,
+      "label": "15s \u2022 64 kbps mono",
+      "sha256": "5777ab41edf3d9327d59e6d868c3d5c40543f2115e64f9c05abcb8c825e2c04c",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 64,
+        "sampleRate": 44100,
+        "channels": 1,
+        "codec": "mp3"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-15s-128kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-15s-128kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 241324,
+      "label": "15s \u2022 128 kbps",
+      "sha256": "414a857680104e085d6e37091cdb8b8d99c32e9b1192e9165eaf8aecb49b30ce",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "mp3"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-30s-vbr-v2.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-30s-vbr-v2.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 402483,
+      "label": "30s \u2022 VBR V2",
+      "sha256": "cfa7e5c4e369bd788454f6eaa28fb14fa914e7eac23ff852788ffd66797f99f5",
+      "meta": {
+        "duration": 30.0,
+        "bitrateKbps": 107,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "mp3"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-30s-192kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-30s-192kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 721768,
+      "label": "30s \u2022 192 kbps",
+      "sha256": "bd06c568432ce27edce4a3f916ddf0552d2f39e1cc6395a559b493720e9f1959",
+      "meta": {
+        "duration": 30.0,
+        "bitrateKbps": 192,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "mp3"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-60s-320kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-60s-320kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 2402382,
+      "label": "60s \u2022 320 kbps",
+      "sha256": "d54f218403448a930af80df1d5421e2b1c12b5fa0ef04c82e9db0de585404400",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 320,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "mp3"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "mp3",
+      "path": "audio/mp3/sample-audio-5min-128kbps.mp3",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/mp3/sample-audio-5min-128kbps.mp3",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/mp3",
+      "bytes": 4801259,
+      "label": "300s \u2022 128 kbps",
+      "sha256": "51a38c6568db7c5566cdee1dff8ae18337cdd850053655465e1fe674d0fcfb20",
+      "meta": {
+        "duration": 300.0,
+        "bitrateKbps": 128,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "mp3"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "ogg",
+      "path": "audio/ogg/sample-audio-15s.ogg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/ogg/sample-audio-15s.ogg",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/ogg",
+      "bytes": 83142,
+      "label": "15s \u2022 Vorbis q5",
+      "sha256": "2884a9543e41a121f80c5b7c1030f992e45db7b6d22a2236b867e5f007f95ddc",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 44,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "vorbis"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "ogg",
+      "path": "audio/ogg/sample-audio-60s.ogg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/ogg/sample-audio-60s.ogg",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/ogg",
+      "bytes": 323401,
+      "label": "60s \u2022 Vorbis q5",
+      "sha256": "7c0505d8af95ca1fe6b04926372742328b2604711f8f34fcbf0cfdaca9834385",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 43,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "vorbis"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "opus",
+      "path": "audio/opus/sample-audio-15s-64kbps.opus",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/opus/sample-audio-15s-64kbps.opus",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/opus",
+      "bytes": 181798,
+      "label": "15s \u2022 Opus 64 kbps",
+      "sha256": "3d5912484e19eb8ca18c909f9c331743bd2157827007beda0fd38bbf83c7dd97",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 96,
+        "sampleRate": 48000,
+        "channels": 2,
+        "codec": "opus"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "opus",
+      "path": "audio/opus/sample-audio-60s-96kbps.opus",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/opus/sample-audio-60s-96kbps.opus",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/opus",
+      "bytes": 1039703,
+      "label": "60s \u2022 Opus 96 kbps",
+      "sha256": "008e92283fad9556a282b4788206246941518ac537989214d0071ef874f060f6",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 138,
+        "sampleRate": 48000,
+        "channels": 2,
+        "codec": "opus"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-10s-8khz-mono.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-10s-8khz-mono.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 80180,
+      "label": "10s \u2022 8-bit 8 kHz mono (telephony)",
+      "sha256": "4caad26d37fc072173182b0b38b6f8f5d93701f94d3592408100bda443131e4b",
+      "meta": {
+        "duration": 10.0,
+        "bitrateKbps": 64,
+        "sampleRate": 8000,
+        "channels": 1,
+        "codec": "pcm_u8"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-3s-16bit-44khz.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-3s-16bit-44khz.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 529380,
+      "label": "3s \u2022 16-bit 44.1 kHz",
+      "sha256": "145915951cd6203592ce1a456a586e653ad239c7edeb370aab2ccf99661b8abd",
+      "meta": {
+        "duration": 3.0,
+        "bitrateKbps": 1411,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-5s-24bit-48khz.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-5s-24bit-48khz.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 1440204,
+      "label": "5s \u2022 24-bit 48 kHz",
+      "sha256": "c64507841f830f9c622c91ce382a04d769ceb1e5a4e9126563c1dfc544f45895",
+      "meta": {
+        "duration": 5.0,
+        "bitrateKbps": 2304,
+        "sampleRate": 48000,
+        "channels": 2,
+        "codec": "pcm_s24le"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-10s-16bit-44khz.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-10s-16bit-44khz.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 1764180,
+      "label": "10s \u2022 16-bit 44.1 kHz",
+      "sha256": "0ae2b584f33fe2237ef2762f06b98404ed7415018e49cd2f7e7f1cff31d95506",
+      "meta": {
+        "duration": 10.0,
+        "bitrateKbps": 1411,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wav",
+      "path": "audio/wav/sample-audio-30s-16bit-44khz.wav",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wav/sample-audio-30s-16bit-44khz.wav",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wav",
+      "bytes": 5292180,
+      "label": "30s \u2022 16-bit 44.1 kHz",
+      "sha256": "2361abbdabb4d7bc0d77980132b37f8a796c42df2afeeff3f8cc02a8038928e9",
+      "meta": {
+        "duration": 30.0,
+        "bitrateKbps": 1411,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "pcm_s16le"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wma",
+      "path": "audio/wma/sample-audio-15s.wma",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wma/sample-audio-15s.wma",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wma",
+      "bytes": 260090,
+      "label": "15s \u2022 WMA 128 kbps",
+      "sha256": "8a38c8c05cf514f7e04e52580235a3ca482db196b72995aa411d1f7d85a40a95",
+      "meta": {
+        "duration": 15.0,
+        "bitrateKbps": 138,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "wmav2"
+      }
+    },
+    {
+      "category": "audio",
+      "format": "wma",
+      "path": "audio/wma/sample-audio-60s.wma",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/audio/wma/sample-audio-60s.wma",
+      "page": "https://www.pine-and-birch.com/sample-files/audio/wma",
+      "bytes": 1034490,
+      "label": "60s \u2022 WMA 128 kbps",
+      "sha256": "d47806f41bee2599c7799792d33b87bfac53a508beca90823bcd9e8639c66e6a",
+      "meta": {
+        "duration": 60.0,
+        "bitrateKbps": 137,
+        "sampleRate": 44100,
+        "channels": 2,
+        "codec": "wmav2"
+      }
+    },
+    {
+      "category": "data",
+      "format": "_pack",
+      "path": "data/data-sample-pack.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/data-sample-pack.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/data",
+      "bytes": 201556,
+      "label": "one small file of every data format (17 files)",
+      "sha256": "7e611ed479f4903e426aa84296af77fe3dfd556f3e18bf097afabd0a2104d7a9",
+      "meta": {
+        "entries": 17,
+        "contains": [
+          "data/bin/sample-binary-100kb.bin",
+          "data/csv/sample-data-10-rows.csv",
+          "data/geojson/sample-toronto.geojson",
+          "data/ics/sample-calendar.ics",
+          "data/json/sample-data-small.json",
+          "data/log/sample-access-100kb.log",
+          "data/obj/sample-model-tree.obj",
+          "data/sql/sample-database.sql",
+          "data/sqlite/sample-database.sqlite",
+          "data/srt/sample-subtitles.srt",
+          "data/stl/sample-model-tree.stl",
+          "data/toml/sample-config.toml",
+          "data/tsv/sample-data-1000-rows.tsv",
+          "data/vcf/sample-contacts.vcf",
+          "data/vtt/sample-subtitles.vtt",
+          "data/xml/sample-data-small.xml",
+          "data/yaml/sample-config.yaml"
+        ]
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-100kb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-100kb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 100000,
+      "label": "100KB \u2022 incompressible random bytes",
+      "sha256": "842f1f7a4ca82187b31c00e7d4a36945621409771df84ff80a20978a78e21591",
+      "meta": {
+        "exactBytes": 100000
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-1mb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-1mb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 1000000,
+      "label": "1MB \u2022 incompressible random bytes",
+      "sha256": "48efdaa875b58184772fd7b33e90cc86d651638166fa30df4a885e053c6d4717",
+      "meta": {
+        "exactBytes": 1000000
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-10mb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-10mb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 10000000,
+      "label": "10 MB \u2022 incompressible random bytes",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "exactBytes": 10000000
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-50mb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-50mb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 50000000,
+      "label": "50 MB \u2022 incompressible random bytes",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "exactBytes": 50000000
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-100mb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-100mb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 100000000,
+      "label": "100 MB \u2022 incompressible random bytes",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "exactBytes": 100000000
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-500mb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-500mb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 500000000,
+      "label": "500 MB \u2022 incompressible random bytes",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "exactBytes": 500000000
+      }
+    },
+    {
+      "category": "data",
+      "format": "bin",
+      "path": "data/bin/sample-binary-1gb.bin",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/bin/sample-binary-1gb.bin",
+      "page": "https://www.pine-and-birch.com/sample-files/data/bin",
+      "bytes": 1000000000,
+      "label": "1 GB \u2022 incompressible random bytes",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "exactBytes": 1000000000
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-10-rows.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-10-rows.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 1090,
+      "label": "10 rows \u2022 10 columns",
+      "sha256": "429664b1a35a5602d35e1e2dfca03c782fc9fe2f108e77e9110e49e1fb0fe7ab",
+      "meta": {
+        "rows": 10,
+        "columns": 10,
+        "delimiter": ",",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-100-rows-no-header.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-100-rows-no-header.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 10035,
+      "label": "100 rows \u2022 no header row",
+      "sha256": "88ba51f03587902476af2db15999b191ba2070bb0c0df3c10b5a12cbd5299e4f",
+      "meta": {
+        "rows": 100,
+        "columns": 10,
+        "delimiter": ",",
+        "header": false
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-100-rows.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-100-rows.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 10116,
+      "label": "100 rows \u2022 10 columns",
+      "sha256": "0c30e79384a5424445caad126b6ddae13dad9c9f5612d00b16d0f7c802c66bf8",
+      "meta": {
+        "rows": 100,
+        "columns": 10,
+        "delimiter": ",",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-100-rows-semicolon.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-100-rows-semicolon.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 10116,
+      "label": "100 rows \u2022 semicolon-delimited (EU)",
+      "sha256": "2fdadeb6b3b1d92867c5da7586d74a36ad20a4a9aecda0acf032ba73be200fa3",
+      "meta": {
+        "rows": 100,
+        "columns": 10,
+        "delimiter": ";",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-100-rows-utf8-bom.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-100-rows-utf8-bom.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 10119,
+      "label": "100 rows \u2022 UTF-8 with BOM (Excel)",
+      "sha256": "c0e5b5caf7d4e3dfc6764819706eeef35e80e9189862f046dfe315f3f83712f3",
+      "meta": {
+        "rows": 100,
+        "columns": 10,
+        "delimiter": ",",
+        "header": true,
+        "bom": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-100-rows-quoted.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-100-rows-quoted.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 17434,
+      "label": "100 rows \u2022 every field quoted, embedded newlines and quotes",
+      "sha256": "2bd17ae757b8a6da04e0c70c9a2619bdf19e9a5f28e43280b6e557e8be8423f0",
+      "meta": {
+        "rows": 100,
+        "columns": 11,
+        "delimiter": ",",
+        "header": true,
+        "quoted": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-1000-rows.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-1000-rows.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 100338,
+      "label": "1,000 rows \u2022 10 columns",
+      "sha256": "134668f120d676b9f0b9db366167ff34aaf8c27b5849be11d4f297cddceb1a9e",
+      "meta": {
+        "rows": 1000,
+        "columns": 10,
+        "delimiter": ",",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-10000-rows.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-10000-rows.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 1002023,
+      "label": "10,000 rows \u2022 10 columns",
+      "sha256": "cc922ef831f5eb8c1d1f6a0289572bffd8f9df81a9e55280fccda4535a4cd3b5",
+      "meta": {
+        "rows": 10000,
+        "columns": 10,
+        "delimiter": ",",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-100000-rows.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-100000-rows.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 10006301,
+      "label": "100,000 rows \u2022 10 columns",
+      "sha256": "7c7ee64a95e70106a21d722c03e5c8c18603e0633055a7582817764f3ad5818d",
+      "meta": {
+        "rows": 100000,
+        "columns": 10,
+        "delimiter": ",",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-50mb.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-50mb.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 50000047,
+      "label": "~50 MB \u2022 11 columns",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "csv",
+      "path": "data/csv/sample-data-200mb.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/csv/sample-data-200mb.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/csv",
+      "bytes": 200000000,
+      "label": "~200 MB \u2022 11 columns",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "geojson",
+      "path": "data/geojson/sample-toronto.geojson",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/geojson/sample-toronto.geojson",
+      "page": "https://www.pine-and-birch.com/sample-files/data/geojson",
+      "bytes": 2832,
+      "label": "8 features \u2022 points, polygon, line",
+      "sha256": "3f4e1c88791d9c9f0a48f899dc72102a69dd31cca3f44c9a4d61a8c8afd13d9e",
+      "meta": {
+        "features": 8
+      }
+    },
+    {
+      "category": "data",
+      "format": "ics",
+      "path": "data/ics/sample-calendar.ics",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/ics/sample-calendar.ics",
+      "page": "https://www.pine-and-birch.com/sample-files/data/ics",
+      "bytes": 3063,
+      "label": "12 events \u2022 iCalendar",
+      "sha256": "1a1aac2fcf3d1ee0d00feb78cd547dd2b1e432d8b6aaecb30e32628d1db6dc5a",
+      "meta": {
+        "events": 12
+      }
+    },
+    {
+      "category": "data",
+      "format": "json",
+      "path": "data/json/sample-data-small.json",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/json/sample-data-small.json",
+      "page": "https://www.pine-and-birch.com/sample-files/data/json",
+      "bytes": 5674,
+      "label": "10 records \u2022 nested objects",
+      "sha256": "f4ea97d446b632610d7eaa3f6226656240552c71ac5d076501bdd8c461df3bbb",
+      "meta": {
+        "records": 10,
+        "pretty": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "json",
+      "path": "data/json/sample-data-1000-lines.jsonl",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/json/sample-data-1000-lines.jsonl",
+      "page": "https://www.pine-and-birch.com/sample-files/data/json",
+      "bytes": 234257,
+      "label": "1,000 records \u2022 JSON Lines (NDJSON)",
+      "sha256": "5ad31acb2cf2c327e20d71c0181bef219e23185d3a6cf770320b52594c07d2e8",
+      "meta": {
+        "records": 1000,
+        "jsonl": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "json",
+      "path": "data/json/sample-data-medium.json",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/json/sample-data-medium.json",
+      "page": "https://www.pine-and-birch.com/sample-files/data/json",
+      "bytes": 273918,
+      "label": "500 records \u2022 nested objects",
+      "sha256": "8b22cf5aa392e7ec3a0fbcf7a94aa415ac0288afbb46fa6671830f89d176e5ab",
+      "meta": {
+        "records": 500,
+        "pretty": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "json",
+      "path": "data/json/sample-data-large.json",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/json/sample-data-large.json",
+      "page": "https://www.pine-and-birch.com/sample-files/data/json",
+      "bytes": 2735919,
+      "label": "5,000 records \u2022 nested objects",
+      "sha256": "0d26dd31273e4b2c2c2440039904a2ba02c884a9fb9c5a4c03e30a4c980f4611",
+      "meta": {
+        "records": 5000,
+        "pretty": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "log",
+      "path": "data/log/sample-access-100kb.log",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/log/sample-access-100kb.log",
+      "page": "https://www.pine-and-birch.com/sample-files/data/log",
+      "bytes": 100071,
+      "label": "~100KB \u2022 601 lines \u2022 nginx combined format",
+      "sha256": "63a8c154ac57d145e12f82d9b87f1449324307df85c105486638b2def0507286",
+      "meta": {
+        "lines": 601
+      }
+    },
+    {
+      "category": "data",
+      "format": "log",
+      "path": "data/log/sample-access-1mb.log",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/log/sample-access-1mb.log",
+      "page": "https://www.pine-and-birch.com/sample-files/data/log",
+      "bytes": 1000081,
+      "label": "~1MB \u2022 5,843 lines \u2022 nginx combined format",
+      "sha256": "061f1c6f225f26b678db3beb2037d660c86cfe8544726d8d3b601dc84445c328",
+      "meta": {
+        "lines": 5843
+      }
+    },
+    {
+      "category": "data",
+      "format": "obj",
+      "path": "data/obj/sample-model-tree.obj",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/obj/sample-model-tree.obj",
+      "page": "https://www.pine-and-birch.com/sample-files/data/obj",
+      "bytes": 29559,
+      "label": "336 faces \u2022 Wavefront OBJ",
+      "sha256": "10b96f75450257a0c194edad37e96d871d7f1cadac2217b2ec2b0a95963316e8",
+      "meta": {
+        "faces": 336
+      }
+    },
+    {
+      "category": "data",
+      "format": "sql",
+      "path": "data/sql/sample-database.sql",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/sql/sample-database.sql",
+      "page": "https://www.pine-and-birch.com/sample-files/data/sql",
+      "bytes": 62135,
+      "label": "2 tables \u2022 500 inserts \u2022 example query",
+      "sha256": "9674d77e4a6dcdb19d2529acb8fafc7e16318aca540f39f5f87d09d4f763edb8",
+      "meta": {
+        "tables": 2,
+        "inserts": 512
+      }
+    },
+    {
+      "category": "data",
+      "format": "sqlite",
+      "path": "data/sqlite/sample-database.sqlite",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/sqlite/sample-database.sqlite",
+      "page": "https://www.pine-and-birch.com/sample-files/data/sqlite",
+      "bytes": 221184,
+      "label": "2 tables \u2022 2,000 orders \u2022 index + view",
+      "sha256": "d38fe33f16e7fd2089f8e0317a4c07ede253973306ca927bff90204a50b10e65",
+      "meta": {
+        "tables": 2,
+        "rows": 2012
+      }
+    },
+    {
+      "category": "data",
+      "format": "srt",
+      "path": "data/srt/sample-subtitles.srt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/srt/sample-subtitles.srt",
+      "page": "https://www.pine-and-birch.com/sample-files/data/srt",
+      "bytes": 341,
+      "label": "4 cues",
+      "sha256": "f5255d7bdbaf8d60db637ae655af4732aea2fdf9c51126cc9fc77bd629b83774",
+      "meta": {
+        "cues": 4
+      }
+    },
+    {
+      "category": "data",
+      "format": "stl",
+      "path": "data/stl/sample-model-tree.stl",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/stl/sample-model-tree.stl",
+      "page": "https://www.pine-and-birch.com/sample-files/data/stl",
+      "bytes": 51139,
+      "label": "336 facets \u2022 ASCII STL",
+      "sha256": "bee4d5c89b5a7137d13fdf11c5f61d6ba442f9476c83e1bd819db3a63596ec05",
+      "meta": {
+        "facets": 336
+      }
+    },
+    {
+      "category": "data",
+      "format": "toml",
+      "path": "data/toml/sample-config.toml",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/toml/sample-config.toml",
+      "page": "https://www.pine-and-birch.com/sample-files/data/toml",
+      "bytes": 378,
+      "label": "config with tables and arrays",
+      "sha256": "4096e10b9e9d92742755f9f3f4fdc72b9093860d9d280ad8888d87134fc8cf6e",
+      "meta": {}
+    },
+    {
+      "category": "data",
+      "format": "tsv",
+      "path": "data/tsv/sample-data-1000-rows.tsv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/tsv/sample-data-1000-rows.tsv",
+      "page": "https://www.pine-and-birch.com/sample-files/data/tsv",
+      "bytes": 100338,
+      "label": "1,000 rows \u2022 tab-separated",
+      "sha256": "0846af5623226d16981ecb182a434172efb2ec7ee955175d3b6029fc4c4a1d56",
+      "meta": {
+        "rows": 1000,
+        "columns": 10,
+        "delimiter": "\\t",
+        "header": true
+      }
+    },
+    {
+      "category": "data",
+      "format": "vcf",
+      "path": "data/vcf/sample-contacts.vcf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/vcf/sample-contacts.vcf",
+      "page": "https://www.pine-and-birch.com/sample-files/data/vcf",
+      "bytes": 2978,
+      "label": "12 contacts \u2022 vCard 3.0",
+      "sha256": "2258661632af4ffb4b50489414d62770512c9fe3148be0385277b5e17765a97a",
+      "meta": {
+        "contacts": 12
+      }
+    },
+    {
+      "category": "data",
+      "format": "vtt",
+      "path": "data/vtt/sample-subtitles.vtt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/vtt/sample-subtitles.vtt",
+      "page": "https://www.pine-and-birch.com/sample-files/data/vtt",
+      "bytes": 349,
+      "label": "4 cues",
+      "sha256": "71cad9745ab40842ae2a1b0d5a3cada01bc724b015be1cc9945525f4a82d9572",
+      "meta": {
+        "cues": 4
+      }
+    },
+    {
+      "category": "data",
+      "format": "xml",
+      "path": "data/xml/sample-data-small.xml",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/xml/sample-data-small.xml",
+      "page": "https://www.pine-and-birch.com/sample-files/data/xml",
+      "bytes": 3174,
+      "label": "10 records",
+      "sha256": "2ba5636b59b8abe31b492fb68893fdbd2aba6312c8d741d549159e7259882ff3",
+      "meta": {
+        "records": 10
+      }
+    },
+    {
+      "category": "data",
+      "format": "xml",
+      "path": "data/xml/sample-data-medium.xml",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/xml/sample-data-medium.xml",
+      "page": "https://www.pine-and-birch.com/sample-files/data/xml",
+      "bytes": 151502,
+      "label": "500 records",
+      "sha256": "9e1fc8e9dac2f419f9ac52bf16469bd2def82626cdd89c0729e039bb158052d6",
+      "meta": {
+        "records": 500
+      }
+    },
+    {
+      "category": "data",
+      "format": "xml",
+      "path": "data/xml/sample-data-large.xml",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/xml/sample-data-large.xml",
+      "page": "https://www.pine-and-birch.com/sample-files/data/xml",
+      "bytes": 1512054,
+      "label": "5,000 records",
+      "sha256": "1a398231d05133f1ce3675046a1a9b552d9b27047a2a86566ff59397f52f4702",
+      "meta": {
+        "records": 5000
+      }
+    },
+    {
+      "category": "data",
+      "format": "yaml",
+      "path": "data/yaml/sample-config.yaml",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/data/yaml/sample-config.yaml",
+      "page": "https://www.pine-and-birch.com/sample-files/data/yaml",
+      "bytes": 3380,
+      "label": "config + list of records",
+      "sha256": "6b9a1430589158960d0078cdce854a57af994905ac99a6958988237028c31329",
+      "meta": {}
+    },
+    {
+      "category": "documents",
+      "format": "_pack",
+      "path": "documents/documents-sample-pack.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/documents-sample-pack.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/documents",
+      "bytes": 109893,
+      "label": "one small file of every documents format (14 files)",
+      "sha256": "a91a16ea06d4f16f4124a8dc20784c6f6041a0bdf4964ee000b82ab6f39f578b",
+      "meta": {
+        "entries": 14,
+        "contains": [
+          "documents/doc/sample-document-small.doc",
+          "documents/docx/sample-document-small.docx",
+          "documents/epub/sample-ebook-3-chapters.epub",
+          "documents/html/sample-page.html",
+          "documents/md/sample-markdown.md",
+          "documents/odp/sample-presentation-3-slides.odp",
+          "documents/ods/sample-spreadsheet-100-rows.ods",
+          "documents/odt/sample-document-small.odt",
+          "documents/pdf/sample-document-a4-landscape.pdf",
+          "documents/pptx/sample-presentation-3-slides.pptx",
+          "documents/rtf/sample-document-small.rtf",
+          "documents/txt/sample-text-1kb.txt",
+          "documents/xls/sample-spreadsheet-100-rows.xls",
+          "documents/xlsx/sample-spreadsheet-100-rows.xlsx"
+        ]
+      }
+    },
+    {
+      "category": "documents",
+      "format": "doc",
+      "path": "documents/doc/sample-document-small.doc",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/doc/sample-document-small.doc",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/doc",
+      "bytes": 28160,
+      "label": "converted from small DOCX",
+      "sha256": "ff6731015c0d404c01a17f1dae5a8362fde618e829aa69d55e34732437a31a32",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "doc",
+      "path": "documents/doc/sample-document-medium.doc",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/doc/sample-document-medium.doc",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/doc",
+      "bytes": 36864,
+      "label": "converted from medium DOCX",
+      "sha256": "67456b7f1299a0b411264634d98826d72acc9aaf9b521a2bad2b88347e1cb44a",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "doc",
+      "path": "documents/doc/sample-document-large.doc",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/doc/sample-document-large.doc",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/doc",
+      "bytes": 67072,
+      "label": "converted from large DOCX",
+      "sha256": "0992eb0d79641248c1eb9a04f8c273882cebb13c6a074f5d67dfb617531c38cd",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "docx",
+      "path": "documents/docx/sample-document-small.docx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/docx/sample-document-small.docx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/docx",
+      "bytes": 38472,
+      "label": "1 section",
+      "sha256": "2919ce22cdb362d8f7fa13dd8da57814ec0faea49200db5a7300ce1901a983f9",
+      "meta": {
+        "sections": 1,
+        "images": 0
+      }
+    },
+    {
+      "category": "documents",
+      "format": "docx",
+      "path": "documents/docx/sample-document-medium.docx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/docx/sample-document-medium.docx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/docx",
+      "bytes": 176624,
+      "label": "3 sections \u2022 with images",
+      "sha256": "6577c408ca5e4931c159fa1a1c6c0f06839a69b0e4d574db4f252d3554894f06",
+      "meta": {
+        "sections": 3,
+        "images": 3
+      }
+    },
+    {
+      "category": "documents",
+      "format": "docx",
+      "path": "documents/docx/sample-document-large.docx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/docx/sample-document-large.docx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/docx",
+      "bytes": 177006,
+      "label": "10 sections \u2022 with images",
+      "sha256": "e15201bddd5fef91bab1c5dd6ba3e6fe807570ee74b29f21a92c0f17b34a9b62",
+      "meta": {
+        "sections": 10,
+        "images": 10
+      }
+    },
+    {
+      "category": "documents",
+      "format": "docx",
+      "path": "documents/docx/sample-document-xl.docx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/docx/sample-document-xl.docx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/docx",
+      "bytes": 177905,
+      "label": "30 sections \u2022 with images",
+      "sha256": "a90f54186677ee241aa3d3f2deeac3975205962e4f6a8f83954067a057c3b691",
+      "meta": {
+        "sections": 30,
+        "images": 30
+      }
+    },
+    {
+      "category": "documents",
+      "format": "epub",
+      "path": "documents/epub/sample-ebook-3-chapters.epub",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/epub/sample-ebook-3-chapters.epub",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/epub",
+      "bytes": 5886,
+      "label": "3 chapters",
+      "sha256": "fd43007530d283f5230542dd10d80c1ca1357c3d33bac72aa7c0a1c80b8166a8",
+      "meta": {
+        "chapters": 3
+      }
+    },
+    {
+      "category": "documents",
+      "format": "epub",
+      "path": "documents/epub/sample-ebook-12-chapters.epub",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/epub/sample-ebook-12-chapters.epub",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/epub",
+      "bytes": 18137,
+      "label": "12 chapters",
+      "sha256": "d5ce5125ca26cc64c39b705396ac0a35f60593e53da0922978930ad420ec7a55",
+      "meta": {
+        "chapters": 12
+      }
+    },
+    {
+      "category": "documents",
+      "format": "html",
+      "path": "documents/html/sample-page.html",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/html/sample-page.html",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/html",
+      "bytes": 3624,
+      "label": "HTML5 page with table and form",
+      "sha256": "302b7f0b3f441ea2c56a47dd2233a01f7cf12ce2785d75908a3a22173f750fa5",
+      "meta": {}
+    },
+    {
+      "category": "documents",
+      "format": "md",
+      "path": "documents/md/sample-markdown.md",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/md/sample-markdown.md",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/md",
+      "bytes": 2716,
+      "label": "headings, lists, table, code block",
+      "sha256": "6f6fafc13225a5521231c32df4da6119304b61fa06c0c997e2dbcba766134091",
+      "meta": {}
+    },
+    {
+      "category": "documents",
+      "format": "odp",
+      "path": "documents/odp/sample-presentation-3-slides.odp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/odp/sample-presentation-3-slides.odp",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/odp",
+      "bytes": 2203,
+      "label": "3 slides",
+      "sha256": "9b7a77517006e629138a9206f97c986ff853c89af498a5519333a1f72d23915a",
+      "meta": {
+        "slides": 3
+      }
+    },
+    {
+      "category": "documents",
+      "format": "odp",
+      "path": "documents/odp/sample-presentation-10-slides.odp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/odp/sample-presentation-10-slides.odp",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/odp",
+      "bytes": 2294,
+      "label": "10 slides",
+      "sha256": "da0f7c1fd6feb44526c68576367e28a198603a3a19b84620d47a8fe6aad7134e",
+      "meta": {
+        "slides": 10
+      }
+    },
+    {
+      "category": "documents",
+      "format": "ods",
+      "path": "documents/ods/sample-spreadsheet-100-rows.ods",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/ods/sample-spreadsheet-100-rows.ods",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/ods",
+      "bytes": 4827,
+      "label": "100 rows",
+      "sha256": "4757406b219e8fe3e954de35152e9dc148daadcf04b8c8d63fdf9a4b3e66e021",
+      "meta": {
+        "rows": 100,
+        "sheets": 1
+      }
+    },
+    {
+      "category": "documents",
+      "format": "ods",
+      "path": "documents/ods/sample-spreadsheet-1000-rows.ods",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/ods/sample-spreadsheet-1000-rows.ods",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/ods",
+      "bytes": 28835,
+      "label": "1,000 rows",
+      "sha256": "7d274654573a1716401f93e034224f0cecda83a64fb5303dae9bc33bf836b0f4",
+      "meta": {
+        "rows": 1000,
+        "sheets": 1
+      }
+    },
+    {
+      "category": "documents",
+      "format": "odt",
+      "path": "documents/odt/sample-document-small.odt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/odt/sample-document-small.odt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/odt",
+      "bytes": 4166,
+      "label": "converted from small DOCX",
+      "sha256": "dc2a961dbc9b622439e15e5310cad43e13e04b2772f4dd7d168a7bc83974d97a",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "odt",
+      "path": "documents/odt/sample-document-medium.odt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/odt/sample-document-medium.odt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/odt",
+      "bytes": 4279,
+      "label": "converted from medium DOCX",
+      "sha256": "79c3f0a6a3fba594a5c25a2ed97c73062a68bb248c5673835790ebb4c8a9f916",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-document-a4-landscape.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-document-a4-landscape.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 2368,
+      "label": "1 page \u2022 A4 landscape",
+      "sha256": "63712d2ce98f4431e0e811b31ed72ebe3c03b4106a0b30e595a233c10457c4b7",
+      "meta": {
+        "pages": 1,
+        "pageSize": "A4",
+        "orientation": "landscape"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-document-1-page.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-document-1-page.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 4354,
+      "label": "1 page",
+      "sha256": "c7f7a7d25ad704e809236f26525b169d8a006a43c06044e4c75b41d5994cffa9",
+      "meta": {
+        "pages": 1,
+        "images": 0,
+        "pageSize": "Letter"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-form-fillable.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-form-fillable.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 11237,
+      "label": "1 page \u2022 fillable AcroForm (text, checkbox, dropdown)",
+      "sha256": "61ba45bea975dfc56b46586eac0bb77255930dac7680781ff4eaf8ed01636da5",
+      "meta": {
+        "pages": 1,
+        "pageSize": "Letter",
+        "form": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-document-5-pages.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-document-5-pages.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 547966,
+      "label": "5 pages",
+      "sha256": "28e4098aa45d8f00ddf53c30df52cb6d2c792a7e89b8b19af3890f09eb9b6ca4",
+      "meta": {
+        "pages": 5,
+        "images": 3,
+        "pageSize": "Letter"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-document-password-protected.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-document-password-protected.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 549303,
+      "label": "5 pages \u2022 password: test (AES-256)",
+      "sha256": "7637e682cd58d0b53759af8bb10be43593135880cd847141d43592e60ecd7cd2",
+      "meta": {
+        "pages": 5,
+        "password": "test",
+        "encrypted": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-document-20-pages.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-document-20-pages.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 586529,
+      "label": "20 pages",
+      "sha256": "c6b461bbeb18deeb616d41d2a2ac952868a2cacad41f12def7179a28d358a1c9",
+      "meta": {
+        "pages": 20,
+        "images": 20,
+        "pageSize": "Letter"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pdf",
+      "path": "documents/pdf/sample-document-60-pages.pdf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pdf/sample-document-60-pages.pdf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pdf",
+      "bytes": 670340,
+      "label": "60 pages",
+      "sha256": "df68d2ae45b54ab0ff38f9ee2ac53f30570690b85107686e1b353d1cb0952156",
+      "meta": {
+        "pages": 60,
+        "images": 30,
+        "pageSize": "Letter"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pptx",
+      "path": "documents/pptx/sample-presentation-3-slides.pptx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pptx/sample-presentation-3-slides.pptx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pptx",
+      "bytes": 36018,
+      "label": "3 slides",
+      "sha256": "011101d0ec040b2b845ee19c5500c3cc24e38505445502b97ae912cdcf15db9f",
+      "meta": {
+        "slides": 3,
+        "images": 0,
+        "notes": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pptx",
+      "path": "documents/pptx/sample-presentation-10-slides.pptx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pptx/sample-presentation-10-slides.pptx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pptx",
+      "bytes": 188157,
+      "label": "10 slides \u2022 with images",
+      "sha256": "c08dfc1c87c7ef28aabc719084b2dc63e3dc101155c65642112a60de01f89e9c",
+      "meta": {
+        "slides": 10,
+        "images": 5,
+        "notes": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "pptx",
+      "path": "documents/pptx/sample-presentation-30-slides.pptx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/pptx/sample-presentation-30-slides.pptx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/pptx",
+      "bytes": 229369,
+      "label": "30 slides \u2022 with images",
+      "sha256": "d82fd05eb8a3ec26357c4d044deec6ef160faf2e913ba1f79c6a047174252498",
+      "meta": {
+        "slides": 30,
+        "images": 15,
+        "notes": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "rtf",
+      "path": "documents/rtf/sample-document-small.rtf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/rtf/sample-document-small.rtf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/rtf",
+      "bytes": 18291,
+      "label": "converted from small DOCX",
+      "sha256": "d2ea178b267d7d7743105bc6796acb766c77f4e71443cba0e770fbaff89175dd",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "rtf",
+      "path": "documents/rtf/sample-document-medium.rtf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/rtf/sample-document-medium.rtf",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/rtf",
+      "bytes": 22840,
+      "label": "converted from medium DOCX",
+      "sha256": "0278a262447f4982709a4fe46b048e2f26b0759f4d3a9e7878f32b107ba85515",
+      "meta": {
+        "source": "docx"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "txt",
+      "path": "documents/txt/sample-text-1kb.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/txt/sample-text-1kb.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/txt",
+      "bytes": 1244,
+      "label": "~1KB \u2022 UTF-8 \u2022 4 paragraphs",
+      "sha256": "70a334f6730c6cb62d389784a64098a6ce54c19a954cad3510e9299dd30b6182",
+      "meta": {
+        "paragraphs": 4,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "txt",
+      "path": "documents/txt/sample-text-10kb.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/txt/sample-text-10kb.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/txt",
+      "bytes": 10281,
+      "label": "~10KB \u2022 UTF-8 \u2022 37 paragraphs",
+      "sha256": "baf14a3f873f956ad8204f54ff8bfe86a954b1b08359705b5b02fc5af48e1226",
+      "meta": {
+        "paragraphs": 37,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "txt",
+      "path": "documents/txt/sample-text-100kb.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/txt/sample-text-100kb.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/txt",
+      "bytes": 100212,
+      "label": "~100KB \u2022 UTF-8 \u2022 363 paragraphs",
+      "sha256": "9ef6df9d4e787b68e00c136a7b0a5b98f35c1f272e250bf9b7270691eea58e44",
+      "meta": {
+        "paragraphs": 363,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "txt",
+      "path": "documents/txt/sample-text-1mb.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/txt/sample-text-1mb.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/txt",
+      "bytes": 1000118,
+      "label": "~1MB \u2022 UTF-8 \u2022 3614 paragraphs",
+      "sha256": "21be6b43c295f8948a475d9cfdfb18c443ced4817ef42ab7587f2e86d41f544b",
+      "meta": {
+        "paragraphs": 3614,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "category": "documents",
+      "format": "txt",
+      "path": "documents/txt/sample-text-10mb.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/txt/sample-text-10mb.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/txt",
+      "bytes": 10000000,
+      "label": "~10 MB \u2022 UTF-8 prose",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "txt",
+      "path": "documents/txt/sample-text-100mb.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/txt/sample-text-100mb.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/txt",
+      "bytes": 100000000,
+      "label": "~100 MB \u2022 UTF-8 prose",
+      "sha256": null,
+      "meta": {
+        "large": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xls",
+      "path": "documents/xls/sample-spreadsheet-100-rows.xls",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xls/sample-spreadsheet-100-rows.xls",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xls",
+      "bytes": 22016,
+      "label": "100 rows",
+      "sha256": "af580ca8aabec556349bc00542da4d5efe696492733e0dd661d2c7d3c7b6f688",
+      "meta": {
+        "rows": 100,
+        "sheets": 1
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xls",
+      "path": "documents/xls/sample-spreadsheet-1000-rows.xls",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xls/sample-spreadsheet-1000-rows.xls",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xls",
+      "bytes": 170496,
+      "label": "1,000 rows",
+      "sha256": "acc37ffa5762cc6622fe524b8531b595984c3e3b0b9341cd2c348b86a44d85ec",
+      "meta": {
+        "rows": 1000,
+        "sheets": 1
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xls",
+      "path": "documents/xls/sample-spreadsheet-10000-rows.xls",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xls/sample-spreadsheet-10000-rows.xls",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xls",
+      "bytes": 1603072,
+      "label": "10,000 rows",
+      "sha256": "2651668e878ac13dd8f05ebaf165b4e6fa3dd0030cdf3028f2e106a881d3f12c",
+      "meta": {
+        "rows": 10000,
+        "sheets": 1
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xlsx",
+      "path": "documents/xlsx/sample-spreadsheet-100-rows.xlsx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xlsx/sample-spreadsheet-100-rows.xlsx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xlsx",
+      "bytes": 12083,
+      "label": "100 rows \u2022 2 sheets",
+      "sha256": "690e25e928ee109fe8c619af63c2019d2f4f346759a8364d65ec650e492646b2",
+      "meta": {
+        "rows": 100,
+        "sheets": 2,
+        "formulas": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xlsx",
+      "path": "documents/xlsx/sample-spreadsheet-1000-rows.xlsx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xlsx/sample-spreadsheet-1000-rows.xlsx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xlsx",
+      "bytes": 59807,
+      "label": "1,000 rows \u2022 2 sheets",
+      "sha256": "4c29c7997f45f580e7709e98857780a3cbb8ed5d8b365779a87a3b16ca2aaec7",
+      "meta": {
+        "rows": 1000,
+        "sheets": 2,
+        "formulas": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xlsx",
+      "path": "documents/xlsx/sample-spreadsheet-5000-rows.xlsx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xlsx/sample-spreadsheet-5000-rows.xlsx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xlsx",
+      "bytes": 271503,
+      "label": "5,000 rows \u2022 2 sheets",
+      "sha256": "a3e2ea99927aa64dc068f2ba010f1c3ebd30da7b4592ef9402f6cad84014cc4a",
+      "meta": {
+        "rows": 5000,
+        "sheets": 2,
+        "formulas": true
+      }
+    },
+    {
+      "category": "documents",
+      "format": "xlsx",
+      "path": "documents/xlsx/sample-spreadsheet-25000-rows.xlsx",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/documents/xlsx/sample-spreadsheet-25000-rows.xlsx",
+      "page": "https://www.pine-and-birch.com/sample-files/documents/xlsx",
+      "bytes": 1330914,
+      "label": "25,000 rows \u2022 2 sheets",
+      "sha256": "d53e72b2b630ec82c9a74660e1f79c83fb5d33a53b8030117d58f08becb167ab",
+      "meta": {
+        "rows": 25000,
+        "sheets": 2,
+        "formulas": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/zero-byte.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/zero-byte.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 0,
+      "label": "0 bytes \u2022 completely empty file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/one-byte.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/one-byte.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 1,
+      "label": "1 byte \u2022 smallest non-empty file",
+      "sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/empty-archive.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/empty-archive.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 22,
+      "label": "Valid ZIP with zero entries",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/no-trailing-newline.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/no-trailing-newline.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 48,
+      "label": "Does not end with a newline",
+      "sha256": "95cddf93691a9a64465e9e285122d31263b94c342793a0de115e515afe47858b",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/mixed-line-endings.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/mixed-line-endings.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 107,
+      "label": "LF, CRLF and CR in one file",
+      "sha256": "9c16e4c42a1833201aec138fd7fc3cbc644af445a24527190c049a95a0b17d11",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/malformed.json",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/malformed.json",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 136,
+      "label": "Trailing comma, unquoted key, unclosed brace",
+      "sha256": "8b276b4b2cb685eaf6d9dfd49106ab224b70db17e098a089c407c278dc98ef61",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/a-file-with-a-very-long-name-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/a-file-with-a-very-long-name-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 167,
+      "label": "200-character filename",
+      "sha256": "f741ebd91f5dd8f12f1d06cb007cc2302a5804f1bf1aca238eea700fb17dd217",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/bom-crlf-quoted.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/bom-crlf-quoted.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 180,
+      "label": "UTF-8 BOM \u2022 CRLF \u2022 quoted commas and newlines",
+      "sha256": "40beeffdf4320e634d5436da10b739ab002ddbc988077ee58a0693d28709829d",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/formula-injection.csv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/formula-injection.csv",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 189,
+      "label": "Defanged spreadsheet formula payloads",
+      "sha256": "6a03fbac205a6c4cbd1a15ff6ac3facdfb147e95f257dff7ef1237ada7923ce7",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/\u6587\u4ef6\u540d-with spaces-\ud83c\udf32.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/%E6%96%87%E4%BB%B6%E5%90%8D-with%20spaces-%F0%9F%8C%B2.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 194,
+      "label": "Non-ASCII, spaces and emoji in the name",
+      "sha256": "883e468bf859b696f41504d6d0a599c63b8ae3618fe600d84d69a7fd9d25cab7",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/encrypted-password-test.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/encrypted-password-test.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 292,
+      "label": "ZipCrypto encrypted \u2022 password: test",
+      "sha256": "c4b68e88799febfa660721b3ac027e7e0635133afe637f4e0e22fa8e7e7ec195",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/actually-html.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/actually-html.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 335,
+      "label": "HTML document with a .jpg extension",
+      "sha256": "aa087be2caf152c2d24c4da2bfdcbc495b1d5c658f514ea6ce97f44613f2f6f7",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/unicode-torture.txt",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/unicode-torture.txt",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 565,
+      "label": "Emoji, RTL, combining marks, zero-width",
+      "sha256": "83a3f2f4f13914d3b105bbe75e39d6cdf0d46e077f6c0476bf35d2e10b1599a0",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/truncated.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/truncated.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 603,
+      "label": "JPEG cut off at 60% \u2014 no EOI marker",
+      "sha256": "8e6f9de08a8bc30362c1437826c9a27165a0dadbc247acfc9a9d9f504fbf143c",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/exif-gps-orientation.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/exif-gps-orientation.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 1387,
+      "label": "EXIF GPS (Toronto) + Orientation 6",
+      "sha256": "6ac8d747ac6730809042d706ffc5f0b14afb3bebcadc9967d110ed0df6e80530",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/truncated.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/truncated.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 2670,
+      "label": "Central directory cut off",
+      "sha256": "af4a96477f1b1d68e66e158a4ff5eeea984dfb3efb5410aabf6ada5ad18f3910",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/deeply-nested.json",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/deeply-nested.json",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 3175,
+      "label": "512 levels deep \u2022 valid but extreme",
+      "sha256": "6f0a8c895d0018b342e3d578cf80b4c7496e8feef5a5f5b87aa2ade566a4ef01",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/truncated.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/truncated.png",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 4407,
+      "label": "Valid PNG header, cut off mid-IDAT",
+      "sha256": "3acaa3c590b6f57feb71389e7707025c2a4e2ddddf4c8f7f93a582c48841b2c4",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/corrupt-crc.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/corrupt-crc.png",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 8815,
+      "label": "Full length, valid header, bad IDAT CRC",
+      "sha256": "7eb80e11aa924f55798173ceb23fc0df1a0cbd0ffa2984491b70a88d0db8667b",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/actually-a-png.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/actually-a-png.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 8815,
+      "label": "Real PNG with a .jpg extension",
+      "sha256": "bc92210e06b645b7d857db28111b5ad3f6ff1b88815e7f6b8cb69be0d95b2fa3",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "edge-cases",
+      "format": "pack",
+      "path": "edge-cases/pack/many-entries-10000.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/edge-cases/pack/many-entries-10000.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/edge-cases",
+      "bytes": 1569149,
+      "label": "10,000 entries \u2022 not a zip bomb",
+      "sha256": "b1e6acefe8dc8f030294ac2794ef34eb9c2bdff519e4157e69d3ce2e38190b90",
+      "meta": {
+        "edgeCase": true
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "otf",
+      "path": "fonts/otf/sample-font-roboto-mono-regular.otf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/otf/sample-font-roboto-mono-regular.otf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/otf",
+      "bytes": 193880,
+      "label": "Roboto Mono Regular \u2022 monospace \u00b7 400",
+      "sha256": "45e2b097c451f0b9a8379412574982cb3d961496a463964f7dc1e0c65a7f31ea",
+      "meta": {
+        "family": "Roboto Mono Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "otf",
+      "path": "fonts/otf/sample-font-open-sans-regular.otf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/otf/sample-font-open-sans-regular.otf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/otf",
+      "bytes": 195060,
+      "label": "Open Sans Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "ec1283dc35ac0997ead7a03dd392f01c2da22a744d11a1d7409e9d0d5d8d6afe",
+      "meta": {
+        "family": "Open Sans Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "otf",
+      "path": "fonts/otf/sample-font-lora-regular.otf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/otf/sample-font-lora-regular.otf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/otf",
+      "bytes": 215640,
+      "label": "Lora Regular \u2022 serif \u00b7 400",
+      "sha256": "78129fe1f31cf9f70912c7180a8e036e628d84362a2d1c482de4af0199edb4bf",
+      "meta": {
+        "family": "Lora Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "otf",
+      "path": "fonts/otf/sample-font-roboto-regular.otf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/otf/sample-font-roboto-regular.otf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/otf",
+      "bytes": 230800,
+      "label": "Roboto Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "7427e2cd63fc7b8a2537126ed90837c84ffc8cf9dd83f31a77aed4bd09d67936",
+      "meta": {
+        "family": "Roboto Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "otf",
+      "path": "fonts/otf/sample-font-roboto-bold.otf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/otf/sample-font-roboto-bold.otf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/otf",
+      "bytes": 231268,
+      "label": "Roboto Bold \u2022 sans-serif \u00b7 700",
+      "sha256": "289ad3084977e5a49cc4681f6c22baa790a12dde1f2cfbe4153e7904c366b9f2",
+      "meta": {
+        "family": "Roboto Bold",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "otf",
+      "path": "fonts/otf/sample-font-inter-regular.otf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/otf/sample-font-inter-regular.otf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/otf",
+      "bytes": 521256,
+      "label": "Inter Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "d2112efdeefcfb9ea6a9603e1e67579f09b95183893f8f22f57f96ccaf65f001",
+      "meta": {
+        "family": "Inter Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "ttf",
+      "path": "fonts/ttf/sample-font-roboto-mono-regular.ttf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/ttf/sample-font-roboto-mono-regular.ttf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/ttf",
+      "bytes": 88032,
+      "label": "Roboto Mono Regular \u2022 monospace \u00b7 400",
+      "sha256": "5ec867a9089a0acc2eaa96bcdd07a4f0f1f38db977b0d177e445993f8661e2b6",
+      "meta": {
+        "family": "Roboto Mono Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "ttf",
+      "path": "fonts/ttf/sample-font-open-sans-regular.ttf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/ttf/sample-font-open-sans-regular.ttf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/ttf",
+      "bytes": 130392,
+      "label": "Open Sans Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "df9d296cea250d5e11ee69dbde9e2b9004159f1f0d8170baac97a838a2099c83",
+      "meta": {
+        "family": "Open Sans Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "ttf",
+      "path": "fonts/ttf/sample-font-lora-regular.ttf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/ttf/sample-font-lora-regular.ttf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/ttf",
+      "bytes": 135176,
+      "label": "Lora Regular \u2022 serif \u00b7 400",
+      "sha256": "b8d969ab652f2c85412fc92f9dbddd91d861cd0a766b86abe867d50ea8fae1a2",
+      "meta": {
+        "family": "Lora Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "ttf",
+      "path": "fonts/ttf/sample-font-roboto-regular.ttf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/ttf/sample-font-roboto-regular.ttf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/ttf",
+      "bytes": 157472,
+      "label": "Roboto Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "e951df7614f60f8d15a00f159d8817c245d00633645d374ff8392c8ae26bd005",
+      "meta": {
+        "family": "Roboto Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "ttf",
+      "path": "fonts/ttf/sample-font-roboto-bold.ttf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/ttf/sample-font-roboto-bold.ttf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/ttf",
+      "bytes": 158180,
+      "label": "Roboto Bold \u2022 sans-serif \u00b7 700",
+      "sha256": "e9087243038bb260a8a952569d585d01dbc2735a6bd26baad9e51cb4dd9abd8b",
+      "meta": {
+        "family": "Roboto Bold",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "ttf",
+      "path": "fonts/ttf/sample-font-inter-regular.ttf",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/ttf/sample-font-inter-regular.ttf",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/ttf",
+      "bytes": 341284,
+      "label": "Inter Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "7414db172818ed4de74cc6833846ec947e417b867b0d26a80c2fc08d93a28bee",
+      "meta": {
+        "family": "Inter Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff",
+      "path": "fonts/woff/sample-font-roboto-mono-regular.woff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff/sample-font-roboto-mono-regular.woff",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff",
+      "bytes": 54012,
+      "label": "Roboto Mono Regular \u2022 monospace \u00b7 400",
+      "sha256": "45f27cd68316581c9912cd936ba7f048d67ef164b82bffe706a09a75cffb5e7a",
+      "meta": {
+        "family": "Roboto Mono Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff",
+      "path": "fonts/woff/sample-font-lora-regular.woff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff/sample-font-lora-regular.woff",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff",
+      "bytes": 65752,
+      "label": "Lora Regular \u2022 serif \u00b7 400",
+      "sha256": "dda024532ab6ebd7528844cd49c5a245e3fc6fb96bf29c9d8ce2492745c50d02",
+      "meta": {
+        "family": "Lora Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff",
+      "path": "fonts/woff/sample-font-open-sans-regular.woff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff/sample-font-open-sans-regular.woff",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff",
+      "bytes": 78172,
+      "label": "Open Sans Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "cd5c0a69bc7d0ace1bd21af0f3d1b8627032dc34b3c6d23402fb30586dd66c87",
+      "meta": {
+        "family": "Open Sans Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff",
+      "path": "fonts/woff/sample-font-roboto-regular.woff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff/sample-font-roboto-regular.woff",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff",
+      "bytes": 92216,
+      "label": "Roboto Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "318beac32ffb86e0c5ec343c99e0348cfc2e1b30bb87c51d2226a5dc1d47c1f8",
+      "meta": {
+        "family": "Roboto Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff",
+      "path": "fonts/woff/sample-font-roboto-bold.woff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff/sample-font-roboto-bold.woff",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff",
+      "bytes": 94416,
+      "label": "Roboto Bold \u2022 sans-serif \u00b7 700",
+      "sha256": "041722f3b030f893f6c0b03aa846f3b0da9552b3c159f000beb43f7b7848f255",
+      "meta": {
+        "family": "Roboto Bold",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff",
+      "path": "fonts/woff/sample-font-inter-regular.woff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff/sample-font-inter-regular.woff",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff",
+      "bytes": 160476,
+      "label": "Inter Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "a9bb065a97935012c1ba98f82a6d9ebc722d45db69a9640e62390f6b03916ef1",
+      "meta": {
+        "family": "Inter Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff2",
+      "path": "fonts/woff2/sample-font-roboto-mono-regular.woff2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff2/sample-font-roboto-mono-regular.woff2",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff2",
+      "bytes": 41148,
+      "label": "Roboto Mono Regular \u2022 monospace \u00b7 400",
+      "sha256": "39bca835ce6a9719d6d3a1742e564c062ba738ce3587a8d9c5fa05696804fb94",
+      "meta": {
+        "family": "Roboto Mono Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff2",
+      "path": "fonts/woff2/sample-font-lora-regular.woff2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff2/sample-font-lora-regular.woff2",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff2",
+      "bytes": 48324,
+      "label": "Lora Regular \u2022 serif \u00b7 400",
+      "sha256": "8399c26310ac6f3e7bc52da5b9856088288096c2c3f2998f13522c018240d8da",
+      "meta": {
+        "family": "Lora Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff2",
+      "path": "fonts/woff2/sample-font-open-sans-regular.woff2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff2/sample-font-open-sans-regular.woff2",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff2",
+      "bytes": 59616,
+      "label": "Open Sans Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "239a581c5c0f0dfc47e3c68a5eff4901c4c36403d8e5564b074f0a990e6d2dcf",
+      "meta": {
+        "family": "Open Sans Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff2",
+      "path": "fonts/woff2/sample-font-roboto-regular.woff2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff2/sample-font-roboto-regular.woff2",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff2",
+      "bytes": 69112,
+      "label": "Roboto Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "9956f239e40055afa4d18be3608f0879f15c6ae32418ff31ee94fba7ca38cbf7",
+      "meta": {
+        "family": "Roboto Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff2",
+      "path": "fonts/woff2/sample-font-roboto-bold.woff2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff2/sample-font-roboto-bold.woff2",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff2",
+      "bytes": 71236,
+      "label": "Roboto Bold \u2022 sans-serif \u00b7 700",
+      "sha256": "696719674dcaa08e579064afe18553ba9bde7bb454dd40c870bdd09cdf22d691",
+      "meta": {
+        "family": "Roboto Bold",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "fonts",
+      "format": "woff2",
+      "path": "fonts/woff2/sample-font-inter-regular.woff2",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/fonts/woff2/sample-font-inter-regular.woff2",
+      "page": "https://www.pine-and-birch.com/sample-files/fonts/woff2",
+      "bytes": 113408,
+      "label": "Inter Regular \u2022 sans-serif \u00b7 400",
+      "sha256": "858e441abe0b0281d92c330d73cef7f74209069e31f8f7a553c7115904dc1db1",
+      "meta": {
+        "family": "Inter Regular",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "category": "images",
+      "format": "_pack",
+      "path": "images/images-sample-pack.zip",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/images-sample-pack.zip",
+      "page": "https://www.pine-and-birch.com/sample-files/images",
+      "bytes": 1355331,
+      "label": "one small file of every images format (13 files)",
+      "sha256": "7c8e2b639d985c2085c80b2c21006fffa31a8309acea8b57e003180fcf09b2db",
+      "meta": {
+        "entries": 13,
+        "contains": [
+          "images/ai/sample-vector-a4.ai",
+          "images/avif/sample-image-1280x720.avif",
+          "images/bmp/sample-image-640x480.bmp",
+          "images/eps/sample-vector-a4.eps",
+          "images/gif/sample-animated-320x180-small.gif",
+          "images/heic/sample-image-1280x720.heic",
+          "images/ico/sample-icon-16x16.ico",
+          "images/jpg/sample-image-640x480-100kb.jpg",
+          "images/png/sample-image-1024x1024-transparent.png",
+          "images/psd/sample-design-640x480.psd",
+          "images/svg/sample-vector-simple.svg",
+          "images/tiff/sample-image-640x480-uncompressed.tiff",
+          "images/webp/sample-image-640x480-50kb.webp"
+        ]
+      }
+    },
+    {
+      "category": "images",
+      "format": "ai",
+      "path": "images/ai/sample-vector-letter.ai",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/ai/sample-vector-letter.ai",
+      "page": "https://www.pine-and-birch.com/sample-files/images/ai",
+      "bytes": 1254,
+      "label": "612 \u00d7 408 pt \u2022 PDF-compatible",
+      "sha256": "092106d3f8a8395c97ab9a878dd4c98b37333f323649761c978401054b4bc899",
+      "meta": {
+        "width": 612,
+        "height": 408
+      }
+    },
+    {
+      "category": "images",
+      "format": "ai",
+      "path": "images/ai/sample-vector-a4.ai",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/ai/sample-vector-a4.ai",
+      "page": "https://www.pine-and-birch.com/sample-files/images/ai",
+      "bytes": 1254,
+      "label": "842 \u00d7 595 pt \u2022 A4 landscape",
+      "sha256": "7466574587093d54d1de743dd5dc4c175be2b21c5bc47c1ab7576bd7ed566d3b",
+      "meta": {
+        "width": 842,
+        "height": 595
+      }
+    },
+    {
+      "category": "images",
+      "format": "avif",
+      "path": "images/avif/sample-image-1280x720.avif",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/avif/sample-image-1280x720.avif",
+      "page": "https://www.pine-and-birch.com/sample-files/images/avif",
+      "bytes": 152119,
+      "label": "1280 \u00d7 720",
+      "sha256": "e60f0e50d69b3f7c675d7f19cc7cb75d993ff8a56931416bba311e8aeb304be4",
+      "meta": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "category": "images",
+      "format": "avif",
+      "path": "images/avif/sample-image-1920x1080.avif",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/avif/sample-image-1920x1080.avif",
+      "page": "https://www.pine-and-birch.com/sample-files/images/avif",
+      "bytes": 331875,
+      "label": "1920 \u00d7 1080",
+      "sha256": "2adcfc429a566e938ffc02fdbfa89ba584c6c8e983afecf66372649da353229b",
+      "meta": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "category": "images",
+      "format": "bmp",
+      "path": "images/bmp/sample-image-640x480.bmp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/bmp/sample-image-640x480.bmp",
+      "page": "https://www.pine-and-birch.com/sample-files/images/bmp",
+      "bytes": 921654,
+      "label": "640 \u00d7 480 \u2022 24-bit",
+      "sha256": "e0a6667c8cc128189c9f2951b4bcf56c2ac7abb6f4560a2446d22a621b6b884d",
+      "meta": {
+        "width": 640,
+        "height": 480,
+        "bitDepth": 24
+      }
+    },
+    {
+      "category": "images",
+      "format": "bmp",
+      "path": "images/bmp/sample-image-1280x720.bmp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/bmp/sample-image-1280x720.bmp",
+      "page": "https://www.pine-and-birch.com/sample-files/images/bmp",
+      "bytes": 2764854,
+      "label": "1280 \u00d7 720 \u2022 24-bit",
+      "sha256": "61a7f79d97077c9babb9cb69fe6e2f205f454eb758d8f5b6468828a52dc6411b",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "bitDepth": 24
+      }
+    },
+    {
+      "category": "images",
+      "format": "eps",
+      "path": "images/eps/sample-vector-letter.eps",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/eps/sample-vector-letter.eps",
+      "page": "https://www.pine-and-birch.com/sample-files/images/eps",
+      "bytes": 1226,
+      "label": "612 \u00d7 408 pt \u2022 EPSF-3.0",
+      "sha256": "c0dda59e3bb362c7de75441bb51bab0aaa9e421e717e36e57b62d4c8d33fb5d9",
+      "meta": {
+        "width": 612,
+        "height": 408
+      }
+    },
+    {
+      "category": "images",
+      "format": "eps",
+      "path": "images/eps/sample-vector-a4.eps",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/eps/sample-vector-a4.eps",
+      "page": "https://www.pine-and-birch.com/sample-files/images/eps",
+      "bytes": 1226,
+      "label": "842 \u00d7 595 pt \u2022 A4 landscape",
+      "sha256": "88b65ebd6b9387d32c04ced0206fd4ae883d57d640f6f5accf5ff2bf4b5582f0",
+      "meta": {
+        "width": 842,
+        "height": 595
+      }
+    },
+    {
+      "category": "images",
+      "format": "gif",
+      "path": "images/gif/sample-animated-320x180-small.gif",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/gif/sample-animated-320x180-small.gif",
+      "page": "https://www.pine-and-birch.com/sample-files/images/gif",
+      "bytes": 22123,
+      "label": "320 \u00d7 180 \u2022 24 frames",
+      "sha256": "375ac9f117eec6fdf545a26b6a53f58a4c4422fcd145b12100bf8aca7ede364d",
+      "meta": {
+        "width": 320,
+        "height": 180,
+        "frames": 24,
+        "animated": true,
+        "fps": 12
+      }
+    },
+    {
+      "category": "images",
+      "format": "gif",
+      "path": "images/gif/sample-animated-640x360-medium.gif",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/gif/sample-animated-640x360-medium.gif",
+      "page": "https://www.pine-and-birch.com/sample-files/images/gif",
+      "bytes": 47310,
+      "label": "640 \u00d7 360 \u2022 36 frames",
+      "sha256": "43e958db226e2de4be3aebb6172da5347ecf4ba2e5e7a6168aa76f0db668352e",
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "frames": 36,
+        "animated": true,
+        "fps": 12
+      }
+    },
+    {
+      "category": "images",
+      "format": "gif",
+      "path": "images/gif/sample-animated-960x540-large.gif",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/gif/sample-animated-960x540-large.gif",
+      "page": "https://www.pine-and-birch.com/sample-files/images/gif",
+      "bytes": 80017,
+      "label": "960 \u00d7 540 \u2022 48 frames",
+      "sha256": "041fda13e9908ae12df8596545b613ac43060c643b601eef1722d10754d90322",
+      "meta": {
+        "width": 960,
+        "height": 540,
+        "frames": 48,
+        "animated": true,
+        "fps": 12
+      }
+    },
+    {
+      "category": "images",
+      "format": "heic",
+      "path": "images/heic/sample-image-1280x720.heic",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/heic/sample-image-1280x720.heic",
+      "page": "https://www.pine-and-birch.com/sample-files/images/heic",
+      "bytes": 540184,
+      "label": "1280 \u00d7 720",
+      "sha256": "b8571ce28782d67815aabab668db0f4347f6c9d938baf22c3beddf3041a5d815",
+      "meta": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "category": "images",
+      "format": "heic",
+      "path": "images/heic/sample-image-1920x1080.heic",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/heic/sample-image-1920x1080.heic",
+      "page": "https://www.pine-and-birch.com/sample-files/images/heic",
+      "bytes": 1223095,
+      "label": "1920 \u00d7 1080",
+      "sha256": "5a9cbaa3ca36b535dc9c2b100b7f595e819d8841ace6ea616778fd5254227bf4",
+      "meta": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "category": "images",
+      "format": "ico",
+      "path": "images/ico/sample-icon-16x16.ico",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/ico/sample-icon-16x16.ico",
+      "page": "https://www.pine-and-birch.com/sample-files/images/ico",
+      "bytes": 703,
+      "label": "16x16",
+      "sha256": "94779e3835f71e90da2df8cbfc5e0af9f30df6327e927e2454f3dc23fd925adb",
+      "meta": {
+        "sizes": [
+          16
+        ]
+      }
+    },
+    {
+      "category": "images",
+      "format": "ico",
+      "path": "images/ico/sample-icon-32x32.ico",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/ico/sample-icon-32x32.ico",
+      "page": "https://www.pine-and-birch.com/sample-files/images/ico",
+      "bytes": 1578,
+      "label": "32x32",
+      "sha256": "27b0d072c53d4cb8f73c599c01c9ff5c81fafe052034a4d76cd89f9b6c452c0e",
+      "meta": {
+        "sizes": [
+          32
+        ]
+      }
+    },
+    {
+      "category": "images",
+      "format": "ico",
+      "path": "images/ico/sample-icon-48x48.ico",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/ico/sample-icon-48x48.ico",
+      "page": "https://www.pine-and-birch.com/sample-files/images/ico",
+      "bytes": 2434,
+      "label": "48x48",
+      "sha256": "b643aab9e4d2f3c2b5a00589660347a25a963575a4fa678ed835773670fe9bc5",
+      "meta": {
+        "sizes": [
+          48
+        ]
+      }
+    },
+    {
+      "category": "images",
+      "format": "ico",
+      "path": "images/ico/sample-icon-multi-size.ico",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/ico/sample-icon-multi-size.ico",
+      "page": "https://www.pine-and-birch.com/sample-files/images/ico",
+      "bytes": 17914,
+      "label": "multi size",
+      "sha256": "2af6035053acaa90d9335a7e247cebf5a24537a81bda48661ea49354b8d8e022",
+      "meta": {
+        "sizes": [
+          16,
+          32,
+          48,
+          256
+        ]
+      }
+    },
+    {
+      "category": "images",
+      "format": "jpg",
+      "path": "images/jpg/sample-image-640x480-100kb.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/jpg/sample-image-640x480-100kb.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/jpg",
+      "bytes": 100696,
+      "label": "640 \u00d7 480",
+      "sha256": "e3675daa1e4922711634c7bd3c8b159723644e86e711b905ba9ddeacf959648c",
+      "meta": {
+        "width": 640,
+        "height": 480,
+        "quality": 85,
+        "colorSpace": "sRGB"
+      }
+    },
+    {
+      "category": "images",
+      "format": "jpg",
+      "path": "images/jpg/sample-image-1280x720-500kb.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/jpg/sample-image-1280x720-500kb.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/jpg",
+      "bytes": 492248,
+      "label": "1280 \u00d7 720",
+      "sha256": "d2a2d30d98ddc2a7121fec4cbc9001f3f359c4d15bec97121e02f247f626abea",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "quality": 94,
+        "colorSpace": "sRGB"
+      }
+    },
+    {
+      "category": "images",
+      "format": "jpg",
+      "path": "images/jpg/sample-image-1920x1080-1mb.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/jpg/sample-image-1920x1080-1mb.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/jpg",
+      "bytes": 987554,
+      "label": "1920 \u00d7 1080",
+      "sha256": "95a082628cd6e09d8d892bcd80de79689ffbe80870ba196a231ee839c27cca65",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "quality": 93,
+        "colorSpace": "sRGB"
+      }
+    },
+    {
+      "category": "images",
+      "format": "jpg",
+      "path": "images/jpg/sample-image-2560x1440-2-5mb.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/jpg/sample-image-2560x1440-2-5mb.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/jpg",
+      "bytes": 2567301,
+      "label": "2560 \u00d7 1440",
+      "sha256": "9f1c1561df82932fc1fa6fcb0484a0bd7f4c77e88b318eba570ff1641cab6c51",
+      "meta": {
+        "width": 2560,
+        "height": 1440,
+        "quality": 97,
+        "colorSpace": "sRGB"
+      }
+    },
+    {
+      "category": "images",
+      "format": "jpg",
+      "path": "images/jpg/sample-image-3840x2160-5mb.jpg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/jpg/sample-image-3840x2160-5mb.jpg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/jpg",
+      "bytes": 5014152,
+      "label": "3840 \u00d7 2160",
+      "sha256": "89aabe61a74884debbec2105d31c8e0952756520fa891ecb71a4c2f2ed3d2c56",
+      "meta": {
+        "width": 3840,
+        "height": 2160,
+        "quality": 96,
+        "colorSpace": "sRGB"
+      }
+    },
+    {
+      "category": "images",
+      "format": "png",
+      "path": "images/png/sample-image-1024x1024-transparent.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/png/sample-image-1024x1024-transparent.png",
+      "page": "https://www.pine-and-birch.com/sample-files/images/png",
+      "bytes": 14092,
+      "label": "1024 \u00d7 1024 transparent",
+      "sha256": "1f79f0fe963f0a74fb108118dae2646c591dcb2ea9e536fb8926fb83cdd7c777",
+      "meta": {
+        "width": 1024,
+        "height": 1024,
+        "alpha": true
+      }
+    },
+    {
+      "category": "images",
+      "format": "png",
+      "path": "images/png/sample-image-640x480-small.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/png/sample-image-640x480-small.png",
+      "page": "https://www.pine-and-birch.com/sample-files/images/png",
+      "bytes": 227041,
+      "label": "640 \u00d7 480",
+      "sha256": "f1aca6091b18beb735a433ba2b6fe7cf9c372c09c36995270fcc6a91670ceaca",
+      "meta": {
+        "width": 640,
+        "height": 480,
+        "alpha": false
+      }
+    },
+    {
+      "category": "images",
+      "format": "png",
+      "path": "images/png/sample-image-1280x720-medium.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/png/sample-image-1280x720-medium.png",
+      "page": "https://www.pine-and-birch.com/sample-files/images/png",
+      "bytes": 846297,
+      "label": "1280 \u00d7 720",
+      "sha256": "761b4e0a4deb7b8d42cdd6cdb79877f3a15e7c1695fe5bac8226ef29748e414e",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "alpha": false
+      }
+    },
+    {
+      "category": "images",
+      "format": "png",
+      "path": "images/png/sample-image-1920x1080-large.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/png/sample-image-1920x1080-large.png",
+      "page": "https://www.pine-and-birch.com/sample-files/images/png",
+      "bytes": 2088869,
+      "label": "1920 \u00d7 1080",
+      "sha256": "db21ae9e3bbabee5f8e328f5fd697bca30d39608200753eb1d9109b6a55f9987",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "alpha": false
+      }
+    },
+    {
+      "category": "images",
+      "format": "png",
+      "path": "images/png/sample-image-3840x2160-4k.png",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/png/sample-image-3840x2160-4k.png",
+      "page": "https://www.pine-and-birch.com/sample-files/images/png",
+      "bytes": 4340950,
+      "label": "3840 \u00d7 2160",
+      "sha256": "650645a132bec148ac6c97948256aa80713545bdc3d4a025ff4b3c0821e5dc6d",
+      "meta": {
+        "width": 3840,
+        "height": 2160,
+        "alpha": false
+      }
+    },
+    {
+      "category": "images",
+      "format": "psd",
+      "path": "images/psd/sample-design-640x480.psd",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/psd/sample-design-640x480.psd",
+      "page": "https://www.pine-and-birch.com/sample-files/images/psd",
+      "bytes": 114654,
+      "label": "640 \u00d7 480 \u2022 4 layers \u2022 RGB 8-bit",
+      "sha256": "1191c7975329d5668a4154b8b7a418d08eb16c4063d8fb44e22d94799d844937",
+      "meta": {
+        "width": 640,
+        "height": 480,
+        "layers": 4
+      }
+    },
+    {
+      "category": "images",
+      "format": "psd",
+      "path": "images/psd/sample-design-1200x800.psd",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/psd/sample-design-1200x800.psd",
+      "page": "https://www.pine-and-birch.com/sample-files/images/psd",
+      "bytes": 337880,
+      "label": "1200 \u00d7 800 \u2022 4 layers \u2022 RGB 8-bit",
+      "sha256": "9062cd05a2e4eaeb5cdcf3367b8494068d11b49196f08591ec62047fd07cc307",
+      "meta": {
+        "width": 1200,
+        "height": 800,
+        "layers": 4
+      }
+    },
+    {
+      "category": "images",
+      "format": "svg",
+      "path": "images/svg/sample-vector-simple.svg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/svg/sample-vector-simple.svg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/svg",
+      "bytes": 2225,
+      "label": "simple \u2022 20 paths",
+      "sha256": "02a89c606a7526b3763179541a0aa849240c5a3d095d71a22a49adb6c37b0835",
+      "meta": {
+        "paths": 20,
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "category": "images",
+      "format": "svg",
+      "path": "images/svg/sample-vector-medium.svg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/svg/sample-vector-medium.svg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/svg",
+      "bytes": 41438,
+      "label": "medium \u2022 600 paths",
+      "sha256": "ad3351fefa5af27dad03d75740ae7a38f925057398e11971c172a38432e0c340",
+      "meta": {
+        "paths": 600,
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "category": "images",
+      "format": "svg",
+      "path": "images/svg/sample-vector-complex.svg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/svg/sample-vector-complex.svg",
+      "page": "https://www.pine-and-birch.com/sample-files/images/svg",
+      "bytes": 406407,
+      "label": "complex \u2022 6000 paths",
+      "sha256": "f2cd35d1e15ef3eaa80400fd0e03cf05a95df6b30f00f19556816e5e62902b56",
+      "meta": {
+        "paths": 6000,
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "category": "images",
+      "format": "tiff",
+      "path": "images/tiff/sample-image-640x480-uncompressed.tiff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/tiff/sample-image-640x480-uncompressed.tiff",
+      "page": "https://www.pine-and-birch.com/sample-files/images/tiff",
+      "bytes": 921740,
+      "label": "640 \u00d7 480 \u2022 uncompressed",
+      "sha256": "4765f7c4d1769629e579fb22a1e4c8a12f7a3356392a59b89b32bb5a9a02f38b",
+      "meta": {
+        "width": 640,
+        "height": 480,
+        "compression": "none"
+      }
+    },
+    {
+      "category": "images",
+      "format": "tiff",
+      "path": "images/tiff/sample-image-1920x1080-lzw.tiff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/tiff/sample-image-1920x1080-lzw.tiff",
+      "page": "https://www.pine-and-birch.com/sample-files/images/tiff",
+      "bytes": 2138894,
+      "label": "1920 \u00d7 1080 \u2022 LZW",
+      "sha256": "43f903f214acc67bbd5cd159b8c0b95650ccce192efd4457552daea4478f4eee",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "compression": "tiff_lzw"
+      }
+    },
+    {
+      "category": "images",
+      "format": "tiff",
+      "path": "images/tiff/sample-image-1280x720-uncompressed.tiff",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/tiff/sample-image-1280x720-uncompressed.tiff",
+      "page": "https://www.pine-and-birch.com/sample-files/images/tiff",
+      "bytes": 2764940,
+      "label": "1280 \u00d7 720 \u2022 uncompressed",
+      "sha256": "3705770e605b0f59d8f166de09faced1803dbae07929faf87699f963590d6e10",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "compression": "none"
+      }
+    },
+    {
+      "category": "images",
+      "format": "webp",
+      "path": "images/webp/sample-image-640x480-50kb.webp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/webp/sample-image-640x480-50kb.webp",
+      "page": "https://www.pine-and-birch.com/sample-files/images/webp",
+      "bytes": 50586,
+      "label": "640 \u00d7 480",
+      "sha256": "b0b2e3901a9a4dfcb49e4f4d87b1b9670fd9d5d80311c177450b428406e20569",
+      "meta": {
+        "width": 640,
+        "height": 480,
+        "quality": 71
+      }
+    },
+    {
+      "category": "images",
+      "format": "webp",
+      "path": "images/webp/sample-image-1280x720-200kb.webp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/webp/sample-image-1280x720-200kb.webp",
+      "page": "https://www.pine-and-birch.com/sample-files/images/webp",
+      "bytes": 198878,
+      "label": "1280 \u00d7 720",
+      "sha256": "25a8f16690f130abab85100ec8c0769e1719ac3b7854ad55f6297145053c9e77",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "quality": 81
+      }
+    },
+    {
+      "category": "images",
+      "format": "webp",
+      "path": "images/webp/sample-image-1920x1080-500kb.webp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/webp/sample-image-1920x1080-500kb.webp",
+      "page": "https://www.pine-and-birch.com/sample-files/images/webp",
+      "bytes": 493892,
+      "label": "1920 \u00d7 1080",
+      "sha256": "d0c6f7065d46cd61f4fdc641f8add95158cde5bcf37dcba68b70f97fd07197bc",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "quality": 84
+      }
+    },
+    {
+      "category": "images",
+      "format": "webp",
+      "path": "images/webp/sample-image-3840x2160-1mb.webp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/images/webp/sample-image-3840x2160-1mb.webp",
+      "page": "https://www.pine-and-birch.com/sample-files/images/webp",
+      "bytes": 994298,
+      "label": "3840 \u00d7 2160",
+      "sha256": "c90e9f7c60d42cf5c1baa673aba4d8d10871216e8bc6138260af6f63d26d289c",
+      "meta": {
+        "width": 3840,
+        "height": 2160,
+        "quality": 66
+      }
+    },
+    {
+      "category": "videos",
+      "format": "3gp",
+      "path": "videos/3gp/sample-video-352x288-500kb.3gp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/3gp/sample-video-352x288-500kb.3gp",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/3gp",
+      "bytes": 500984,
+      "label": "352 \u00d7 288 \u2022 10s",
+      "sha256": "6ad4de9cb94ece680d8199a497bf1433800cd08f3c77e3b610260a5bd70fc6b6",
+      "meta": {
+        "width": 352,
+        "height": 288,
+        "duration": 10,
+        "fps": 30,
+        "codec": "mpeg4",
+        "audioCodec": "aac",
+        "bitrateKbps": 400,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "3gp",
+      "path": "videos/3gp/sample-video-640x360-1mb.3gp",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/3gp/sample-video-640x360-1mb.3gp",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/3gp",
+      "bytes": 994964,
+      "label": "640 \u00d7 360 \u2022 10s",
+      "sha256": "b62c31d150dea6e248954219712fed0a61d2092b301697825f6bc0a13d33c18a",
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "duration": 10,
+        "fps": 30,
+        "codec": "mpeg4",
+        "audioCodec": "aac",
+        "bitrateKbps": 795,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "avi",
+      "path": "videos/avi/sample-video-480x270-1mb.avi",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/avi/sample-video-480x270-1mb.avi",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/avi",
+      "bytes": 1062284,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "cf02612795a7a54874cd7132adb80b7092af2f3170b9b3aea7aee30495a7bb6a",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "mpeg4",
+        "audioCodec": "mp3",
+        "bitrateKbps": 847,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "avi",
+      "path": "videos/avi/sample-video-1280x720-2mb.avi",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/avi/sample-video-1280x720-2mb.avi",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/avi",
+      "bytes": 2025774,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "49bb8e1695162b182b8c33731ce443662cd14b401366467db303240f4a791ccd",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "mpeg4",
+        "audioCodec": "mp3",
+        "bitrateKbps": 1615,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "flv",
+      "path": "videos/flv/sample-video-480x270-1mb.flv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/flv/sample-video-480x270-1mb.flv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/flv",
+      "bytes": 1048962,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "fa99e0cb799ca605e4a856e169b14fe4cddad48d5224c1eb71db034c7b10f056",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "flv1",
+        "audioCodec": "mp3",
+        "bitrateKbps": 837,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "flv",
+      "path": "videos/flv/sample-video-1280x720-2mb.flv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/flv/sample-video-1280x720-2mb.flv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/flv",
+      "bytes": 2008800,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "df26823436562239ee43bc4985d02c5c80d4456f830fa27260a4cd0143dd6c27",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "flv1",
+        "audioCodec": "mp3",
+        "bitrateKbps": 1603,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "m4v",
+      "path": "videos/m4v/sample-video-1280x720-2mb.m4v",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/m4v/sample-video-1280x720-2mb.m4v",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/m4v",
+      "bytes": 1852394,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "db32bc1405cce33807cb761d7ed1a696d7efcab14fafc540b69e0f8a88a4b7ba",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1481,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mkv",
+      "path": "videos/mkv/sample-video-480x270-1mb.mkv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mkv/sample-video-480x270-1mb.mkv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mkv",
+      "bytes": 947682,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "c58ff3d71d907855cd6989efce0bf5dfc9d9ecb7387d76e1613cbd7149524396",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 756,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mkv",
+      "path": "videos/mkv/sample-video-1280x720-2mb.mkv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mkv/sample-video-1280x720-2mb.mkv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mkv",
+      "bytes": 1840714,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "41b51b6211652e2507746ff6d38b3cb4feb566fee35a98eec4f56dc418692500",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1469,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mkv",
+      "path": "videos/mkv/sample-video-1920x1080-2mb.mkv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mkv/sample-video-1920x1080-2mb.mkv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mkv",
+      "bytes": 1887661,
+      "label": "1920 \u00d7 1080 \u2022 10s",
+      "sha256": "845dc0fcd2da05e89efcb2d7bc3cd678975e30c86ed107d664406283e4ff5c01",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1506,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mov",
+      "path": "videos/mov/sample-video-480x270-1mb.mov",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mov/sample-video-480x270-1mb.mov",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mov",
+      "bytes": 957216,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "88020098e264e1bcc9742b091cae313801f4ab2dabad5e4bd246fd04270919cf",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 765,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mov",
+      "path": "videos/mov/sample-video-1280x720-2mb.mov",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mov/sample-video-1280x720-2mb.mov",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mov",
+      "bytes": 1859810,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "5e8d90814e01c3579e1d2deae1ec4a6211c4e80ed2d65caf40a0f68b78259d3b",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1487,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mov",
+      "path": "videos/mov/sample-video-1920x1080-2mb.mov",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mov/sample-video-1920x1080-2mb.mov",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mov",
+      "bytes": 1892259,
+      "label": "1920 \u00d7 1080 \u2022 10s",
+      "sha256": "8279de1161c699e5dc9502ca6f36b9fb37f0fdfcdf97b0f98c53da3257bb6748",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1513,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1280x720-av1.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1280x720-av1.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 770459,
+      "label": "1280 \u00d7 720 \u2022 10s \u2022 AV1",
+      "sha256": "fb42f26a889e9f579c9a993d50d9cec5fb2244403a518eb7d82bc0ec5415cb94",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "av1",
+        "audioCodec": "aac",
+        "bitrateKbps": 616,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-480x270-1mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-480x270-1mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 956851,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "a575cbc80788cf86008263bef5ad77fcea8acd390268cdb6dc5ff8c680f02e9f",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 765,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1080x1920-portrait-2mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1080x1920-portrait-2mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 1856042,
+      "label": "1080 \u00d7 1920 \u2022 10s \u2022 portrait",
+      "sha256": "6a0d95a7d0c0e4d75e9b1a6549958ba005952786e8cf0da22dcbc4e5315159d4",
+      "meta": {
+        "width": 1080,
+        "height": 1920,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1484,
+        "portrait": true
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1280x720-hevc.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1280x720-hevc.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 1882373,
+      "label": "1280 \u00d7 720 \u2022 10s \u2022 HEVC",
+      "sha256": "683987a4973344466bb95697ab25e5471d2ceddb2498ea71ce312cdcf20e3708",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "hevc",
+        "audioCodec": "aac",
+        "bitrateKbps": 1505,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-640x360-2mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-640x360-2mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 1921101,
+      "label": "640 \u00d7 360 \u2022 10s",
+      "sha256": "7c63aeacccbe95b6f6dd2f1ffdc30f3bfc4f5926a1a1bb704bc7237b60d79df1",
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "duration": 10,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1536,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1280x720-5mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1280x720-5mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 4679968,
+      "label": "1280 \u00d7 720 \u2022 20s",
+      "sha256": "550fcaa329ef8884f6be0add6ad2cdc2262a63ab0452d08629bd3aa790ae6591",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 20,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 1871,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1920x1080-10mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1920x1080-10mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 9467298,
+      "label": "1920 \u00d7 1080 \u2022 30s",
+      "sha256": "4c45c753bc66be4f97107689c5603d01af08d2e5b92ff0e285a92cb7a18f94c1",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "duration": 30,
+        "fps": 30,
+        "codec": "h264",
+        "audioCodec": "aac",
+        "bitrateKbps": 2524,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1920x1080-20mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1920x1080-20mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 20134885,
+      "label": "1920 \u00d7 1080 \u2022 60s",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "width": 1920,
+        "height": 1080,
+        "duration": 60,
+        "fps": 30,
+        "codec": "h264"
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-1920x1080-50mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-1920x1080-50mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 50171454,
+      "label": "1920 \u00d7 1080 \u2022 120s",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "width": 1920,
+        "height": 1080,
+        "duration": 120,
+        "fps": 30,
+        "codec": "h264"
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mp4",
+      "path": "videos/mp4/sample-video-3840x2160-100mb.mp4",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mp4/sample-video-3840x2160-100mb.mp4",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mp4",
+      "bytes": 100214452,
+      "label": "3840 \u00d7 2160 \u2022 120s",
+      "sha256": null,
+      "meta": {
+        "large": true,
+        "width": 3840,
+        "height": 2160,
+        "duration": 120,
+        "fps": 30,
+        "codec": "h264"
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mpeg",
+      "path": "videos/mpeg/sample-video-480x270-1mb.mpeg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mpeg/sample-video-480x270-1mb.mpeg",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mpeg",
+      "bytes": 1073152,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "ab829c60b0514fad5a68f883f83ae022b4ea01302805002b50452fe246ebf782",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "mpeg2video",
+        "audioCodec": "mp2",
+        "bitrateKbps": 857,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "mpeg",
+      "path": "videos/mpeg/sample-video-1280x720-2mb.mpeg",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/mpeg/sample-video-1280x720-2mb.mpeg",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/mpeg",
+      "bytes": 2023424,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "0e5b90a2cf6a90a216a72a861b957c99cca9ecdae9a7edf85ad2dc4fce01090b",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "mpeg2video",
+        "audioCodec": "mp2",
+        "bitrateKbps": 1616,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "webm",
+      "path": "videos/webm/sample-video-480x270-1mb.webm",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/webm/sample-video-480x270-1mb.webm",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/webm",
+      "bytes": 1069961,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "dc025a98df764379e31c86da365e2f9a05419d21e2bf2fb9ad5ed1b5530e1d79",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "vp9",
+        "audioCodec": "opus",
+        "bitrateKbps": 855,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "webm",
+      "path": "videos/webm/sample-video-1280x720-2mb.webm",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/webm/sample-video-1280x720-2mb.webm",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/webm",
+      "bytes": 4051056,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "4662279d242d6ae9369cd95732f16993a7b430cba971471421912dfaa2dfe105",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "vp9",
+        "audioCodec": "opus",
+        "bitrateKbps": 3238,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "webm",
+      "path": "videos/webm/sample-video-1920x1080-2mb.webm",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/webm/sample-video-1920x1080-2mb.webm",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/webm",
+      "bytes": 6665847,
+      "label": "1920 \u00d7 1080 \u2022 10s",
+      "sha256": "c35a74d8937a2a9829f6b08f695794804bd701d0d19a135a338917f544dc9336",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "duration": 10,
+        "fps": 30,
+        "codec": "vp9",
+        "audioCodec": "opus",
+        "bitrateKbps": 5328,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "wmv",
+      "path": "videos/wmv/sample-video-480x270-1mb.wmv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/wmv/sample-video-480x270-1mb.wmv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/wmv",
+      "bytes": 1069951,
+      "label": "480 \u00d7 270 \u2022 10s",
+      "sha256": "2654339190914d9b81c982a123abb9e5e37c51a9f7565efc62d4bd473770f376",
+      "meta": {
+        "width": 480,
+        "height": 270,
+        "duration": 10,
+        "fps": 30,
+        "codec": "wmv2",
+        "audioCodec": "wmav2",
+        "bitrateKbps": 848,
+        "portrait": false
+      }
+    },
+    {
+      "category": "videos",
+      "format": "wmv",
+      "path": "videos/wmv/sample-video-1280x720-2mb.wmv",
+      "url": "https://pnb-website-bucket.s3.us-east-2.amazonaws.com/samples/videos/wmv/sample-video-1280x720-2mb.wmv",
+      "page": "https://www.pine-and-birch.com/sample-files/videos/wmv",
+      "bytes": 2017155,
+      "label": "1280 \u00d7 720 \u2022 10s",
+      "sha256": "6fa16e3d26d13193223fe2ff32ae34c09b2cbeefd2cb37e1afa461e18e41f6e2",
+      "meta": {
+        "width": 1280,
+        "height": 720,
+        "duration": 10,
+        "fps": 30,
+        "codec": "wmv2",
+        "audioCodec": "wmav2",
+        "bitrateKbps": 1599,
+        "portrait": false
+      }
+    }
+  ]
+}
