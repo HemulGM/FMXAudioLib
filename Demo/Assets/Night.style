@@ -2368,7 +2368,7 @@
     StyleName = 'backgroundstyle'
     Align = Center
     ClipChildren = True
-    Fill.Color = xFF202020
+    Fill.Color = xFFFAFBFE
     HitTest = False
     Size.Width = 817.000000000000000000
     Size.Height = 609.000000000000000000
@@ -2389,7 +2389,7 @@
     object TRectangle
       StyleName = 'rnd'
       Align = Right
-      Fill.Color = xFF202020
+      Fill.Color = xFFFAFBFE
       HitTest = False
       Position.X = 639.000000000000000000
       Size.Width = 36.000000000000000000
@@ -52718,28 +52718,37 @@
   object LayoutNightTrack: TLayout
     StyleName = 'nighttrack'
     Size.Width = 150.0
-    Size.Height = 32.0
-    object RectangleTrack: TRectangle
+    Size.Height = 28.0
+    object LayoutTrack: TLayout
       StyleName = 'track'
-      Align = VertCenter
-      Size.Width = 150.0
-      Size.Height = 4.0
+      Align = Contents
       HitTest = False
-      Fill.Color = xFF4C5659
-      Stroke.Kind = None
-      XRadius = 2.0
-      YRadius = 2.0
-      object RectangleHighlight: TRectangle
-        StyleName = 'highlight'
-        Align = Left
-        Size.Width = 1.0
+      object RectangleRail: TRectangle
+        Align = VertCenter
+        Margins.Left = 7.0
+        Margins.Right = 7.0
         Size.Height = 4.0
+        ClipChildren = True
         HitTest = False
-        Fill.Color = xFFBCF16B
+        Fill.Color = xFFC8CFE2
         Stroke.Kind = None
         XRadius = 2.0
         YRadius = 2.0
+        object RectangleHighlight: TRectangle
+          StyleName = 'highlight'
+          Align = Left
+          Size.Width = 0.0
+          HitTest = False
+          Fill.Color = xFF304FF2
+          Stroke.Kind = None
+          XRadius = 2.0
+          YRadius = 2.0
+        end
       end
+    end
+    object StyleTagThumbSize: TStyleTag
+      StyleName = 'thumbsize'
+      Tag = 14
     end
     object ThumbPosition: TThumb
       StyleName = 'thumb'
@@ -52754,7 +52763,7 @@
       Align = Center
       Size.Width = 14.0
       Size.Height = 14.0
-      Fill.Color = xFFBCF16B
+      Fill.Color = xFF304FF2
       Stroke.Kind = None
       HitTest = False
     end
@@ -52790,7 +52799,7 @@
     end
     object RectangleSelection: TRectangle
       StyleName = 'selection'
-      Fill.Color = xFF333D40
+      Fill.Color = xFFE1E7FE
       Stroke.Kind = None
       HitTest = False
       XRadius = 4.0
@@ -52842,8 +52851,8 @@
       StyleName = 'background'
       Align = Contents
       HitTest = False
-      Fill.Color = xFF2C3639
-      Stroke.Color = xFF465154
+      Fill.Color = xFFF7F8FE
+      Stroke.Color = xFFBEC8E3
       XRadius = 5.0
       YRadius = 5.0
     end
@@ -52856,7 +52865,7 @@
     object RectangleComboListSelection: TRectangle
       StyleName = 'selection'
       HitTest = False
-      Fill.Color = xFF46583A
+      Fill.Color = xFFE1E7FE
       Stroke.Kind = None
       XRadius = 3.0
       YRadius = 3.0
@@ -52875,13 +52884,13 @@
     object TRectangle
       StyleName = 'background_pressed'
       Align = Contents
-      Fill.Color = x08FFFFFF
+      Fill.Color = xFFE8EDFD
       HitTest = False
       Opacity = 0.000000000000000000
       Size.Width = 120.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      Stroke.Color = x12FFFFFF
+      Stroke.Color = xFFBEC8E3
       XRadius = 4.000000000000000000
       YRadius = 4.000000000000000000
       object TFloatAnimation
@@ -52897,7 +52906,7 @@
     object TRectangle
       StyleName = 'background'
       Align = Contents
-      Fill.Color = x0FFFFFFF
+      Fill.Color = xFFF8F9FD
       HitTest = False
       Size.Width = 120.000000000000000000
       Size.Height = 32.000000000000000000
@@ -52905,11 +52914,11 @@
       Stroke.Kind = Gradient
       Stroke.Gradient.Points = <
         item
-          Color = x17FFFFFF
+          Color = xFFD1D8EE
           Offset = 0.000000000000000000
         end
         item
-          Color = x12FFFFFF
+          Color = xFFBEC8E3
           Offset = 0.239130437374115000
         end>
       Stroke.Gradient.StartPosition.X = 0.500000000000000000
@@ -52930,7 +52939,7 @@
         StyleName = 'hover'
         Duration = 0.200000002980232200
         PropertyName = 'Fill.Color'
-        StartValue = x0FFFFFFF
+        StartValue = xFFF8F9FD
         StopValue = x15FFFFFF
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
@@ -52938,6 +52947,7 @@
     end
     object TBrushObject
       StyleName = 'foreground'
+      Brush.Color = xFF131B3E
     end
     object TFontObject
       StyleName = 'font'
@@ -52965,7 +52975,7 @@
           14AEC541295C4B410100000014AE854114AEA54102000000952B8441702DA741
           020000005D2082412603A84102000000000080410000A8410300000000008041
           0000A841}
-        Fill.Color = xB2FFFFFF
+        Fill.Color = xFF606B8C
         HitTest = False
         Size.Width = 9.000000000000000000
         Size.Height = 24.000000000000000000
@@ -52987,7 +52997,7 @@
       StyleName = 'content'
       Align = Client
       ClipChildren = True
-      Margins.Left = -11.000000000000000000
+      Margins.Left = 0.0
       Margins.Right = 10.000000000000000000
       Size.Width = 87.000000000000000000
       Size.Height = 32.000000000000000000
@@ -53005,15 +53015,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53023,7 +53033,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53047,7 +53057,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53070,13 +53080,13 @@
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M19.2803001403809,4.71966981887817 C18.9874000549316,4.42678022384644 18.5125999450684,4.42678022384644 18.2196998596191,4.71966981887817 C17.9267997741699,5.01255989074707 17.9267997741699,5.48744010925293 18.2196998596191,5.78033018112183 L19.4393005371094,6.99998998641968 L19.25,6.99998998641968 C15.3319997787476,6.99998998641968 12.8268995285034,9.30231952667236 10.557900428772,11.3877000808716 L10.4925003051758,11.447699546814 C8.15388011932373,13.5967998504639 6.04432010650635,15.5 2.75,15.5 C2.33578991889954,15.5 2,15.8358001708984 2,16.25 C2,16.6641998291016 2.33578991889954,17 2.75,17 C6.66802978515625,17 9.17310047149658,14.697699546814 11.442099571228,12.6122999191284 L11.442099571228,12.6122999191284 L11.5074996948242,12.5522003173828 C13.8460998535156,10.4032001495361 15.9556999206543,8.49999046325684 19.25,8.49999046325684 L19.4393005371094,8.49999046325684 L18.2196998596191,9.71965980529785 C17.9267997741699,10.0125999450684 17.9267997741699,10.4874000549316 18.2196998596191,10.7803001403809 C18.5125999450684,11.0732002258301 18.9874000549316,11.0732002258301 19.2803001403809,10.7803001403809 L21.7803001403809,8.2803201675415 C21.9209995269775,8.13967037200928 22,7.94890022277832 22,7.74998998641968 C22,7.55108022689819 21.9209995269775,7.36031007766724 21.7803001403809,7.21965980529785 L19.2803001403809,4.71966981887817 Z M2.75,6.99982976913452 C5.99799013137817,6.99982976913452 8.27497005462646,8.58203029632568 10.2513999938965,10.3112001419067 C10.1492004394531,10.4048004150391 10.0481996536255,10.4977998733521 9.94820976257324,10.5896997451782 L9.81591033935547,10.7112998962402 C9.58463001251221,10.9238996505737 9.35842990875244,11.1309003829956 9.13588047027588,11.331600189209 C7.28325986862183,9.73130989074707 5.39993000030518,8.49983024597168 2.75,8.49983024597168 C2.33578991889954,8.49983024597168 2,8.16405010223389 2,7.74982976913452 C2,7.33561992645264 2.33578991889954,6.99982976913452 2.75,6.99982976913452 Z M19.25,16.9997997283936 C16.0020999908447,16.9997997283936 13.7250995635986,15.4176998138428 11.7487001419067,13.6885004043579 C11.850700378418,13.595100402832 11.9514999389648,13.5023002624512 12.0513000488281,13.4104995727539 L12.0517997741699,13.4100999832153 L12.184100151062,13.2884998321533 C12.4153995513916,13.0759000778198 12.6415996551514,12.868800163269 12.8641996383667,12.6681003570557 C14.7167997360229,14.2684001922607 16.6000995635986,15.4997997283936 19.25,15.4997997283936 L19.4393005371094,15.4997997283936 L18.2196998596191,14.2802000045776 C17.9267997741699,13.9872999191284 17.9267997741699,13.5123996734619 18.2196998596191,13.2194995880127 C18.5125999450684,12.9266004562378 18.9874000549316,12.9266004562378 19.2803001403809,13.2194995880127 L21.7803001403809,15.7194995880127 C21.9209995269775,15.8601999282837 22,16.0508995056152 22,16.2497997283936 C22,16.4486999511719 21.9209995269775,16.6394996643066 21.7803001403809,16.7801990509033 L19.2803001403809,19.2801990509033 C18.9874000549316,19.5730991363525 18.5125999450684,19.5730991363525 18.2196998596191,19.2801990509033 C17.9267997741699,18.9873008728027 17.9267997741699,18.5123996734619 18.2196998596191,18.2194995880127 L19.4393005371094,16.9997997283936 L19.25,16.9997997283936 Z'
       object ColorAnimationToggle: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = xFFEFF3F3
-        StopValue = xFFBCF16B
+        StartValue = xFF131B3E
+        StopValue = xFF304FF2
         Trigger = 'IsPressed=true'
         TriggerInverse = 'IsPressed=false'
       end
@@ -53100,15 +53110,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53118,7 +53128,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53142,7 +53152,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53165,7 +53175,7 @@
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M3,3.75 C3,3.33578991889954 3.33578991889954,3 3.75,3 C4.16420984268188,3 4.5,3.33578991889954 4.5,3.75 L4.5,20.25 C4.5,20.6641998291016 4.16420984268188,21 3.75,21 C3.33578991889954,21 3,20.6641998291016 3,20.25 L3,3.75 Z M20.9999008178711,4.75299978256226 C20.9999008178711,3.34519004821777 19.4221000671387,2.51362991333008 18.260799407959,3.30937004089355 L7.76231002807617,10.502799987793 C6.75214004516602,11.194899559021 6.74694013595581,12.6838998794556 7.75226020812988,13.3830995559692 L18.2506999969482,20.684700012207 C19.4111003875732,21.49169921875 20.9999008178711,20.6613006591797 20.9999008178711,19.2479991912842 L20.9999008178711,4.75299978256226 Z'
     end
     object FloatAnimationDisabled: TFloatAnimation
@@ -53184,17 +53194,17 @@
     Size.PlatformDefault = False
     object CirclePlay: TCircle
       Align = Center
-      Size.Width = 52.0
-      Size.Height = 52.0
+      Size.Width = 62.0
+      Size.Height = 62.0
       Size.PlatformDefault = False
       HitTest = False
-      Fill.Color = xFFBCF16B
+      Fill.Color = xFF304FF2
       Stroke.Kind = None
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = xFFBCF16B
-        StopValue = xFFD5F7A5
+        StartValue = xFF304FF2
+        StopValue = xFF5270FA
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53204,7 +53214,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53228,7 +53238,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53251,7 +53261,7 @@
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFF202628
+      Fill.Color = xFFFFFFFF
       Data.Data = 'M5,5.27368021011353 C5,3.56681990623474 6.82608985900879,2.48150992393494 8.32538032531738,3.29730010032654 L20.6870002746582,10.0235004425049 C22.2530994415283,10.875599861145 22.2530994415283,13.1239995956421 20.6870002746582,13.9762001037598 L8.32538032531738,20.7024002075195 C6.82608985900879,21.5181007385254 5,20.4328002929688 5,18.7259998321533 L5,5.27368021011353 Z'
     end
     object PathPause: TPath
@@ -53263,7 +53273,7 @@
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFF202628
+      Fill.Color = xFFFFFFFF
       Data.Data = 'M5.74608993530273,3 C4.77960014343262,3 3.99608993530273,3.78349995613098 3.99608993530273,4.75 L3.99608993530273,19.25 C3.99608993530273,20.2164993286133 4.77960014343262,21 5.74608993530273,21 L9.24608993530273,21 C10.2125997543335,21 10.9961004257202,20.2164993286133 10.9961004257202,19.25 L10.9961004257202,4.75 C10.9961004257202,3.78349995613098 10.2125997543335,3 9.24608993530273,3 L5.74608993530273,3 Z M14.7461004257202,3 C13.7796001434326,3 12.9961004257202,3.78349995613098 12.9961004257202,4.75 L12.9961004257202,19.25 C12.9961004257202,20.2164993286133 13.7796001434326,21 14.7461004257202,21 L18.2460994720459,21 C19.2126007080078,21 19.9960994720459,20.2164993286133 19.9960994720459,19.25 L19.9960994720459,4.75 C19.9960994720459,3.78349995613098 19.2126007080078,3 18.2460994720459,3 L14.7461004257202,3 Z'
       Visible = False
     end
@@ -53286,15 +53296,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53304,7 +53314,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53328,7 +53338,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53351,7 +53361,7 @@
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M3.00009989738464,4.75299978256226 C3.00009989738464,3.34519004821777 4.57790994644165,2.51362991333008 5.73926019668579,3.30937004089355 L16.237699508667,10.502799987793 C17.2479000091553,11.194899559021 17.2530994415283,12.6838998794556 16.2478008270264,13.3830995559692 L5.74930000305176,20.684700012207 C4.58897018432617,21.49169921875 3.00009989738464,20.6613006591797 3.00009989738464,19.2479991912842 L3.00009989738464,4.75299978256226 Z M21,3.75 C21,3.33578991889954 20.6641998291016,3 20.25,3 C19.8358001708984,3 19.5,3.33578991889954 19.5,3.75 L19.5,20.25 C19.5,20.6641998291016 19.8358001708984,21 20.25,21 C20.6641998291016,21 21,20.6641998291016 21,20.25 L21,3.75 Z'
     end
     object FloatAnimationDisabled: TFloatAnimation
@@ -53373,15 +53383,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53391,7 +53401,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53415,7 +53425,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53438,13 +53448,13 @@
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M14.6101999282837,2.47046995162964 L14.5333995819092,2.40310001373291 C14.2393999099731,2.17855000495911 13.8179998397827,2.20100998878479 13.5495004653931,2.47046995162964 L13.4823999404907,2.54754996299744 C13.2587003707886,2.84259009361267 13.2810001373291,3.2655200958252 13.5495004653931,3.53498005867004 L15.5209999084473,5.51179981231689 L8.5,5.51179981231689 L8.26686954498291,5.51592016220093 C4.78499984741211,5.63911008834839 2,8.51084995269775 2,12.035400390625 C2,13.7258996963501 2.64070010185242,15.266300201416 3.69169998168945,16.425199508667 L3.7640700340271,16.4946994781494 C3.89495992660522,16.6065006256104 4.06463003158569,16.673999786377 4.25,16.673999786377 C4.66420984268188,16.673999786377 5,16.3369998931885 5,15.9212999343872 C5,15.7481002807617 4.94169998168945,15.5885000228882 4.84372997283936,15.4612998962402 L4.64439010620117,15.2306003570557 C3.92952990531921,14.3627004623413 3.5,13.249400138855 3.5,12.035400390625 C3.5,9.26395988464355 5.73858022689819,7.01725006103516 8.5,7.01725006103516 L15.3809995651245,7.01725006103516 L13.5495004653931,8.85754013061523 L13.4823999404907,8.93463039398193 C13.2587003707886,9.22966957092285 13.2810001373291,9.65260028839111 13.5495004653931,9.92206001281738 C13.842399597168,10.2159996032715 14.3172998428345,10.2159996032715 14.6101999282837,9.92206001281738 L17.792200088501,6.72851991653442 L17.8593006134033,6.65144014358521 C18.0830001831055,6.35640001296997 18.0606002807617,5.93346977233887 17.792200088501,5.6640100479126 L14.6101999282837,2.47046995162964 Z M20.2299995422363,7.57108020782471 C20.0998992919922,7.46224021911621 19.9326000213623,7.39677000045776 19.75,7.39677000045776 C19.3358001708984,7.39677000045776 19,7.73377990722656 19,8.14949035644531 C19,8.33617973327637 19.067699432373,8.50699996948242 19.1791000366211,8.63722038269043 C19.9992008209229,9.53108978271484 20.5,10.7245998382568 20.5,12.035400390625 C20.5,14.8069000244141 18.2614002227783,17.0536003112793 15.5,17.0536003112793 L8.55799961090088,17.0536003112793 L10.463399887085,15.1424999237061 L10.5364999771118,15.0572996139526 C10.7339000701904,14.7896995544434 10.7319002151489,14.420599937439 10.5305004119873,14.1549997329712 L10.463399887085,14.0778999328613 L10.3784999847412,14.0045003890991 C10.1119003295898,13.8065004348755 9.74409008026123,13.808500289917 9.47951030731201,14.0106000900269 L9.4027099609375,14.0778999328613 L6.22072982788086,17.2714996337891 L6.14756011962891,17.3565998077393 C5.95023012161255,17.6242008209229 5.95223999023438,17.9934005737305 6.15361022949219,18.2588996887207 L6.22072982788086,18.3360004425049 L9.4027099609375,21.5294990539551 L9.48682975769043,21.6023998260498 C9.78044033050537,21.8211002349854 10.1970996856689,21.7968006134033 10.463399887085,21.5294990539551 C10.7319002151489,21.2600994110107 10.7541999816895,20.8370990753174 10.5305004119873,20.5421009063721 L10.463399887085,20.4650001525879 L8.56400012969971,18.5590000152588 L15.5,18.5590000152588 L15.733099937439,18.5548992156982 C19.2150001525879,18.4316997528076 22,15.5600004196167 22,12.035400390625 C22,10.3420000076294 21.3570995330811,8.79922962188721 20.3029003143311,7.63964986801147 L20.2299995422363,7.57108020782471 Z'
       object ColorAnimationToggle: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = xFFEFF3F3
-        StopValue = xFFBCF16B
+        StartValue = xFF131B3E
+        StopValue = xFF304FF2
         Trigger = 'IsPressed=true'
         TriggerInverse = 'IsPressed=false'
       end
@@ -53468,15 +53478,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53486,7 +53496,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53510,7 +53520,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53527,13 +53537,13 @@
     object PathIcon: TPath
       StyleName = 'icon'
       Align = Center
-      Size.Width = 24.0
-      Size.Height = 24.0
+      Size.Width = 18.0
+      Size.Height = 18.0
       Size.PlatformDefault = False
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M4.21966981887817,15.5303001403809 C4.51255989074707,15.8232002258301 4.98744010925293,15.8232002258301 5.28033018112183,15.5303001403809 L12,8.81066036224365 L18.7196998596191,15.5303001403809 C19.0125999450684,15.8232002258301 19.4874000549316,15.8232002258301 19.7803001403809,15.5303001403809 C20.0732002258301,15.2374000549316 20.0732002258301,14.7625999450684 19.7803001403809,14.4696998596191 L12.5303001403809,7.21966981887817 C12.2374000549316,6.92678022384644 11.7625999450684,6.92678022384644 11.4696998596191,7.21966981887817 L4.21966981887817,14.4696998596191 C3.92677998542786,14.7625999450684 3.92677998542786,15.2374000549316 4.21966981887817,15.5303001403809 Z'
     end
     object FloatAnimationDisabled: TFloatAnimation
@@ -53555,15 +53565,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53573,7 +53583,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53597,7 +53607,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53614,13 +53624,13 @@
     object PathIcon: TPath
       StyleName = 'icon'
       Align = Center
-      Size.Width = 24.0
-      Size.Height = 24.0
+      Size.Width = 18.0
+      Size.Height = 18.0
       Size.PlatformDefault = False
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M12,3.25 C12.4141998291016,3.25 12.75,3.58578991889954 12.75,4 L12.75,11.25 L20,11.25 C20.4141998291016,11.25 20.75,11.5858001708984 20.75,12 C20.75,12.4141998291016 20.4141998291016,12.75 20,12.75 L12.75,12.75 L12.75,20 C12.75,20.4141998291016 12.4141998291016,20.75 12,20.75 C11.5858001708984,20.75 11.25,20.4141998291016 11.25,20 L11.25,12.75 L4,12.75 C3.58578991889954,12.75 3.25,12.4141998291016 3.25,12 C3.25,11.5858001708984 3.58578991889954,11.25 4,11.25 L11.25,11.25 L11.25,4 C11.25,3.58578991889954 11.5858001708984,3.25 12,3.25 Z'
     end
     object FloatAnimationDisabled: TFloatAnimation
@@ -53642,15 +53652,15 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = x00354044
+      Fill.Color = x00304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       object ColorAnimationHover: TColorAnimation
         PropertyName = 'Fill.Color'
         Duration = 0.12
-        StartValue = x00354044
-        StopValue = xFF354044
+        StartValue = x00304FF2
+        StopValue = x22304FF2
         Trigger = 'IsMouseOver=true'
         TriggerInverse = 'IsMouseOver=false'
       end
@@ -53660,7 +53670,7 @@
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x33465154
+      Fill.Color = x14304FF2
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
@@ -53684,7 +53694,7 @@
       YRadius = 6.0
       Fill.Kind = None
       Stroke.Kind = Solid
-      Stroke.Color = xFFBCF16B
+      Stroke.Color = xFF304FF2
       Margins.Left = 2.0
       Margins.Top = 2.0
       Margins.Right = 2.0
@@ -53701,13 +53711,13 @@
     object PathIcon: TPath
       StyleName = 'icon'
       Align = Center
-      Size.Width = 24.0
-      Size.Height = 24.0
+      Size.Width = 18.0
+      Size.Height = 18.0
       Size.PlatformDefault = False
       HitTest = False
       WrapMode = Fit
       Stroke.Kind = None
-      Fill.Color = xFFEFF3F3
+      Fill.Color = xFF131B3E
       Data.Data = 'M7.75,12 C7.75,12.9665002822876 6.96649980545044,13.75 6,13.75 C5.03350019454956,13.75 4.25,12.9665002822876 4.25,12 C4.25,11.0334997177124 5.03350019454956,10.25 6,10.25 C6.96649980545044,10.25 7.75,11.0334997177124 7.75,12 Z M13.75,12 C13.75,12.9665002822876 12.9665002822876,13.75 12,13.75 C11.0334997177124,13.75 10.25,12.9665002822876 10.25,12 C10.25,11.0334997177124 11.0334997177124,10.25 12,10.25 C12.9665002822876,10.25 13.75,11.0334997177124 13.75,12 Z M18,13.75 C18.9664993286133,13.75 19.75,12.9665002822876 19.75,12 C19.75,11.0334997177124 18.9664993286133,10.25 18,10.25 C17.0335006713867,10.25 16.25,11.0334997177124 16.25,12 C16.25,12.9665002822876 17.0335006713867,13.75 18,13.75 Z'
     end
     object FloatAnimationDisabled: TFloatAnimation
@@ -53731,8 +53741,8 @@
       Size.Width = 100.0
       Size.Height = 24.0
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 26.0
-      TextSettings.FontColor = xFFEFF3F3
+      TextSettings.Font.Size = 32.0
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53752,8 +53762,8 @@
       Size.Width = 100.0
       Size.Height = 24.0
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 23.0
-      TextSettings.FontColor = xFFEFF3F3
+      TextSettings.Font.Size = 28.0
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53773,8 +53783,8 @@
       Size.Width = 100.0
       Size.Height = 24.0
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 20.0
-      TextSettings.FontColor = xFFEFF3F3
+      TextSettings.Font.Size = 27.0
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53794,8 +53804,8 @@
       Size.Width = 100.0
       Size.Height = 24.0
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 17.0
-      TextSettings.FontColor = xFFEFF3F3
+      TextSettings.Font.Size = 24.0
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53816,9 +53826,10 @@
       Size.Height = 24.0
       Size.PlatformDefault = False
       TextSettings.Font.Size = 16.0
-      TextSettings.FontColor = xFFEFF3F3
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
+      TextSettings.Font.Style = [fsBold]
       TextSettings.Trimming = Character
     end
   end
@@ -53835,7 +53846,7 @@
       Size.Height = 24.0
       Size.PlatformDefault = False
       TextSettings.Font.Size = 14.0
-      TextSettings.FontColor = xFFEFF3F3
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53853,8 +53864,8 @@
       Size.Width = 100.0
       Size.Height = 24.0
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 14.0
-      TextSettings.FontColor = xFFADB5B8
+      TextSettings.Font.Size = 17.0
+      TextSettings.FontColor = xFF606B8C
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53873,7 +53884,7 @@
       Size.Height = 24.0
       Size.PlatformDefault = False
       TextSettings.Font.Size = 12.0
-      TextSettings.FontColor = xFFADB5B8
+      TextSettings.FontColor = xFF606B8C
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53892,7 +53903,7 @@
       Size.Height = 24.0
       Size.PlatformDefault = False
       TextSettings.Font.Size = 11.0
-      TextSettings.FontColor = xFFADB5B8
+      TextSettings.FontColor = xFF606B8C
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53911,7 +53922,7 @@
       Size.Height = 24.0
       Size.PlatformDefault = False
       TextSettings.Font.Size = 12.0
-      TextSettings.FontColor = xFFADB5B8
+      TextSettings.FontColor = xFF606B8C
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
@@ -53930,8 +53941,8 @@
       Size.Height = 24.0
       Size.PlatformDefault = False
       TextSettings.Font.Size = 12.0
-      TextSettings.FontColor = xFFADB5B8
-      TextSettings.HorzAlign = Leading
+      TextSettings.FontColor = xFF606B8C
+      TextSettings.HorzAlign = Trailing
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
       TextSettings.HorzAlign = Trailing
@@ -53939,43 +53950,33 @@
   end
   object LayoutNightItem: TLayout
     StyleName = 'nightitem'
-    Size.Width = 150.0
-    Size.Height = 48.0
-    Size.PlatformDefault = False
+    Size.Height = 45.0
     HitTest = False
     ClipChildren = True
+    object RectangleDivider: TRectangle
+      Align = Bottom
+      Size.Height = 1.0
+      Margins.Left = 36.0
+      HitTest = False
+      Stroke.Kind = None
+      Fill.Color = xFFD9DEEE
+    end
     object RectangleActive: TRectangle
       StyleName = 'active'
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = xFF333D40
       Stroke.Kind = None
+      Fill.Color = xFFE1E7FE
       XRadius = 6.0
       YRadius = 6.0
-      object RectangleAccent: TRectangle
-        StyleName = 'accent'
-        Align = Contents
-        HitTest = False
-        Opacity = 1.0
-        Fill.Color = xFFBCF16B
-        Stroke.Kind = None
-        XRadius = 6.0
-        YRadius = 6.0
-        Align = Left
-        Size.Width = 3.0
-        Size.PlatformDefault = False
-        Margins.Top = 8.0
-        Margins.Bottom = 8.0
-      end
     end
     object RectangleHover: TRectangle
-      StyleName = 'hover'
       Align = Contents
       HitTest = False
       Opacity = 0.0
-      Fill.Color = x153D494D
       Stroke.Kind = None
+      Fill.Color = x14304FF2
       XRadius = 6.0
       YRadius = 6.0
       object FloatAnimationHover: TFloatAnimation
@@ -53987,67 +53988,58 @@
         TriggerInverse = 'IsMouseOver=false'
       end
     end
-    object TextNumber: TText
-      StyleName = 'number'
+    object LayoutTrackIcon: TLayout
       Align = Left
+      Size.Width = 36.0
       HitTest = False
-      Size.Width = 38.0
-      Size.Height = 24.0
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 12.0
-      TextSettings.FontColor = xFFADB5B8
-      TextSettings.HorzAlign = Leading
-      TextSettings.WordWrap = False
-      TextSettings.Trimming = Character
-      TextSettings.HorzAlign = Center
+      object PathItemIdle: TPath
+        StyleName = 'idleicon'
+        Align = Center
+        Size.Width = 12.0
+        Size.Height = 12.0
+        Size.PlatformDefault = False
+        HitTest = False
+        WrapMode = Fit
+        Stroke.Kind = None
+        Fill.Color = xFF131B3E
+        Data.Data = 'M5,5.27368021011353 C5,3.56681990623474 6.82608985900879,2.48150992393494 8.32538032531738,3.29730010032654 L20.6870002746582,10.0235004425049 C22.2530994415283,10.875599861145 22.2530994415283,13.1239995956421 20.6870002746582,13.9762001037598 L8.32538032531738,20.7024002075195 C6.82608985900879,21.5181007385254 5,20.4328002929688 5,18.7259998321533 L5,5.27368021011353 Z'
+      end
+      object PathItemLive: TPath
+        StyleName = 'liveicon'
+        Align = Center
+        Size.Width = 14.0
+        Size.Height = 14.0
+        Size.PlatformDefault = False
+        HitTest = False
+        WrapMode = Fit
+        Stroke.Kind = None
+        Fill.Color = xFF304FF2
+        Data.Data = 'M1,6 L4,6 L4,12 L1,12 Z M6,1 L9,1 L9,12 L6,12 Z M11,4 L14,4 L14,12 L11,12 Z'
+        Visible = False
+      end
     end
     object TextDuration: TText
       StyleName = 'duration'
       Align = Right
+      Size.Width = 54.0
+      Margins.Right = 10.0
       HitTest = False
-      Size.Width = 52.0
-      Size.Height = 24.0
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 12.0
-      TextSettings.FontColor = xFFADB5B8
+      TextSettings.Font.Size = 14.0
+      TextSettings.FontColor = xFF606B8C
+      TextSettings.HorzAlign = Trailing
+      TextSettings.WordWrap = False
+    end
+    object TextText: TText
+      StyleName = 'text'
+      Align = Client
+      Margins.Right = 8.0
+      HitTest = False
+      TextSettings.Font.Size = 14.0
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF131B3E
       TextSettings.HorzAlign = Leading
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      TextSettings.HorzAlign = Trailing
-      Margins.Right = 12.0
-    end
-    object LayoutTrackText: TLayout
-      Align = Client
-      HitTest = False
-      Padding.Left = 6.0
-      Padding.Right = 10.0
-      object TextText: TText
-        StyleName = 'text'
-        Align = Top
-        HitTest = False
-        Size.Width = 100.0
-        Size.Height = 27.0
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 14.0
-        TextSettings.FontColor = xFFEFF3F3
-        TextSettings.HorzAlign = Leading
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Margins.Top = 4.0
-      end
-      object TextDetail: TText
-        StyleName = 'detail'
-        Align = Client
-        HitTest = False
-        Size.Width = 100.0
-        Size.Height = 24.0
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 11.0
-        TextSettings.FontColor = xFFADB5B8
-        TextSettings.HorzAlign = Leading
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-      end
     end
   end
   object LayoutNightSurface: TLayout
@@ -54060,12 +54052,12 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = xFF202628
+      Fill.Color = xFFFAFBFE
       Stroke.Kind = None
-      XRadius = 6.0
-      YRadius = 6.0
+      XRadius = 0.0
+      YRadius = 0.0
       Stroke.Kind = Solid
-      Stroke.Color = xFF202628
+      Stroke.Color = xFFFAFBFE
     end
   end
   object LayoutNightPopup: TLayout
@@ -54078,12 +54070,842 @@
       Align = Contents
       HitTest = False
       Opacity = 1.0
-      Fill.Color = xFF2C3639
+      Fill.Color = xFFF7F8FE
       Stroke.Kind = None
       XRadius = 6.0
       YRadius = 6.0
       Stroke.Kind = Solid
-      Stroke.Color = xFF465154
+      Stroke.Color = xFFBEC8E3
+    end
+  end
+  object LayoutNightSpectrum: TLayout
+    StyleName = 'nightspectrum'
+    object RectangleSurface: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Color = xFFF8F9FD
+      Stroke.Kind = Solid
+      Stroke.Color = xFFD9DEEE
+
+      XRadius = 7.0
+      YRadius = 7.0
+    end
+  end
+  object LayoutNightNavSurface: TLayout
+    StyleName = 'nightnavsurface'
+    object RectangleSurface: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Color = xFFF3F5FD
+      Stroke.Kind = Solid
+      Stroke.Color = xFFD9DEEE
+      Sides = [Top]
+      XRadius = 0.0
+      YRadius = 0.0
+    end
+  end
+  object LayoutNightDivider: TLayout
+    StyleName = 'nightdivider'
+    object RectangleSurface: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Color = xFFD9DEEE
+      Stroke.Kind = None
+
+
+      XRadius = 0.0
+      YRadius = 0.0
+    end
+  end
+  object LayoutNightSearch: TLayout
+    StyleName = 'nightsearch'
+    Align = Center
+    Padding.Bottom = 4.000000000000000000
+    Size.Width = 210.000000000000000000
+    Size.Height = 36.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 178
+    FixedHeight = 36
+    object TLayout
+      StyleName = 'bounds'
+      Align = Client
+      Size.Width = 210.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object TRectangle
+        StyleName = 'bg_focused'
+        Align = Contents
+        ClipChildren = True
+        Fill.Color = xFFFAFBFE
+        HitTest = False
+        Opacity = 0.000000000000000000
+        Size.Width = 210.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Color = xFFC0C9DF
+        XRadius = 4.000000000000000000
+        YRadius = 4.000000000000000000
+        object TLayout
+          StyleName = 'focus'
+          Align = Contents
+          Size.Width = 210.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          object TRectangle
+            StyleName = 'Rectangle1Style'
+            Align = Bottom
+            Corners = [BottomLeft, BottomRight]
+            Fill.Kind = None
+            HitTest = False
+            Position.Y = 20.100000381469730000
+            Sides = [Bottom]
+            Size.Width = 210.000000000000000000
+            Size.Height = 11.899999618530270000
+            Size.PlatformDefault = False
+            Stroke.Color = xFF304FF2
+            Stroke.Thickness = 2.000000000000000000
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+            object TLayout
+              StyleName = 'Layout1Style'
+              Align = Top
+              ClipParent = True
+              Size.Width = 210.000000000000000000
+              Size.Height = 9.833333969116211000
+              Size.PlatformDefault = False
+              TabOrder = 0
+            end
+            object TColorAnimation
+              StyleName = 'ColorAnimation1Style'
+              Duration = 0.200000002980232200
+              PropertyName = 'Stroke.Color'
+              StartValue = xFF304FF2
+              StopValue = xFF304FF2
+              Trigger = 'IsFocused=true'
+              TriggerInverse = 'IsFocused=false'
+            end
+          end
+        end
+        object TFloatAnimation
+          StyleName = 'opacity'
+          Duration = 0.200000002980232200
+          PropertyName = 'Opacity'
+          StartValue = 0.000000000000000000
+          StopValue = 1.000000000000000000
+          Trigger = 'IsFocused=true'
+          TriggerInverse = 'IsFocused=false'
+        end
+      end
+      object TRectangle
+        StyleName = 'bg_rest'
+        Align = Contents
+        ClipChildren = True
+        Fill.Color = xFFF5F7FE
+        HitTest = False
+        Size.Width = 210.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Color = xFFC0C9DF
+        XRadius = 4.000000000000000000
+        YRadius = 4.000000000000000000
+        object TColorAnimation
+          StyleName = 'hover'
+          Duration = 0.200000002980232200
+          PropertyName = 'Fill.Color'
+          StartValue = xFFC0C9DF
+          StopValue = x16FFFFFF
+          Trigger = 'IsMouseOver=true'
+          TriggerInverse = 'IsMouseOver=false;IsFocused=false'
+        end
+        object TLayout
+          StyleName = 'focus'
+          Align = Contents
+          Size.Width = 210.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          object TRectangle
+            StyleName = 'Rectangle1Style'
+            Align = Bottom
+            Corners = [BottomLeft, BottomRight]
+            Fill.Kind = None
+            HitTest = False
+            Position.Y = 21.100000381469730000
+            Sides = [Bottom]
+            Size.Width = 210.000000000000000000
+            Size.Height = 10.899999618530270000
+            Size.PlatformDefault = False
+            Stroke.Color = xFF304FF2
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+            object TLayout
+              StyleName = 'Layout1Style'
+              Align = Top
+              ClipParent = True
+              Size.Width = 210.000000000000000000
+              Size.Height = 9.833333969116211000
+              Size.PlatformDefault = False
+              TabOrder = 0
+            end
+          end
+        end
+        object TFloatAnimation
+          StyleName = 'opacity'
+          Duration = 0.200000002980232200
+          PropertyName = 'Opacity'
+          StartValue = 1.000000000000000000
+          StopValue = 0.000000000000000000
+          Trigger = 'IsFocused=true'
+          TriggerInverse = 'IsFocused=false'
+        end
+      end
+      object TBrushObject
+        StyleName = 'foreground'
+        Brush.Color = xFF131B3E
+      end
+      object TBrushObject
+        StyleName = 'selection'
+        Brush.Color = x64304FF2
+      end
+      object TFontObject
+        StyleName = 'font'
+        Font.Size = 14.000000000000000000
+      end
+      object TLayout
+        StyleName = 'content'
+        Align = Client
+        Margins.Left = 5.0
+        Margins.Top = 5.000000000000000000
+        Margins.Right = 20.0
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 86.000000000000000000
+        Size.Height = 21.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+      end
+      object TLayout
+        StyleName = 'buttons'
+        Align = Right
+        Locked = True
+        Margins.Top = 4.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 146.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 28.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        object TClearEditButton
+          StyleName = 'clearbutton'
+          Touch.InteractiveGestures = [LongTap]
+          CanFocus = False
+          Size.Width = 28.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          StyleLookup = 'nightclearglyph'
+          TabOrder = 0
+        end
+      end
+      object TLabel
+        StyleName = 'prompt'
+        StyleLookup = 'nightsearchprompt'
+        Locked = True
+        Opacity = 1.0
+        TextSettings.Font.Size = 14.000000000000000000
+        TextSettings.FontColor = xFF131B3E
+        Visible = False
+        TabOrder = 2
+      end
+      object TButton
+        StyleName = 'search'
+        Align = MostLeft
+        CanFocus = False
+        CanParentFocus = True
+        Cursor = crArrow
+        Margins.Left = 4.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 4.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 178.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 28.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = 'nightsearchglyph'
+        TabOrder = 5
+      end
+    end
+  end
+  object LayoutNightTabs: TLayout
+    StyleName = 'nighttabs'
+    object BrushTabBackground: TBrushObject
+      StyleName = 'scrollbackground'
+      Brush.Color = xFFFAFBFE
+    end
+  end
+  object LayoutNightMiniPlay: TLayout
+    StyleName = 'nightminiplay'
+    object PathMiniPlay: TPath
+      StyleName = 'play'
+      Align = Center
+      Size.Width = 18.0
+      Size.Height = 18.0
+      Size.PlatformDefault = False
+      HitTest = False
+      WrapMode = Fit
+      Stroke.Kind = None
+      Fill.Color = xFF131B3E
+      Data.Data = 'M5,5.27368021011353 C5,3.56681990623474 6.82608985900879,2.48150992393494 8.32538032531738,3.29730010032654 L20.6870002746582,10.0235004425049 C22.2530994415283,10.875599861145 22.2530994415283,13.1239995956421 20.6870002746582,13.9762001037598 L8.32538032531738,20.7024002075195 C6.82608985900879,21.5181007385254 5,20.4328002929688 5,18.7259998321533 L5,5.27368021011353 Z'
+    end
+    object PathMiniPause: TPath
+      StyleName = 'pause'
+      Align = Center
+      Size.Width = 18.0
+      Size.Height = 18.0
+      Size.PlatformDefault = False
+      HitTest = False
+      WrapMode = Fit
+      Stroke.Kind = None
+      Fill.Color = xFF131B3E
+      Data.Data = 'M5.74608993530273,3 C4.77960014343262,3 3.99608993530273,3.78349995613098 3.99608993530273,4.75 L3.99608993530273,19.25 C3.99608993530273,20.2164993286133 4.77960014343262,21 5.74608993530273,21 L9.24608993530273,21 C10.2125997543335,21 10.9961004257202,20.2164993286133 10.9961004257202,19.25 L10.9961004257202,4.75 C10.9961004257202,3.78349995613098 10.2125997543335,3 9.24608993530273,3 L5.74608993530273,3 Z M14.7461004257202,3 C13.7796001434326,3 12.9961004257202,3.78349995613098 12.9961004257202,4.75 L12.9961004257202,19.25 C12.9961004257202,20.2164993286133 13.7796001434326,21 14.7461004257202,21 L18.2460994720459,21 C19.2126007080078,21 19.9960994720459,20.2164993286133 19.9960994720459,19.25 L19.9960994720459,4.75 C19.9960994720459,3.78349995613098 19.2126007080078,3 18.2460994720459,3 L14.7461004257202,3 Z'
+      Visible = False
+    end
+  end
+  object LayoutNightMiniTitle: TLayout
+    StyleName = 'nightminititle'
+    Size.Width = 150.0
+    Size.Height = 48.0
+    Size.PlatformDefault = False
+    object TextText: TText
+      StyleName = 'text'
+      Align = Client
+      HitTest = False
+      Size.Width = 100.0
+      Size.Height = 24.0
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 15.0
+      TextSettings.FontColor = xFF131B3E
+      TextSettings.HorzAlign = Leading
+      TextSettings.WordWrap = False
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.Trimming = Character
+    end
+  end
+  object LayoutNightMenuAction: TLayout
+    StyleName = 'nightmenuaction'
+    object RectangleHover: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Color = xFFF0F3FD
+      Stroke.Kind = None
+      Opacity = 0.0
+      XRadius = 5.0
+      YRadius = 5.0
+      object FloatAnimationHover: TFloatAnimation
+        PropertyName = 'Opacity'
+        Duration = 0.08
+        StartValue = 0.0
+        StopValue = 1.0
+        Trigger = 'IsMouseOver=true'
+        TriggerInverse = 'IsMouseOver=false'
+      end
+    end
+    object TextCaption: TText
+      StyleName = 'text'
+      Align = Client
+      Margins.Left = 12.0
+      HitTest = False
+      TextSettings.Font.Size = 15.0
+      TextSettings.FontColor = xFF131B3E
+      TextSettings.HorzAlign = Leading
+      TextSettings.WordWrap = False
+    end
+  end
+  object LayoutNightNavPlayer: TLayout
+    StyleName = 'nightnavplayer'
+    object LayoutTabGlyph: TLayout
+      Align = Top
+      Size.Height = 34.0
+      HitTest = False
+      object PathTab: TPath
+        StyleName = 'glyph'
+              Size.Width = 20.0
+        Size.Height = 20.0
+        Size.PlatformDefault = False
+        HitTest = False
+        WrapMode = Fit
+        Stroke.Kind = None
+        Fill.Color = xFF606B8C
+        Data.Data = 'M20,2.75 C19.9998359680176,2.51311159133911 19.8877620697021,2.29022073745728 19.6977062225342,2.14880919456482 C19.5076503753662,2.00739765167236 19.2619552612305,1.96409070491791 19.0350036621094,2.03199887275696 L9.03500366210938,5.03199863433838 C8.71769428253174,5.12694549560547 8.50023460388184,5.41878890991211 8.50000381469727,5.74999904632568 L8.50000381469727,15.6269989013672 C7.16426086425781,14.6970100402832 5.36372184753418,14.8105344772339 4.15536499023438,15.9009294509888 C2.94700837135315,16.9913234710693 2.64977335929871,18.7707843780518 3.43814730644226,20.1947059631348 C4.22652149200439,21.6186275482178 5.89241743087769,22.3111743927002 7.45789670944214,21.865795135498 C9.02337551116943,21.4204158782959 10.0752382278442,19.9546699523926 9.99600410461426,18.3289985656738 L10,18.25 L10,10.3080005645752 L18.5,7.75800037384033 L18.5,13.6280002593994 C17.1642570495605,12.6980113983154 15.3637189865112,12.8115358352661 14.1553621292114,13.901930809021 C12.9470052719116,14.9923257827759 12.6497707366943,16.771785736084 13.4381446838379,18.195707321167 C14.2265186309814,19.61962890625 15.8924140930176,20.3121757507324 17.457893371582,19.8667964935303 C19.0233726501465,19.4214172363281 20.0752353668213,17.9556713104248 19.996000289917,16.3299999237061 L20,16.25 Z'
+        Align = Center
+        Position.Y = 9.0
+      end
+    end
+    object RectangleIndicator: TRectangle
+      Align = Bottom
+      Margins.Left = 20.0
+      Margins.Right = 20.0
+      Size.Height = 3.0
+      HitTest = False
+      Fill.Color = xFF304FF2
+      Opacity = 0.0
+      Stroke.Kind = None
+    end
+    object TextCaption: TText
+      StyleName = 'text'
+      Align = Client
+      HitTest = False
+      TextSettings.Font.Size = 13.0
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF606B8C
+    end
+    object RectangleFocus: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Kind = None
+      Stroke.Color = xFF304FF2
+      Opacity = 0.0
+      object FloatAnimationFocus: TFloatAnimation
+        PropertyName = 'Opacity'
+        Duration = 0.08
+        StartValue = 0.0
+        StopValue = 1.0
+        Trigger = 'IsFocused=true'
+        TriggerInverse = 'IsFocused=false'
+      end
+    end
+  end
+  object LayoutNightNavPlaylist: TLayout
+    StyleName = 'nightnavplaylist'
+    object LayoutTabGlyph: TLayout
+      Align = Top
+      Size.Height = 34.0
+      HitTest = False
+      object PathTab: TPath
+        StyleName = 'glyph'
+              Size.Width = 20.0
+        Size.Height = 20.0
+        Size.PlatformDefault = False
+        HitTest = False
+        WrapMode = Fit
+        Stroke.Kind = None
+        Fill.Color = xFF606B8C
+        Data.Data = 'M3.25,17.5 C3.704829454422,17.4871349334717 4.13072490692139,17.7224349975586 4.36193466186523,18.1143245697021 C4.59314441680908,18.5062141418457 4.59314441680908,18.9927864074707 4.36193466186523,19.3846759796143 C4.13072490692139,19.7765655517578 3.70482993125916,20.0118656158447 3.25000047683716,19.9990005493164 C2.57367849349976,19.9798717498779 2.0353422164917,19.4260921478271 2.03534245491028,18.7495002746582 C2.03534269332886,18.0729084014893 2.57367920875549,17.5191287994385 3.25000095367432,17.5 M6.75000095367432,18 L21.25,18 C21.6442832946777,18.0001201629639 21.9711513519287,18.305513381958 21.998025894165,18.698881149292 C22.0249004364014,19.092248916626 21.742603302002,19.4392566680908 21.3519992828369,19.4930000305176 L21.25,19.5 L6.75,19.5 C6.35571575164795,19.4998798370361 6.02884817123413,19.1944885253906 6.0019736289978,18.8011207580566 C5.97509908676147,18.4077529907227 6.25739526748657,18.0607433319092 6.64799976348877,18.0069999694824 Z L21.25,18 Z M3.25000095367432,11 C3.70483040809631,10.9871349334717 4.1307258605957,11.2224349975586 4.36193561553955,11.6143245697021 C4.5931453704834,12.0062141418457 4.5931453704834,12.4927864074707 4.36193561553955,12.8846759796143 C4.1307258605957,13.2765655517578 3.70483088493347,13.5118656158447 3.25000143051147,13.4990005493164 C2.57367944717407,13.4798707962036 2.03534317016602,12.9260931015015 2.03534340858459,12.2495002746582 C2.03534364700317,11.5729084014893 2.57368016242981,11.0191297531128 3.25000190734863,11 M6.75000190734863,11.5 L21.2500019073486,11.5 C21.6442852020264,11.5001211166382 21.9711532592773,11.805513381958 21.9980278015137,12.1988801956177 C22.02490234375,12.5922470092773 21.7426052093506,12.9392566680908 21.3520011901855,12.9930000305176 L21.25,13 L6.75,13 C6.35571575164795,12.9998798370361 6.02884817123413,12.694486618042 6.0019736289978,12.3011198043823 C5.97509908676147,11.9077520370483 6.25739526748657,11.5607433319092 6.64799976348877,11.5069999694824 Z L21.2500019073486,11.5 Z M3.25000190734863,4.5 C3.70483326911926,4.48713207244873 4.1307315826416,4.72243118286133 4.36194324493408,5.1143217086792 C4.59315490722656,5.50621223449707 4.59315538406372,5.9927864074707 4.3619441986084,6.38467741012573 C4.13073301315308,6.77656841278076 3.70483493804932,7.01186800003052 3.25000357627869,6.99900054931641 C2.57368493080139,6.97986650466919 2.0353536605835,6.42608880996704 2.03535413742065,5.74949932098389 C2.03535461425781,5.07291030883789 2.57368659973145,4.51913356781006 3.25000500679016,4.5 M6.75000476837158,5 L21.2500038146973,5 C21.644287109375,5.00012111663818 21.971155166626,5.30551338195801 21.9980297088623,5.69888067245483 C22.0249042510986,6.09224796295166 21.7426071166992,6.43925666809082 21.3520030975342,6.49300003051758 L21.2500038146973,6.5 L6.75,6.5 C6.35571575164795,6.49987936019897 6.02884817123413,6.19448757171631 6.0019736289978,5.80112028121948 C5.97509908676147,5.40775299072266 6.25739526748657,5.06074333190918 6.64799976348877,5.00699996948242 Z L21.2500038146973,5 Z'
+        Align = Center
+        Position.Y = 9.0
+      end
+    end
+    object RectangleIndicator: TRectangle
+      Align = Bottom
+      Margins.Left = 20.0
+      Margins.Right = 20.0
+      Size.Height = 3.0
+      HitTest = False
+      Fill.Color = xFF304FF2
+      Opacity = 0.0
+      Stroke.Kind = None
+    end
+    object TextCaption: TText
+      StyleName = 'text'
+      Align = Client
+      HitTest = False
+      TextSettings.Font.Size = 13.0
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF606B8C
+    end
+    object RectangleFocus: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Kind = None
+      Stroke.Color = xFF304FF2
+      Opacity = 0.0
+      object FloatAnimationFocus: TFloatAnimation
+        PropertyName = 'Opacity'
+        Duration = 0.08
+        StartValue = 0.0
+        StopValue = 1.0
+        Trigger = 'IsFocused=true'
+        TriggerInverse = 'IsFocused=false'
+      end
+    end
+  end
+  object TLayout
+    StyleName = 'nightsearchglyph'
+    Align = Center
+    Size.Width = 32.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 283
+    object TRectangle
+      StyleName = 'background_pressed'
+      Align = Client
+      Fill.Color = x08FFFFFF
+      HitTest = False
+      Opacity = 0.000000000000000000
+      Size.Width = 32.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 4.000000000000000000
+      YRadius = 4.000000000000000000
+      object TFloatAnimation
+        StyleName = 'opacity'
+        Duration = 0.001000000047497451
+        PropertyName = 'Opacity'
+        StartValue = 0.000000000000000000
+        StopValue = 1.000000000000000000
+        Trigger = 'IsPressed=true'
+        TriggerInverse = 'IsPressed=false'
+      end
+    end
+    object TRectangle
+      StyleName = 'background'
+      Align = Client
+      Fill.Color = x00FFFFFF
+      HitTest = False
+      Size.Width = 32.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      Stroke.Cap = Round
+      XRadius = 4.000000000000000000
+      YRadius = 4.000000000000000000
+      object TFloatAnimation
+        StyleName = 'opacity'
+        Duration = 0.001000000047497451
+        PropertyName = 'Opacity'
+        StartValue = 1.000000000000000000
+        StopValue = 0.000000000000000000
+        Trigger = 'IsPressed=true'
+        TriggerInverse = 'IsPressed=false'
+      end
+      object TColorAnimation
+        StyleName = 'hover'
+        Duration = 0.200000002980232200
+        PropertyName = 'Fill.Color'
+        StartValue = x00FFFFFF
+        StopValue = x14304FF2
+        Trigger = 'IsMouseOver=true'
+        TriggerInverse = 'IsMouseOver=false'
+      end
+    end
+    object TPath
+      StyleName = 'icon'
+      Align = Center
+      Data.Path = {
+        8A0000000000000000006841000058410200000000006841992A5A4102000000
+        3F356741A60A5C410200000027A0654127A05D4102000000A60A64413F355F41
+        02000000992A6241000060410200000000006041000060410200000067D55D41
+        00006041020000005AF55B413F355F4102000000D95F5A4127A05D4101000000
+        FB3F184100801B4102000000A96A10414D15224102000000FD9F0741992A2741
+        0200000005C0FB401AC02A4102000000A96AE840E63F2E4102000000F67FD440
+        00003041020000000000C040000030410200000052D5AF400000304102000000
+        FB3FA0405AF52E4102000000FB3F91400DE02C4102000000FB3F8240C1CA2A41
+        02000000F67F684067D5274102000000F67F4E400000244102000000F67F3440
+        992A204102000000B9AA1C4057951B410200000015000740FB3F164102000000
+        4755E33F52D51041020000008FAABE3F03E00A41020000000000A03F03600441
+        020000007155813F05C0FB40020000005855533F05C0ED4002000000F8FF313F
+        05C0DE4002000000A8AA103F05C0CF40020000000000003FAE2AC04002000000
+        0000003F0000B040020000000000003F52D59F4002000000A8AA103FFB3F9040
+        02000000F8FF313FFB3F8140020000005855533FF67F6440020000007155813F
+        F67F4840020000000000A03FF67F2E40020000008FAABE3FF67F144002000000
+        4755E33FA4AAF93F02000000150007401500CF3F02000000B9AA1C40CEAAA33F
+        02000000F67F344050557D3F02000000F67F4E400000403F02000000F67F6840
+        B0AA023F02000000FB3F8240B0AAA63E02000000FB3F9140DEFF473E02000000
+        FB3FA0405A55853D0200000052D5AF4000000000020000000000C04000000000
+        02000000AE2AD040000000000200000005C0DF405A55853D0200000005C0EE40
+        DEFF473E0200000005C0FD40B0AAA63E0200000003E00541B0AA023F02000000
+        03600C410000403F0200000003E0124150557D3F02000000ACCA1841CEAAA33F
+        02000000FD1F1E411500CF3F02000000DB8A2341A4AAF93F02000000992A2841
+        F67F14400200000000002C41F67F2E400200000067D52F41F67F484002000000
+        C1CA3241F67F6440020000000DE03441FB3F8140020000005AF53641FB3F9040
+        020000000000384152D59F4002000000000038410000B0400200000000003841
+        F67FC440020000003F353641F67FD8400200000027A032410000EC4002000000
+        F31F2F415C55FF40020000004D152A41A96A08410200000034802341FB3F1041
+        0100000027A06541D95F5241020000003F3567415AF553410200000000006841
+        67D5554102000000000068410000584103000000000068410000584100000000
+        000028410000B040020000000000284152D5A24002000000F31F2741AE2A9640
+        02000000D95F254100008A400200000074B5234147557B40020000008C4A2141
+        5C55644002000000FD1F1E4115004F4002000000A60A1B41A4AA394002000000
+        AC4A1741992A26400200000003E01241F67F1440020000005A750E4152D50240
+        0200000057950941CEAAE73F02000000FB3F04411500CF3F0200000052D5FD40
+        A4AAB53F020000005C55F2405C55A23F020000000000E640EBFF943F02000000
+        52D5D9401500873F02000000AE2ACD400000803F020000000000C0400000803F
+        02000000AE2AAC400000803F020000000A80994047558F3F0200000000008840
+        2A00AE3F02000000EBFF6C400000CC3F02000000F67F4E40EBFFF43F02000000
+        F67F3440F67F144002000000F67F1A40F67F2E400200000067D50540EBFF4C40
+        02000000EBFFEC3F00007040020000001500CF3F0A808940020000000000C03F
+        AE2A9C40020000000000C03F0000B040020000000000C03F0000C44002000000
+        1500CF3F05C0D64002000000EBFFEC3FFB3FE840020000000A80054005C0F940
+        0200000000001A4000800441020000000000344000000B410200000000004E40
+        0080114102000000F67F6C40FD9F16410200000005C0874003601A4102000000
+        FB3F9940FD1F1E41020000000000AC4000002041020000000000C04000002041
+        0200000052D5D3400000204102000000F67FE640FD1F1E41020000000000F840
+        03601A410200000005C00441A68A16410200000003600C410360114102000000
+        03E0124103E00A410200000003601941036004410200000000801E410A80F940
+        02000000E63F22410000E840020000004D152641F67FD6400200000000002841
+        52D5C34002000000000028410000B04003000000000028410000B040}
+      Fill.Color = xFF606B8C
+      HitTest = False
+      Size.Width = 15.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      WrapMode = Fit
+      object TFloatAnimation
+        StyleName = 'w'
+        AnimationType = InOut
+        Duration = 0.300000011920929000
+        Interpolation = Back
+        PropertyName = 'Width'
+        StartValue = 15.000000000000000000
+        StopValue = 11.000000000000000000
+        Trigger = 'IsPressed=true'
+        TriggerInverse = 'IsPressed=false'
+      end
+    end
+  end
+  object TLayout
+    StyleName = 'nightclearglyph'
+    Align = Center
+    Size.Width = 26.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 314
+    object TRectangle
+      StyleName = 'background'
+      Align = Client
+      Fill.Color = x00FFFFFF
+      HitTest = False
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      Stroke.Cap = Round
+      XRadius = 4.000000000000000000
+      YRadius = 4.000000000000000000
+      object TFloatAnimation
+        StyleName = 'opacity'
+        Duration = 0.001000000047497451
+        PropertyName = 'Opacity'
+        StartValue = 1.000000000000000000
+        StopValue = 0.000000000000000000
+        Trigger = 'IsPressed=true'
+        TriggerInverse = 'IsPressed=false'
+      end
+      object TColorAnimation
+        StyleName = 'hover'
+        Duration = 0.200000002980232200
+        PropertyName = 'Fill.Color'
+        StartValue = x00FFFFFF
+        StopValue = x14304FF2
+        Trigger = 'IsMouseOver=true'
+        TriggerInverse = 'IsMouseOver=false'
+      end
+    end
+    object TRectangle
+      StyleName = 'background_pressed'
+      Align = Client
+      Fill.Color = x08FFFFFF
+      HitTest = False
+      Opacity = 0.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 4.000000000000000000
+      YRadius = 4.000000000000000000
+      object TFloatAnimation
+        StyleName = 'opacity'
+        Duration = 0.001000000047497451
+        PropertyName = 'Opacity'
+        StartValue = 0.000000000000000000
+        StopValue = 1.000000000000000000
+        Trigger = 'IsPressed=true'
+        TriggerInverse = 'IsPressed=false'
+      end
+    end
+    object TPath
+      StyleName = 'icon'
+      Align = Center
+      Data.Path = {
+        46000000000000000000C040FB3FDE40010000001500E73FE63F324102000000
+        5C55D63F32553441020000005C55C23FD95F3541020000001500AB3FD95F3541
+        020000001500933FD95F35410200000050557D3F325534410200000000005C3F
+        E63F324102000000B0AA3A3F992A304102000000F8FF293F27A02D4102000000
+        F8FF293F27A02A4102000000F8FF293F74B5274102000000B0AA3A3F3F352541
+        0200000000005C3FF31F23410100000005C0A1400000C0400100000000005C3F
+        1500E73F02000000B0AA3A3F5C55D63F02000000F8FF293FD6FFC13F02000000
+        F8FF293FD6FFA93F02000000F8FF293F2A009E3F02000000B0AA2E3F1500933F
+        020000000000383FEBFF883F020000005055413FA8AA7C3F0200000050554D3F
+        B0AA6A3F0200000000005C3F00005C3F0200000000006C3F00004C3F02000000
+        08007E3F0000403F02000000EBFF883F0000383F02000000CEAA933FB0AA2E3F
+        0200000015009F3FF8FF293F020000001500AB3FF8FF293F020000005C55C23F
+        F8FF293F020000005C55D63FB0AA3A3F020000001500E73F00005C3F01000000
+        0000C04005C0A14001000000F31F234100005C3F020000003F352541B0AA3A3F
+        0200000074B52741F8FF293F0200000027A02A41F8FF293F0200000027A02D41
+        F8FF293F02000000992A3041B0AA3A3F02000000E63F324100005C3F02000000
+        3255344150557D3F02000000D95F35411500933F02000000D95F35411500AB3F
+        02000000D95F35415C55C23F02000000325534415C55D63F02000000E63F3241
+        1500E73F01000000FB3FDE400000C04001000000E63F3241F31F234102000000
+        325534413F35254102000000D95F35411AC0274102000000D95F35411AC02A41
+        02000000D95F3541E63F2C41020000004D153541CEAA2D4102000000CC7F3441
+        00002F4102000000B3EA3341E63F304102000000F31F3341D95F314102000000
+        F31F3241D95F3241020000003F3531418C4A3341020000004D153041A60A3441
+        020000001AC02E4127A034410200000034802D41F31F354102000000F31F2C41
+        D95F35410200000027A02A41D95F35410200000074B52741D95F354102000000
+        3F3525413255344102000000F31F2341E63F3241010000000000C040FB3FDE40
+        030000000000C040FB3FDE40}
+      Fill.Color = xC8FFFFFF
+      HitTest = False
+      Size.Width = 12.000000000000000000
+      Size.Height = 12.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      WrapMode = Fit
+    end
+  end
+  object LayoutNightsearchprompt: TLayout
+    StyleName = 'nightsearchprompt'
+    HitTest = False
+    object TextText: TText
+      StyleName = 'text'
+      Align = Client
+      Margins.Left = 6.0
+      HitTest = False
+      TextSettings.Font.Size = 14.0
+      TextSettings.FontColor = xFF606B8C
+      TextSettings.HorzAlign = Leading
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+    end
+  end
+  object LayoutNightcomboitem: TLayout
+    StyleName = 'nightcomboitem'
+    HitTest = False
+    object TextText: TText
+      StyleName = 'text'
+      Align = Client
+      Margins.Left = 6.0
+      HitTest = False
+      TextSettings.Font.Size = 14.0
+      TextSettings.FontColor = xFF131B3E
+      TextSettings.HorzAlign = Leading
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+    end
+  end
+  object Active: TLayout
+    StyleName = 'nightnavplayeractive'
+    object LayoutTabGlyph: TLayout
+      Align = Top
+      Size.Height = 34.0
+      HitTest = False
+      object PathTab: TPath
+        StyleName = 'glyph'
+              Size.Width = 20.0
+        Size.Height = 20.0
+        Size.PlatformDefault = False
+        HitTest = False
+        WrapMode = Fit
+        Stroke.Kind = None
+        Fill.Color = xFF304FF2
+        Data.Data = 'M20,2.75 C19.9998359680176,2.51311159133911 19.8877620697021,2.29022073745728 19.6977062225342,2.14880919456482 C19.5076503753662,2.00739765167236 19.2619552612305,1.96409070491791 19.0350036621094,2.03199887275696 L9.03500366210938,5.03199863433838 C8.71769428253174,5.12694549560547 8.50023460388184,5.41878890991211 8.50000381469727,5.74999904632568 L8.50000381469727,15.6269989013672 C7.16426086425781,14.6970100402832 5.36372184753418,14.8105344772339 4.15536499023438,15.9009294509888 C2.94700837135315,16.9913234710693 2.64977335929871,18.7707843780518 3.43814730644226,20.1947059631348 C4.22652149200439,21.6186275482178 5.89241743087769,22.3111743927002 7.45789670944214,21.865795135498 C9.02337551116943,21.4204158782959 10.0752382278442,19.9546699523926 9.99600410461426,18.3289985656738 L10,18.25 L10,10.3080005645752 L18.5,7.75800037384033 L18.5,13.6280002593994 C17.1642570495605,12.6980113983154 15.3637189865112,12.8115358352661 14.1553621292114,13.901930809021 C12.9470052719116,14.9923257827759 12.6497707366943,16.771785736084 13.4381446838379,18.195707321167 C14.2265186309814,19.61962890625 15.8924140930176,20.3121757507324 17.457893371582,19.8667964935303 C19.0233726501465,19.4214172363281 20.0752353668213,17.9556713104248 19.996000289917,16.3299999237061 L20,16.25 Z'
+        Align = Center
+        Position.Y = 9.0
+      end
+    end
+    object RectangleIndicator: TRectangle
+      Align = Bottom
+      Margins.Left = 20.0
+      Margins.Right = 20.0
+      Size.Height = 3.0
+      HitTest = False
+      Fill.Color = xFF304FF2
+      Opacity = 1.0
+      Stroke.Kind = None
+    end
+    object TextCaption: TText
+      StyleName = 'text'
+      Align = Client
+      HitTest = False
+      TextSettings.Font.Size = 13.0
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF304FF2
+    end
+    object RectangleFocus: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Kind = None
+      Stroke.Color = xFF304FF2
+      Opacity = 0.0
+      object FloatAnimationFocus: TFloatAnimation
+        PropertyName = 'Opacity'
+        Duration = 0.08
+        StartValue = 0.0
+        StopValue = 1.0
+        Trigger = 'IsFocused=true'
+        TriggerInverse = 'IsFocused=false'
+      end
+    end
+  end
+  object Active: TLayout
+    StyleName = 'nightnavplaylistactive'
+    object LayoutTabGlyph: TLayout
+      Align = Top
+      Size.Height = 34.0
+      HitTest = False
+      object PathTab: TPath
+        StyleName = 'glyph'
+              Size.Width = 20.0
+        Size.Height = 20.0
+        Size.PlatformDefault = False
+        HitTest = False
+        WrapMode = Fit
+        Stroke.Kind = None
+        Fill.Color = xFF304FF2
+        Data.Data = 'M3.25,17.5 C3.704829454422,17.4871349334717 4.13072490692139,17.7224349975586 4.36193466186523,18.1143245697021 C4.59314441680908,18.5062141418457 4.59314441680908,18.9927864074707 4.36193466186523,19.3846759796143 C4.13072490692139,19.7765655517578 3.70482993125916,20.0118656158447 3.25000047683716,19.9990005493164 C2.57367849349976,19.9798717498779 2.0353422164917,19.4260921478271 2.03534245491028,18.7495002746582 C2.03534269332886,18.0729084014893 2.57367920875549,17.5191287994385 3.25000095367432,17.5 M6.75000095367432,18 L21.25,18 C21.6442832946777,18.0001201629639 21.9711513519287,18.305513381958 21.998025894165,18.698881149292 C22.0249004364014,19.092248916626 21.742603302002,19.4392566680908 21.3519992828369,19.4930000305176 L21.25,19.5 L6.75,19.5 C6.35571575164795,19.4998798370361 6.02884817123413,19.1944885253906 6.0019736289978,18.8011207580566 C5.97509908676147,18.4077529907227 6.25739526748657,18.0607433319092 6.64799976348877,18.0069999694824 Z L21.25,18 Z M3.25000095367432,11 C3.70483040809631,10.9871349334717 4.1307258605957,11.2224349975586 4.36193561553955,11.6143245697021 C4.5931453704834,12.0062141418457 4.5931453704834,12.4927864074707 4.36193561553955,12.8846759796143 C4.1307258605957,13.2765655517578 3.70483088493347,13.5118656158447 3.25000143051147,13.4990005493164 C2.57367944717407,13.4798707962036 2.03534317016602,12.9260931015015 2.03534340858459,12.2495002746582 C2.03534364700317,11.5729084014893 2.57368016242981,11.0191297531128 3.25000190734863,11 M6.75000190734863,11.5 L21.2500019073486,11.5 C21.6442852020264,11.5001211166382 21.9711532592773,11.805513381958 21.9980278015137,12.1988801956177 C22.02490234375,12.5922470092773 21.7426052093506,12.9392566680908 21.3520011901855,12.9930000305176 L21.25,13 L6.75,13 C6.35571575164795,12.9998798370361 6.02884817123413,12.694486618042 6.0019736289978,12.3011198043823 C5.97509908676147,11.9077520370483 6.25739526748657,11.5607433319092 6.64799976348877,11.5069999694824 Z L21.2500019073486,11.5 Z M3.25000190734863,4.5 C3.70483326911926,4.48713207244873 4.1307315826416,4.72243118286133 4.36194324493408,5.1143217086792 C4.59315490722656,5.50621223449707 4.59315538406372,5.9927864074707 4.3619441986084,6.38467741012573 C4.13073301315308,6.77656841278076 3.70483493804932,7.01186800003052 3.25000357627869,6.99900054931641 C2.57368493080139,6.97986650466919 2.0353536605835,6.42608880996704 2.03535413742065,5.74949932098389 C2.03535461425781,5.07291030883789 2.57368659973145,4.51913356781006 3.25000500679016,4.5 M6.75000476837158,5 L21.2500038146973,5 C21.644287109375,5.00012111663818 21.971155166626,5.30551338195801 21.9980297088623,5.69888067245483 C22.0249042510986,6.09224796295166 21.7426071166992,6.43925666809082 21.3520030975342,6.49300003051758 L21.2500038146973,6.5 L6.75,6.5 C6.35571575164795,6.49987936019897 6.02884817123413,6.19448757171631 6.0019736289978,5.80112028121948 C5.97509908676147,5.40775299072266 6.25739526748657,5.06074333190918 6.64799976348877,5.00699996948242 Z L21.2500038146973,5 Z'
+        Align = Center
+        Position.Y = 9.0
+      end
+    end
+    object RectangleIndicator: TRectangle
+      Align = Bottom
+      Margins.Left = 20.0
+      Margins.Right = 20.0
+      Size.Height = 3.0
+      HitTest = False
+      Fill.Color = xFF304FF2
+      Opacity = 1.0
+      Stroke.Kind = None
+    end
+    object TextCaption: TText
+      StyleName = 'text'
+      Align = Client
+      HitTest = False
+      TextSettings.Font.Size = 13.0
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF304FF2
+    end
+    object RectangleFocus: TRectangle
+      Align = Contents
+      HitTest = False
+      Fill.Kind = None
+      Stroke.Color = xFF304FF2
+      Opacity = 0.0
+      object FloatAnimationFocus: TFloatAnimation
+        PropertyName = 'Opacity'
+        Duration = 0.08
+        StartValue = 0.0
+        StopValue = 1.0
+        Trigger = 'IsFocused=true'
+        TriggerInverse = 'IsFocused=false'
+      end
     end
   end
 end

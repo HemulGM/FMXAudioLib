@@ -1,23 +1,5 @@
 ﻿unit FMXAudio.Codec.VorbisTypes;
 
-{
-  FMXAudio.Codec.VorbisTypes.pas - Vorbis I codec types and constants
-
-  Implements the Ogg Vorbis I data structures as defined in:
-    https://xiph.org/vorbis/doc/Vorbis_I_spec.html
-
-  Key structural facts:
-    - Vorbis uses LSB-first bit packing (opposite of FLAC)
-    - Three header packets: identification, comment, setup
-    - Audio packets use MDCT with overlapping windows (short/long blocks)
-    - Codebooks encode both Huffman scalar values and vector quantization
-    - Floors shape the spectral envelope; residues encode the residual signal
-    - Channel coupling uses M/S (magnitude/angle) pairs
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

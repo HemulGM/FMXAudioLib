@@ -1,9 +1,5 @@
 ﻿unit FMXAudio.WMA.Lossless;
-// Decoder-only Delphi adaptation of FFmpeg n7.1 wmalosslessdec.c.
-// Copyright (c) 2007 Baptiste Coudurier, Benjamin Larsson, Ulion
-// Copyright (c) 2008-2011 Sascha Sommer, Benjamin Larsson
-// Copyright (c) 2011 Andreas Öman; 2011-2012 Mashiat Sarker Shakkhar
-// LGPL-2.1-or-later. See Licenses/COPYING.LGPLv2.1.
+
 {$Q-}
 {$R-}
 

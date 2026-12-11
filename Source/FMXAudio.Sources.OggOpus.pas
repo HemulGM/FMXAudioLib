@@ -3,10 +3,7 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  FMXAudio.Types,
-  FMXAudio.Sources,
+  System.SysUtils, System.Classes, FMXAudio.Types, FMXAudio.Sources,
   FMXAudio.Codec.OggPageReader;
 
 type
@@ -34,10 +31,7 @@ type
 implementation
 
 uses
-  System.Math,
-  FMXAudio.Opus,
-  FMXAudio.Opus.Packet,
-  FMXAudio.Codec.OggTypes;
+  System.Math, FMXAudio.Opus, FMXAudio.Opus.Packet, FMXAudio.Codec.OggTypes;
 
 function Signature(const Data: TBytes; const Value: AnsiString): Boolean;
 var
@@ -236,3 +230,4 @@ begin
 end;
 
 end.
+

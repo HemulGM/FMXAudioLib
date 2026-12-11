@@ -4,25 +4,22 @@ interface
 
 {$IFDEF ANDROID}
 uses
-  Androidapi.JNIBridge,
-  Androidapi.JNI.JavaTypes,
-  Androidapi.JNI.GraphicsContentViewText,
-  FMXAudio.UI.OS;
+  Androidapi.JNIBridge, Androidapi.JNI.JavaTypes,
+  Androidapi.JNI.GraphicsContentViewText, FMXAudio.UI.OS;
 
 type
   JAudioOSBridge = interface;
 
   JAudioOSBridgeClass = interface(JObjectClass)
     ['{9DF1CF26-E7DF-49AD-A77E-DBD202B365D8}']
-    {class} function init(Context: JContext): JAudioOSBridge; cdecl;
+    {class}         function init(Context: JContext): JAudioOSBridge; cdecl;
   end;
 
   [JavaSignature('org/fmxaudio/ui/AudioOSBridge')]
   JAudioOSBridge = interface(JObject)
     ['{6A6D0769-8790-434C-A395-C3B0D7206F90}']
     procedure setActive(Value: Boolean); cdecl;
-    procedure setMetadata(MediaID, Title, Artist, Album, ArtworkURI: JString;
-      ArtworkData: TJavaArray<Byte>; Duration: Int64); cdecl;
+    procedure setMetadata(MediaID, Title, Artist, Album, ArtworkURI: JString; ArtworkData: TJavaArray<Byte>; Duration: Int64); cdecl;
     procedure setPlayback(State: Integer; Position, Actions: Int64); cdecl;
     function requestAudioFocus: Boolean; cdecl;
     procedure abandonAudioFocus; cdecl;
@@ -55,11 +52,8 @@ implementation
 
 {$IFDEF ANDROID}
 uses
-  System.SysUtils,
-  System.Classes,
-  System.Math,
-  Androidapi.Helpers,
-  FMXAudio.Types;
+  System.SysUtils, System.Classes, System.Math, Androidapi.Helpers,
+  Androidapi.Jni, FMXAudio.Types;
 
 constructor TAndroidAudioOSIntegration.Create;
 begin
@@ -94,7 +88,8 @@ var
 begin
   Bytes := TJavaArray<Byte>.Create(Length(Value.ArtworkData));
   try
-    if Bytes.Length > 0 then Move(Value.ArtworkData[0], Bytes.Data^, Bytes.Length);
+    if Bytes.Length > 0 then
+      Move(Value.ArtworkData[0], Bytes.Data^, Bytes.Length);
     FBridge.setMetadata(StringToJString(Value.MediaID), StringToJString(Value.Title),
       StringToJString(Value.Artist), StringToJString(Value.Album),
       StringToJString(Value.ArtworkURI), Bytes, Max(Int64(0), Value.Duration) div 1000);
@@ -109,22 +104,34 @@ var
   Actions: Int64;
 begin
   case Value.State of
-    TPlayerState.Closed: State := 0; // PlaybackState.STATE_NONE
-    TPlayerState.Ready: State := 1; // STATE_STOPPED
-    TPlayerState.Playing: State := 3;
-    TPlayerState.Paused: State := 2;
-    TPlayerState.Ended: State := 1;
+    TPlayerState.Closed:
+      State := 0; // PlaybackState.STATE_NONE
+      TPlayerState.Ready:
+      State := 1; // STATE_STOPPED
+      TPlayerState.Playing:
+      State := 3;
+    TPlayerState.Paused:
+      State := 2;
+    TPlayerState.Ended:
+      State := 1;
   else
     State := 7; // STATE_ERROR
   end;
-  if Value.Buffering then State := 6; // STATE_BUFFERING
+  if Value.Buffering then
+    State := 6; // STATE_BUFFERING
   Actions := 0;
-  if TAudioOSAction.Play in Value.Actions then Actions := Actions or 4;
-  if TAudioOSAction.Pause in Value.Actions then Actions := Actions or 2;
-  if TAudioOSAction.Stop in Value.Actions then Actions := Actions or 1;
-  if TAudioOSAction.Next in Value.Actions then Actions := Actions or 32;
-  if TAudioOSAction.Previous in Value.Actions then Actions := Actions or 16;
-  if TAudioOSAction.Seek in Value.Actions then Actions := Actions or 256;
+  if TAudioOSAction.Play in Value.Actions then
+    Actions := Actions or 4;
+  if TAudioOSAction.Pause in Value.Actions then
+    Actions := Actions or 2;
+  if TAudioOSAction.Stop in Value.Actions then
+    Actions := Actions or 1;
+  if TAudioOSAction.Next in Value.Actions then
+    Actions := Actions or 32;
+  if TAudioOSAction.Previous in Value.Actions then
+    Actions := Actions or 16;
+  if TAudioOSAction.Seek in Value.Actions then
+    Actions := Actions or 256;
   FBridge.setPlayback(State, Max(Int64(0), Value.Position) div 1000, Actions);
 end;
 
@@ -145,7 +152,8 @@ begin
   Command := Default(TAudioOSCommand);
   Kind := FBridge.pollCommand;
   Result := (Kind > 0) and (Kind <= Ord(High(TAudioOSCommandKind)));
-  if not Result then Exit;
+  if not Result then
+    Exit;
   Command.Kind := TAudioOSCommandKind(Kind);
   if Command.Kind = TAudioOSCommandKind.Seek then
     Command.Position := Min(Max(Int64(0), FBridge.commandPosition), High(Int64) div 1000) * 1000;
@@ -158,3 +166,4 @@ end;
 {$ENDIF}
 
 end.
+

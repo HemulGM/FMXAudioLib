@@ -1,17 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.CeltBands;
 
-{
-  FMXAudio.Opus.Core.CeltBands.pas - CELT band decoding: energy unquantisation, bit
-  allocation and PVQ band decoding (decoder paths only).
-
-  Ported from libopus 1.5.2 celt/quant_bands.c, celt/rate.c and celt/bands.c
-  (float build). Copyright (c) 2007-2011 Xiph.Org Foundation, Jean-Marc Valin,
-  Timothy B. Terriberry; BSD license.
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

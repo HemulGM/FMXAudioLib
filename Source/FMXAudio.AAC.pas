@@ -1,9 +1,5 @@
 ﻿unit FMXAudio.AAC;
 
-// AAC-LC scalar decoder adapted from FFmpeg n7.1 aacdec.c/proc/dsp.
-// Copyright (c) 2005-2006 Oded Shimon; 2006-2007 Maxim Gavrilov;
-// 2008-2013 Alex Converse. LGPL-2.1-or-later; see reference originals.
-
 interface
 
 uses
@@ -738,7 +734,7 @@ var
   TNSPresent: array[0..1] of Boolean;
   CoreMode: array[0..1] of Boolean;
   Mask: array[0..119] of Boolean;
-  First, ChannelCount, StereoMode, MaxSFB, Gain, NoiseLevel, NoiseOffset, Offset, Count, Base: Integer;
+  First, ChannelCount, StereoMode, Gain, NoiseLevel, NoiseOffset, Offset, Count, Base: Integer;
   Spectrum: TFloatSamples;
 begin
   Independent := FBits.ReadBit;
@@ -807,6 +803,7 @@ begin
     CommonTW := False;
     TNSOnLR := True;
     StereoMode := 0;
+    var MaxSFB := 0;
     FillChar(Mask, SizeOf(Mask), 0);
     if (ChannelCount = 2) and not CoreMode[0] and not CoreMode[1] then
     begin

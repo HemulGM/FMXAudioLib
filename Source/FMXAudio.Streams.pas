@@ -10,9 +10,9 @@ type
     Offset, Size: Int64;
     class function Create(Offset, Size: Int64): TAudioStreamRange; static;
   end;
+
   // A seekable, read-only view over indexed fragments of a borrowed stream.
   // All views and the original stream must be used by one audio worker.
-
   TAudioRangeStream = class(TStream)
   private
     FInput: TStream;

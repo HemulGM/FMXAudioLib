@@ -1,19 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.Celt;
 
-{
-  FMXAudio.Opus.Core.Celt.pas - CELT decoder (RFC 6716 section 4.3), 48 kHz / 960 mode
-
-  Port of libopus 1.5.2 celt/celt_decoder.c (float build) without the
-  pitch-based packet loss concealment: lost frames use the noise-based
-  concealment path only. Copyright (c) 2007-2011 Xiph.Org Foundation,
-  Jean-Marc Valin, Timothy B. Terriberry; BSD license.
-
-  Output: planar float at 48 kHz, nominal range [-1, 1].
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

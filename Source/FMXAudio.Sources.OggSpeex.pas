@@ -3,13 +3,8 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  FMXAudio.Types,
-  FMXAudio.Sources,
-  FMXAudio.Codec.OggPageReader,
-  FMXAudio.Speex,
-  FMXAudio.Bitstream;
+  System.SysUtils, System.Classes, FMXAudio.Types, FMXAudio.Sources,
+  FMXAudio.Codec.OggPageReader, FMXAudio.Speex, FMXAudio.Bitstream;
 
 type
   TOggSpeexAudioSource = class(TInterfacedObject, IAudioSource, IAudioSourceCancellation)
@@ -35,20 +30,19 @@ type
 implementation
 
 uses
-  System.Math,
-  FMXAudio.Codec.OggTypes;
+  System.Math, FMXAudio.Codec.OggTypes;
 
 function LE(const Data: TBytes; Offset: Integer): Integer;
 begin
   if (Offset < 0) or (Offset > Length(Data) - 4) then
     raise EPlayerFormat.Create('Truncated Speex header');
   Result :=
-      Integer(
-          Cardinal(Data[Offset])
-              or (Cardinal(Data[Offset + 1]) shl 8)
-              or (Cardinal(Data[Offset + 2]) shl 16)
-              or (Cardinal(Data[Offset + 3]) shl 24)
-      );
+    Integer(
+    Cardinal(Data[Offset])
+    or (Cardinal(Data[Offset + 1]) shl 8)
+    or (Cardinal(Data[Offset + 2]) shl 16)
+    or (Cardinal(Data[Offset + 3]) shl 24)
+  );
 end;
 
 constructor TOggSpeexAudioSource.Create(Stream: TStream; LastGranule: Int64);
@@ -190,3 +184,4 @@ begin
 end;
 
 end.
+

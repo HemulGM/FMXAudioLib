@@ -1,8 +1,5 @@
 ﻿unit FMXAudio.AAC.USAC.LPC;
 
-// USAC AVQ/LSF tools, adapted from Android libxaac (Ittiam Systems).
-// Copyright (C) 2018 The Android Open Source Project. Apache-2.0.
-
 interface
 
 uses

@@ -45,7 +45,7 @@ begin
   FBands := Default(TTuneSpectrum);
   FLastPosition := -1;
   FMaxHz := 20000;
-  FHistory.Clear($FF111719);
+  FHistory.Clear($FFF8F9FD);
 end;
 
 procedure TNightVisualizer.Update(const Snapshot: TAudioSnapshot);
@@ -82,7 +82,7 @@ begin
     begin
       Value := Target[i];
       Color :=
-        $FF000000 or (Round(17 + Value * 171) shl 16) or (Round(23 + Value * 218) shl 8) or Round(25 + Value * 82);
+        $FF000000 or (Round(248 - Value * 200) shl 16) or (Round(249 - Value * 170) shl 8) or Round(253 - Value * 11);
       Pixels.SetPixel(FHistory.Width - 1, FHistory.Height - 1 - i, Color);
     end;
   finally
@@ -103,11 +103,11 @@ begin
   Saved := Canvas.SaveState;
   try
     Canvas.Fill.Kind := TBrushKind.Solid;
-    Canvas.Fill.Color := $FF111719;
+    Canvas.Fill.Color := $FFF8F9FD;
     Canvas.FillRect(Bounds, 4, 4, AllCorners, 1);
     R := RectF(Bounds.Left + 42, Bounds.Top + 4, Bounds.Right - 4, Bounds.Bottom - 18);
     Canvas.Font.Size := 10;
-    Canvas.Fill.Color := $FF939E9F;
+    Canvas.Fill.Color := $FF65708E;
     if Mode = 2 then
     begin
       Canvas.DrawBitmap(FHistory, RectF(0, 0, FHistory.Width, FHistory.Height), R, 1, True);
@@ -140,7 +140,7 @@ begin
       );
       Canvas.FillText(
         RectF(R.Left, R.Bottom, R.Right, Bounds.Bottom),
-        'История →',
+        'History →',
         False,
         1,
         [],
@@ -151,11 +151,11 @@ begin
     end;
     R.Left := Bounds.Left + 8;
     Canvas.Stroke.Kind := TBrushKind.Solid;
-    Canvas.Stroke.Color := $FF293335;
+    Canvas.Stroke.Color := $FFD8DEEF;
     for i := 1 to 3 do
       Canvas.DrawLine(PointF(R.Left, R.Top + R.Height * i / 4), PointF(R.Right, R.Top + R.Height * i / 4), 1);
     Step := R.Width / TUNE_SPECTRUM_BANDS;
-    Canvas.Fill.Color := $FFBCF16B;
+    Canvas.Fill.Color := $FF304FF2;
     if Mode = 0 then
     begin
       for i := 0 to High(FBands) do
@@ -183,9 +183,9 @@ begin
         end;
         Area.LineTo(PointF(R.Right, R.Bottom));
         Area.ClosePath;
-        Canvas.Fill.Color := $30BCF16B;
+        Canvas.Fill.Color := $30304FF2;
         Canvas.FillPath(Area, 1);
-        Canvas.Stroke.Color := $FFBCF16B;
+        Canvas.Stroke.Color := $FF304FF2;
         Canvas.Stroke.Thickness := 2;
         Canvas.DrawPath(Curve, 1);
       finally
@@ -193,7 +193,7 @@ begin
         Area.Free;
       end;
     end;
-    Canvas.Fill.Color := $FF939E9F;
+    Canvas.Fill.Color := $FF65708E;
     Canvas.FillText(
       RectF(R.Left, R.Bottom, R.Right, Bounds.Bottom),
       '30 Hz',

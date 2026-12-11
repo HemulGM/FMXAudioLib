@@ -3,14 +3,8 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  System.SyncObjs,
-  System.Generics.Collections,
-  FMXAudio.Types,
-  FMXAudio.Sources,
-  FMXAudio.Network,
-  FMXAudio.HLS.Model;
+  System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
+  FMXAudio.Types, FMXAudio.Sources, FMXAudio.Network, FMXAudio.HLS.Model;
 
 type
   TNetworkReadResult = (Frame, Pending, Ended);
@@ -65,28 +59,18 @@ type
 implementation
 
 uses
-  System.Math,
-  System.StrUtils,
-  FMXAudio.MP3.Types,
-  FMXAudio.MP3.Frame,
-  FMXAudio.MP3.BitStream,
-  FMXAudio.MP3.Layer3,
-  FMXAudio.AAC,
-  FMXAudio.Bitstream,
-  FMXAudio.Codec.OggPageReader,
-  FMXAudio.Codec.OggTypes,
-  FMXAudio.Sources.OggOpus,
-  FMXAudio.Sources.OggSpeex,
-  FMXAudio.Sources.OggPCM,
-  FMXAudio.Sources.Compressed,
-  FMXAudio.Sources.Convert;
+  System.Math, System.StrUtils, FMXAudio.MP3.Types, FMXAudio.MP3.Frame,
+  FMXAudio.MP3.BitStream, FMXAudio.MP3.Layer3, FMXAudio.AAC, FMXAudio.Bitstream,
+  FMXAudio.Codec.OggPageReader, FMXAudio.Codec.OggTypes,
+  FMXAudio.Sources.OggOpus, FMXAudio.Sources.OggSpeex, FMXAudio.Sources.OggPCM,
+  FMXAudio.Sources.Compressed, FMXAudio.Sources.Convert;
 
 const
   STREAM_SAMPLES = Int64(1) shl 50;
   OUTPUT_RATE = 48000;
   OUTPUT_CHANNELS = 2;
   AAC_RATES: array[0..12] of Integer =
-      (96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350);
+    (96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350);
 
 type
   TDownloadStream = class(TMemoryStream)
@@ -198,12 +182,12 @@ end;
 function THeaderStream.GetSize: Int64;
 begin
   if (FInput is TAudioNetworkStream)
-      and (TAudioNetworkStream(FInput).Snapshot.State = TAudioNetworkState.Completed)
-      and (TAudioNetworkStream(FInput).Snapshot.EncodedBytes = 0) then
+    and (TAudioNetworkStream(FInput).Snapshot.State = TAudioNetworkState.Completed)
+    and (TAudioNetworkStream(FInput).Snapshot.EncodedBytes = 0) then
     FEOF := True;
   if (FInput is TOggFLACStream)
-      and TOggFLACStream(FInput).FEnded
-      and (TOggFLACStream(FInput).FOffset = Length(TOggFLACStream(FInput).FPacket)) then
+    and TOggFLACStream(FInput).FEnded
+    and (TOggFLACStream(FInput).FOffset = Length(TOggFLACStream(FInput).FPacket)) then
     FEOF := True;
   if FEOF then
     Result := FForward
@@ -214,6 +198,7 @@ end;
 function THeaderStream.Read(var Buffer; Count: Longint): Longint;
 var
   ReadCount: Integer;
+
   function ReadSome(var Target; Desired: Integer): Integer;
   var
     CacheCount, OldLength: Integer;
@@ -240,6 +225,7 @@ var
     Inc(FForward, Result);
     Inc(FPosition, Result);
   end;
+
 begin
   if not FFullReads then
   begin
@@ -263,9 +249,12 @@ var
   Count: Integer;
 begin
   case Origin of
-    SoBeginning: Result := Offset;
-    SoCurrent: Result := FPosition + Offset;
-    SoEnd: raise EStreamError.Create('Cannot seek from the end of a network stream');
+    SoBeginning:
+      Result := Offset;
+    SoCurrent:
+      Result := FPosition + Offset;
+    SoEnd:
+      raise EStreamError.Create('Cannot seek from the end of a network stream');
   else
     raise EStreamError.Create('Invalid seek origin')
   end;
@@ -295,6 +284,7 @@ begin
   FReader := TOggPageReader.Create(Input);
   FFirst := True
 end;
+
 destructor TOggFLACStream.Destroy;
 begin
   FReader.Free;
@@ -413,8 +403,8 @@ begin
     raise EPlayerFormat.Create('Truncated network Xing fields');
   if Offset + 24 <= Length(Data) then
     if (TEncoding.ASCII.GetString(Data, Offset, 4) = 'LAME')
-        or (TEncoding.ASCII.GetString(Data, Offset, 4) = 'Lavc')
-        or (TEncoding.ASCII.GetString(Data, Offset, 4) = 'Lavf') then
+      or (TEncoding.ASCII.GetString(Data, Offset, 4) = 'Lavc')
+      or (TEncoding.ASCII.GetString(Data, Offset, 4) = 'Lavf') then
     begin
       Delay := (Integer(Data[Offset + 21]) shl 4) or (Data[Offset + 22] shr 4);
       Padding := ((Integer(Data[Offset + 22]) and 15) shl 8) or Data[Offset + 23];
@@ -430,6 +420,7 @@ procedure TElementarySource.Seek(Time: Int64);
 begin
   raise EPlayerUnsupported.Create('Live input cannot seek')
 end;
+
 function TElementarySource.GetDuration: Int64;
 begin
   Result := 0
@@ -514,7 +505,7 @@ begin
       FInfoChecked := True;
       if Length(Bytes) >= Offset + SideSize + 4 then
         if (TEncoding.ASCII.GetString(Bytes, Offset + SideSize, 4) = 'Xing')
-            or (TEncoding.ASCII.GetString(Bytes, Offset + SideSize, 4) = 'Info') then
+          or (TEncoding.ASCII.GetString(Bytes, Offset + SideSize, 4) = 'Info') then
         begin
           ReadInfo(Bytes, Offset + SideSize);
           SetLength(Bytes, 4);
@@ -659,6 +650,7 @@ begin
   FSource := Source;
   FFirst := First
 end;
+
 function TSequentialSource.ReadFrame(out Frame: TAudioFrame): Boolean;
 begin
   if FFirst.Frames > 0 then
@@ -676,10 +668,12 @@ begin
     Inc(FPosition, Frame.Frames);
   end;
 end;
+
 procedure TSequentialSource.Seek(Time: Int64);
 begin
   raise EPlayerUnsupported.Create('Forward-only audio source')
 end;
+
 function TSequentialSource.GetDuration: Int64;
 begin
   Result := 0
@@ -691,6 +685,7 @@ begin
   FreeOnTerminate := False;
   FOwner := Owner
 end;
+
 procedure TNetworkAudioSource.TDecoderWorker.Execute;
 begin
   FOwner.Decode
@@ -879,7 +874,7 @@ begin
       raise EPlayerUnsupported.Create('Network audio only retains a short pause history');
     FReadIndex := 0;
     while (FReadIndex < FFrames.Count)
-        and (FFrames[FReadIndex].SamplePosition + FFrames[FReadIndex].Frames <= Position) do
+      and (FFrames[FReadIndex].SamplePosition + FFrames[FReadIndex].Frames <= Position) do
       Inc(FReadIndex);
     FReadOffset := 0;
     if FReadIndex < FFrames.Count then
@@ -964,8 +959,8 @@ begin
           if ((Header[0] = $FF) and ((Header[1] and $F6) = $F0)) or ContainsText(ContentType, 'audio/aac') then
             Source := TElementarySource.Create(Input, True)
           else if ((Header[0] = $FF) and ((Header[1] and $E0) = $E0))
-              or ContainsText(ContentType, 'audio/mpeg')
-              or ContainsText(ContentType, 'audio/mp3') then
+            or ContainsText(ContentType, 'audio/mpeg')
+            or ContainsText(ContentType, 'audio/mp3') then
             Source := TElementarySource.Create(Input, False)
           else if TEncoding.ASCII.GetString(Header, 0, 4) = 'OggS' then
           begin
@@ -1022,18 +1017,18 @@ begin
             Continue;
           Sequential := TSequentialSource.Create(Source, Frame);
           Converted :=
-              TConvertedAudioSource.Create(
-                  Sequential,
-                  Frame.SampleRate,
-                  Frame.Channels,
-                  STREAM_SAMPLES,
-                  OUTPUT_RATE,
-                  OUTPUT_CHANNELS,
-                  STREAM_SAMPLES,
-                  Order,
-                  -1,
-                  True
-              );
+            TConvertedAudioSource.Create(
+            Sequential,
+            Frame.SampleRate,
+            Frame.Channels,
+            STREAM_SAMPLES,
+            OUTPUT_RATE,
+            OUTPUT_CHANNELS,
+            STREAM_SAMPLES,
+            Order,
+            -1,
+            True
+          );
           while Converted.ReadFrame(Frame) do
             Push(Frame);
           // A following chained Ogg link starts with its own codec headers.
@@ -1079,3 +1074,4 @@ begin
 end;
 
 end.
+

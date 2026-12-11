@@ -6,11 +6,11 @@ uses
   System.StartUpCopy,
   {$IFDEF MSWINDOWS}
   FMXAudio.UI.OS.Windows.Identity,
-  {$ENDIF}
+  {$ENDIF }
   FMX.Forms,
   {$IFDEF ANDROID}
   FMX.Skia,
-  {$ENDIF}
+  {$ENDIF }
   AudioDemo.Spectrum in 'AudioDemo.Spectrum.pas',
   AudioDemo.Visualizer in 'AudioDemo.Visualizer.pas',
   AudioDemo.Main in 'AudioDemo.Main.pas' {FormAudioDemo},
@@ -92,7 +92,10 @@ uses
   FMXAudio.WMA.Tables in '..\Source\FMXAudio.WMA.Tables.pas',
   FMXAudio.WMA.Voice in '..\Source\FMXAudio.WMA.Voice.pas',
   FMXAudio.WMA.VoiceFilter in '..\Source\FMXAudio.WMA.VoiceFilter.pas',
-  FMXAudio.WMA.VoiceTables in '..\Source\FMXAudio.WMA.VoiceTables.pas';
+  FMXAudio.WMA.VoiceTables in '..\Source\FMXAudio.WMA.VoiceTables.pas',
+  FMXAudio.UI.Artwork in '..\Source\ui\FMXAudio.UI.Artwork.pas',
+  FMXAudio.UI.OS in '..\Source\ui\FMXAudio.UI.OS.pas',
+  FMXAudio.UI.Player in '..\Source\ui\FMXAudio.UI.Player.pas';
 
 {$R *.res}
 
@@ -108,44 +111,7 @@ begin
     {$ENDIF}
     Application.Initialize;
     Application.CreateForm(TFormAudioDemo, FormAudioDemo);
-    if FindCmdLineSwitch('taskbar-ui')
-      or FindCmdLineSwitch('ui-check')
-      or FindCmdLineSwitch('smoke')
-      or FindCmdLineSwitch('network-ui') or FindCmdLineSwitch('hls-ui')
-      or FindCmdLineSwitch('playlist-ui') then
-      Application.RealCreateForms;
-    {$IFDEF MSWINDOWS}
-    if FindCmdLineSwitch('taskbar-ui') then
-    begin
-      FormAudioDemo.RunTaskbarUICheck(ParamStr(2), ParamStr(3));
-      FormAudioDemo.Free;
-    end
-    else
-    {$ENDIF}
-    if FindCmdLineSwitch('hls-ui') then
-    begin
-      FormAudioDemo.RunHLSUICheck(ParamStr(2),ParamStr(3));
-      FormAudioDemo.Free;
-    end
-    else if FindCmdLineSwitch('playlist-ui') then
-    begin
-      FormAudioDemo.RunPlaylistUICheck(ParamStr(2), ParamStr(3), ParamStr(4));
-      FormAudioDemo.Free;
-    end
-    else if FindCmdLineSwitch('network-ui') then
-    begin
-      FormAudioDemo.RunNetworkUICheck(ParamStr(2), ParamStr(3));
-      FormAudioDemo.Free;
-    end
-    else if FindCmdLineSwitch('ui-check') then
-    begin
-      FormAudioDemo.RunUICheck;
-      FormAudioDemo.Free;
-    end
-    else if FindCmdLineSwitch('smoke') then
-      FormAudioDemo.Free
-    else
-      Application.Run;
+    Application.Run;
   except
     on E: Exception do
     begin

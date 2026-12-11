@@ -59,7 +59,7 @@ begin
   if Assigned(FBackendFactory) then
     FAudio := TPCMAudio.Create(Format, FBackendFactory(Format))
   else
-    FAudio := TPCMAudio.Create(Format);
+    FAudio := TPCMAudio.Create(Format, TPCMAudioUsage.Media);
   if FAudio.Error <> '' then
     raise EPlayerError.Create('PCM audio: ' + FAudio.Error);
   FRate := SampleRate;

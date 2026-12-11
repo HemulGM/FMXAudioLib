@@ -1,23 +1,5 @@
 ﻿unit FMXAudio.Codec.VorbisResidue;
 
-{
-  FMXAudio.Codec.VorbisResidue.pas - Vorbis residue decode, formats 0, 1 and 2 (spec section 8.6)
-
-  All three formats share one decode loop (8.6.2):
-    for each pass 0..7
-      for each group of classwords_per_codeword partitions
-        pass 0: read one classification codeword per decoded channel
-        decode each partition of the group with residue_books[class][pass]
-
-  Format 2 interleaves all channels of the submap into a single vector of
-  length ch * n/2, decodes it like format 1, then de-interleaves (8.6.4).
-
-  Reference: Vorbis I spec; stb_vorbis decode_residue (public domain).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

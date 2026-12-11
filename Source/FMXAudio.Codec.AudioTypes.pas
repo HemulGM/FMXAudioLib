@@ -1,16 +1,5 @@
 ﻿unit FMXAudio.Codec.AudioTypes;
 
-{
-  FMXAudio.Codec.AudioTypes.pas - Shared types for the delphi-libraries audio codec stack
-
-  This unit defines the canonical types used by all audio libraries in this
-  repository: wav-codec, flac-codec, ogg-container, vorbis-decoder,
-  opus-decoder, mp3-encoder, and audio-codec.
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

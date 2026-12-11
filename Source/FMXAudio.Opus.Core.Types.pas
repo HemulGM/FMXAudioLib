@@ -1,15 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.Types;
 
-{
-  FMXAudio.Opus.Core.Types.pas - Opus packet format (RFC 6716 section 3)
-
-  TOC byte parsing and packet frame splitting, ported from libopus
-  src/opus.c (opus_packet_parse_impl, opus_packet_get_samples_per_frame).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

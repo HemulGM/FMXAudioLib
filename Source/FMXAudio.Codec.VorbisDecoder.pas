@@ -1,29 +1,5 @@
 ﻿unit FMXAudio.Codec.VorbisDecoder;
 
-{
-  FMXAudio.Codec.VorbisDecoder.pas - Vorbis I audio packet decode
-
-  Decode pipeline for one audio packet (spec section 4.3):
-    1. Packet type bit, mode number, long-block prev/next window flags
-    2. Window boundaries (left/right overlap regions) from the block flags
-    3. Floor 1 decode per channel (unused floor => zero channel)
-    4. Residue decode per submap (channels re-enabled by coupling)
-    5. Inverse channel coupling (square polar), in reverse coupling order
-    6. Floor curve synthesis multiplied into the residue spectrum
-    7. Inverse MDCT (DCT-IV via N/4-point complex FFT)
-    8. Overlap-add of the left slope with the saved right slope of the
-       previous block; output [left_start, right_start); save [right_start,
-       right_end) for the next packet (same bookkeeping as stb_vorbis)
-
-  The IMDCT implements y[n] = sum_k X[k] cos(2*pi/N * (n + 1/2 + N/4) * (k + 1/2))
-  with no extra scaling (the Vorbis window is power complementary).
-
-  Reference: Vorbis I specification; stb_vorbis (public domain).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

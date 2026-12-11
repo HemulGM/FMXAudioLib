@@ -1,31 +1,5 @@
 ﻿unit FMXAudio.Codec.FLACStreamDecoder;
 
-{
-  FMXAudio.Codec.FLACStreamDecoder.pas - FLAC stream reader and decoder
-
-  Reads a FLAC stream (file or TStream) from the fLaC magic through all
-  metadata blocks, then decodes audio frames one block at a time.
-
-  Public API:
-
-    var D := TFLACStreamDecoder.Create;
-    if D.Open('track.flac') then
-    begin
-      WriteLn(D.StreamInfo.SampleRate);
-      while D.Decode(Buffer) = adrOK do
-        ProcessBuffer(Buffer);
-    end;
-    D.Free;
-
-  Seeking:
-    SeekToSample(N) works only if:
-      a) The file has a SEEKTABLE metadata block, OR
-      b) The stream is seekable and we scan from the beginning
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

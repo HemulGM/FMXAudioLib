@@ -1,20 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.Stream;
 
-{
-  FMXAudio.Opus.Core.Stream.pas - Opus stream decoder (packet level) and Ogg Opus reader
-
-  TOpusStreamDecoder mirrors libopus src/opus_decoder.c (opus_decode_frame /
-  opus_decode_native): SILK-only, hybrid and CELT-only modes, redundancy
-  frames, mode transitions and packet loss concealment. Output is planar
-  float at 48 kHz.
-
-  TOpusDecoder reads an Ogg Opus stream (RFC 7845): OpusHead/OpusTags,
-  pre-skip, output gain and end trimming from the granule position.
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

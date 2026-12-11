@@ -3,10 +3,7 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  FMXAudio.Types,
-  FMXAudio.Sources,
+  System.SysUtils, System.Classes, FMXAudio.Types, FMXAudio.Sources,
   FMXAudio.Codec.OggPageReader;
 
 type
@@ -40,9 +37,7 @@ type
 implementation
 
 uses
-  System.Math,
-  System.Generics.Collections,
-  FMXAudio.Codec.OggTypes;
+  System.Math, System.Generics.Collections, FMXAudio.Codec.OggTypes;
 
 function BE(const Data: TBytes; Offset, Bytes: Integer): Cardinal;
 var
@@ -94,11 +89,7 @@ begin
   FOutputChannels := Length(Matrix);
 end;
 
-function TOggPCMAudioSource.ChannelMap(
-    const Data: TBytes;
-    out Matrix: TArray<TArray<Double>>;
-    out Exact: Boolean
-): Boolean;
+function TOggPCMAudioSource.ChannelMap(const Data: TBytes; out Matrix: TArray<TArray<Double>>; out Exact: Boolean): Boolean;
 var
   ID, Kind, Physical: Cardinal;
   Stride, At: Integer;
@@ -116,85 +107,88 @@ var
     Left := 0;
     Right := 0;
     case Value of
-      0, 12, 16, 18: Left := 1;
-      1, 13, 17, 19: Right := 1;
-      $100, $102:
-      begin
-        Left := ROOT_HALF;
-        Right := ROOT_HALF
-      end;
-      $b00:;
-      $901:
-      begin
-        Left := ROOT_HALF;
-        Right := ROOT_HALF
-      end;
-      $902:
-      begin
-        Left := ROOT_HALF;
-        Right := -ROOT_HALF
-      end;
-      $900, $903..$90f, $a01, $a02:
-      begin
-        Exact := False
-      end;
-      2..11, 14, 15, 20, 21, $400, $401:
-      begin
-        Exact := False;
-        if Odd(Value) then
-          Right := 1
-        else
-          Left := 1
-      end;
-      $101:
-      begin
+      0, 12, 16, 18:
         Left := 1;
-        Right := 1
-      end; // mid/side sum/difference
-      $200:
-      begin
-        Exact := False;
-        Left := 10 * ROOT_HALF;
-        Right := Left
-      end;
-      $201..$206:
-      begin
-        Exact := False;
-        if Odd(Value) then
-          Left := 10 * ROOT_HALF
-        else
-          Right := 10 * ROOT_HALF
-      end;
-      $300..$30d, $600..$603:
-      begin
-        Exact := False;
-        if Odd(Value) then
+      1, 13, 17, 19:
+        Right := 1;
+      $100, $102:
+        begin
+          Left := ROOT_HALF;
           Right := ROOT_HALF
-        else
-          Left := ROOT_HALF
-      end;
+        end;
+      $b00:
+        ;
+      $901:
+        begin
+          Left := ROOT_HALF;
+          Right := ROOT_HALF
+        end;
+      $902:
+        begin
+          Left := ROOT_HALF;
+          Right := -ROOT_HALF
+        end;
+      $900, $903..$90f, $a01, $a02:
+        begin
+          Exact := False
+        end;
+      2..11, 14, 15, 20, 21, $400, $401:
+        begin
+          Exact := False;
+          if Odd(Value) then
+            Right := 1
+          else
+            Left := 1
+        end;
+      $101:
+        begin
+          Left := 1;
+          Right := 1
+        end; // mid/side sum/difference
+      $200:
+        begin
+          Exact := False;
+          Left := 10 * ROOT_HALF;
+          Right := Left
+        end;
+      $201..$206:
+        begin
+          Exact := False;
+          if Odd(Value) then
+            Left := 10 * ROOT_HALF
+          else
+            Right := 10 * ROOT_HALF
+        end;
+      $300..$30d, $600..$603:
+        begin
+          Exact := False;
+          if Odd(Value) then
+            Right := ROOT_HALF
+          else
+            Left := ROOT_HALF
+        end;
       $500..$502:
-      begin
-        Exact := False;
-        Left := 0.5;
-        Right := 0.5
-      end;
+        begin
+          Exact := False;
+          Left := 0.5;
+          Right := 0.5
+        end;
       $700, $702, $705:
-      begin
-        Exact := False;
-        Left := 0.5;
-        Right := 0.5
-      end;
+        begin
+          Exact := False;
+          Left := 0.5;
+          Right := 0.5
+        end;
       $701, $704:
-      begin
-        Exact := False;
-        Left := ROOT_HALF
-      end;
+        begin
+          Exact := False;
+          Left := ROOT_HALF
+        end;
       $703, $706:
-      begin
-        Exact := False;
-        Right := ROOT_HALF
-      end;
+        begin
+          Exact := False;
+          Right := ROOT_HALF
+        end;
     else
       Result := False
     end;
@@ -323,33 +317,36 @@ begin
     Coding := FFormat shr 6;
     case Coding of
       0, 1:
-      begin
-        FUnsigned := (FFormat shr 6) = 1
-      end;
-      2:;
+        begin
+          FUnsigned := (FFormat shr 6) = 1
+        end;
+      2:
+        ;
       3:
-      begin
-        if (FFormat and $3c) <> 16 then
-          raise EPlayerUnsupported.Create('Legacy 24-bit IEC958 packing is not specified');
-        FIEC := True;
-      end;
-      4: FFormat := $10;
-      5: FFormat := $11;
+        begin
+          if (FFormat and $3c) <> 16 then
+            raise EPlayerUnsupported.Create('Legacy 24-bit IEC958 packing is not specified');
+          FIEC := True;
+        end;
+      4:
+        FFormat := $10;
+      5:
+        FFormat := $11;
       8, 9:
-      begin
-        FUnsigned := (FFormat shr 6) = 9;
-        FStorageBits := 24
-      end;
+        begin
+          FUnsigned := (FFormat shr 6) = 9;
+          FStorageBits := 24
+        end;
       10, 11:
-      begin
-        FUnsigned := (FFormat shr 6) = 11;
-        FStorageBits := 20
-      end;
+        begin
+          FUnsigned := (FFormat shr 6) = 11;
+          FStorageBits := 20
+        end;
       12, 13:
-      begin
-        FUnsigned := (FFormat shr 6) = 13;
-        FStorageBits := 18
-      end;
+        begin
+          FUnsigned := (FFormat shr 6) = 13;
+          FStorageBits := 18
+        end;
     else
       raise EPlayerUnsupported.Create('Legacy Ogg PCM coding is not specified for raw PCM')
     end;
@@ -359,11 +356,16 @@ begin
       if i = 3 then
         i := 1; // Delphi targets are little endian.
       case FFormat and $3c of
-        4: FWidth := 1;
-        8: FWidth := 2;
-        12: FWidth := 3;
-        16: FWidth := 4;
-        32: FWidth := 8;
+        4:
+          FWidth := 1;
+        8:
+          FWidth := 2;
+        12:
+          FWidth := 3;
+        16:
+          FWidth := 4;
+        32:
+          FWidth := 8;
       else
         raise EPlayerFormat.Create('Invalid legacy PCM sample size')
       end;
@@ -385,9 +387,12 @@ begin
               FFormat := 1
             else
               FFormat := 0;
-          2: FFormat := 2;
-          3: FFormat := 4;
-          4: FFormat := 6;
+          2:
+            FFormat := 2;
+          3:
+            FFormat := 4;
+          4:
+            FFormat := 6;
         else
           raise EPlayerFormat.Create('Invalid legacy integer size')
         end;
@@ -418,11 +423,16 @@ begin
   if (FRate <= 0) or (FRate > 655350) or (FChannels = 0) or (FExtra < 0) or (FExtra > 1000000) then
     raise EPlayerFormat.Create('Invalid Ogg PCM configuration');
   case FFormat of
-    0, 1, $10, $11: FWidth := 1;
-    2, 3: FWidth := 2;
-    4, 5: FWidth := 3;
-    6, 7, $20, $21: FWidth := 4;
-    $22, $23: FWidth := 8;
+    0, 1, $10, $11:
+      FWidth := 1;
+    2, 3:
+      FWidth := 2;
+    4, 5:
+      FWidth := 3;
+    6, 7, $20, $21:
+      FWidth := 4;
+    $22, $23:
+      FWidth := 8;
   else
     raise EPlayerUnsupported.CreateFmt('Unknown Ogg PCM format $%x', [FFormat])
   end;
@@ -478,39 +488,40 @@ begin
   B := FPacket[Offset];
   case FFormat of
     0:
-    begin
-      if B >= 128 then
-        Dec(B, 256);
-      Exit(B * 256)
-    end;
-    1: Exit((B - 128) * 256);
-    $10:
-    begin
-      B := (not B) and 255;
-      V := ((B and 15) * 8 + $84) shl ((B shr 4) and 7);
-      if (B and $80) <> 0 then
-        Exit($84 - V)
-      else
-        Exit(V - $84);
-    end;
-    $11:
-    begin
-      B := B xor $55;
-      V := (B and 15) * 16;
-      Seg := (B shr 4) and 7;
-      if Seg = 0 then
-        Inc(V, 8)
-      else
       begin
-        Inc(V, $108);
-        if Seg > 1 then
-          V := V shl (Seg - 1)
+        if B >= 128 then
+          Dec(B, 256);
+        Exit(B * 256)
       end;
-      if (B and $80) <> 0 then
-        Exit(V)
-      else
-        Exit(-V);
-    end;
+    1:
+      Exit((B - 128) * 256);
+    $10:
+      begin
+        B := (not B) and 255;
+        V := ((B and 15) * 8 + $84) shl ((B shr 4) and 7);
+        if (B and $80) <> 0 then
+          Exit($84 - V)
+        else
+          Exit(V - $84);
+      end;
+    $11:
+      begin
+        B := B xor $55;
+        V := (B and 15) * 16;
+        Seg := (B shr 4) and 7;
+        if Seg = 0 then
+          Inc(V, 8)
+        else
+        begin
+          Inc(V, $108);
+          if Seg > 1 then
+            V := V shl (Seg - 1)
+        end;
+        if (B and $80) <> 0 then
+          Exit(V)
+        else
+          Exit(-V);
+      end;
   end;
   BigEndian := Odd(FFormat);
   Raw := 0;
@@ -646,7 +657,7 @@ begin
       begin
         if FChunked then
           SampleOffset :=
-              ((i mod FChannels) * FPacketFrames + FOffset div (FWidth * FChannels) + i div FChannels) * FWidth
+            ((i mod FChannels) * FPacketFrames + FOffset div (FWidth * FChannels) + i div FChannels) * FWidth
         else
           SampleOffset := FOffset + i * FWidth;
         Frame.Samples[i] := Sample(SampleOffset);
@@ -672,3 +683,4 @@ begin
 end;
 
 end.
+

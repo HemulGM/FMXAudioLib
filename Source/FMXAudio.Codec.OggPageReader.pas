@@ -1,37 +1,5 @@
 ﻿unit FMXAudio.Codec.OggPageReader;
 
-{
-  FMXAudio.Codec.OggPageReader.pas - Ogg page and packet reader
-
-  Reads Ogg pages from a TStream and reassembles logical packets.
-
-  Two-level API:
-    Low level  — ReadPage: reads exactly one Ogg page, verifies CRC
-    High level — ReadPacket: accumulates segments across pages until a
-                 complete logical packet is available
-
-  Multi-stream support:
-    By default the reader accepts pages from any logical bitstream.
-    Set FilterSerial = True and FilterSerialNumber to restrict to one stream.
-
-  Sync recovery:
-    If the stream is corrupt or we are re-synchronising after a seek,
-    call FindSync to scan forward for the next "OggS" capture pattern.
-
-  Usage:
-    var R: TOggPageReader;
-    R := TOggPageReader.Create(Stream);
-    try
-      while R.ReadPacket(Pkt) = orrPacket do
-        ProcessPacket(Pkt);
-    finally
-      R.Free;
-    end;
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

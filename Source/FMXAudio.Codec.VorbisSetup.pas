@@ -1,23 +1,5 @@
 ﻿unit FMXAudio.Codec.VorbisSetup;
 
-{
-  FMXAudio.Codec.VorbisSetup.pas - Vorbis header packet parsing
-
-  Parses all three Vorbis header packets:
-    1. Identification header: sample rate, channels, block sizes
-    2. Comment header: vendor string and user comment tags (skipped)
-    3. Setup header: codebooks, time domains, floors, residues, mappings, modes
-
-  After calling VorbisParseHeaders in order on the three Ogg packets,
-  TVorbisSetup is fully initialized and ready for audio decode.
-
-  Spec references:
-    Section 5 (headers), Section 3 (codebooks), Section 6 (setup)
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

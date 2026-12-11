@@ -1,20 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.SilkMath;
 
-{
-  FMXAudio.Opus.Core.SilkMath.pas - SILK fixed-point arithmetic and signal-processing helpers
-
-  Ported from libopus 1.5.2 silk/macros.h, SigProc_FIX.h, Inlines.h, log2lin.c,
-  lin2log.c, bwexpander.c, bwexpander_32.c, LPC_fit.c, LPC_inv_pred_gain.c,
-  LPC_analysis_filter.c, sum_sqr_shift.c, NLSF2A.c, NLSF_stabilize.c, sort.c.
-  Copyright (c) 2006-2011 Skype Limited, Xiph.Org Foundation; BSD license.
-
-  All operations replicate the 32-bit two's complement semantics of the
-  reference (arithmetic shifts, wrap-around where the reference wraps).
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

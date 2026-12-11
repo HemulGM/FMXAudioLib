@@ -1,6 +1,5 @@
 ﻿unit FMXAudio.WMA.Voice;
-// Delphi port of FFmpeg n7.1 wmavoice.c, copyright 2009 Ronald S. Bultje.
-// LGPL-2.1-or-later; see Licenses/COPYING.LGPLv2.1.
+
 {$Q-}
 {$R-}
 

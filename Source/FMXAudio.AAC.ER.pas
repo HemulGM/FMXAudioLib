@@ -1,9 +1,5 @@
 ﻿unit FMXAudio.AAC.ER;
 
-// ISO/IEC 14496-3 ER syntax, RVLC (Tables 4.166/4.168) and HCR.
-// HCR schedule and normative tables studied in MIT OxideAV/oxideav-aac.
-// Copyright (c) 2026 Karpeles Lab Inc.; see Licenses/OxideAAC-MIT.txt.
-
 interface
 
 uses
@@ -15,151 +11,132 @@ type
     NoiseUsed, EscapesPresent, Concealment: Boolean;
   end;
 
-procedure AACReadRVLCHeader(
-    var Bits: TBitReader;
-    const Books: array of Integer;
-    Count: Integer;
-    ShortWindows: Boolean;
-    out Info: TAACRVLCInfo
-);
-procedure AACReadRVLCData(
-    var Bits: TBitReader;
-    const Info: TAACRVLCInfo;
-    const Books: array of Integer;
-    Count, Gain: Integer;
-    var Scales: array of Integer
-);
-procedure AACReadHCR(
-    var Bits: TBitReader;
-    LengthBits, Longest, FrameLength, Groups, MaxSFB, WindowLength: Integer;
-    const GroupLength, Books: array of Integer;
-    const Offsets: array of Word;
-    const Tables: array of TVLCTable;
-    var Quantized: array of Integer
-);
+procedure AACReadRVLCHeader(var Bits: TBitReader; const Books: array of Integer; Count: Integer; ShortWindows: Boolean; out Info: TAACRVLCInfo);
+
+procedure AACReadRVLCData(var Bits: TBitReader; const Info: TAACRVLCInfo; const Books: array of Integer; Count, Gain: Integer; var Scales: array of Integer);
+
+procedure AACReadHCR(var Bits: TBitReader; LengthBits, Longest, FrameLength, Groups, MaxSFB, WindowLength: Integer; const GroupLength, Books: array of Integer; const Offsets: array of Word; const Tables: array of TVLCTable; var Quantized: array of Integer);
 
 implementation
 
 uses
-  System.SysUtils,
-  System.Math,
-  FMXAudio.Types;
+  System.SysUtils, System.Math, FMXAudio.Types;
 
 // RVLC TABLES BEGIN
 const
   RVLC_CODES: array[0..14] of Cardinal = (65, 257, 129, 33, 17, 9, 5, 0, 7, 27, 51, 107, 195, 427, 99);
   RVLC_LENGTHS: array[0..14] of Byte = (7, 9, 8, 6, 5, 4, 3, 1, 3, 5, 6, 7, 8, 9, 7);
   RVLC_ESCAPE_CODES: array[0..53] of Cardinal = (
-      2,
-      0,
-      6,
-      2,
-      14,
-      31,
-      15,
-      13,
-      61,
-      29,
-      25,
-      24,
-      120,
-      56,
-      242,
-      114,
-      486,
-      230,
-      974,
-      463,
-      1950,
-      1951,
-      925,
-      1848,
-      7399,
-      3698,
-      14797,
-      473482,
-      473483,
-      473484,
-      473485,
-      473486,
-      473487,
-      473488,
-      473489,
-      473490,
-      473491,
-      473492,
-      473493,
-      473494,
-      473495,
-      473496,
-      473497,
-      473498,
-      473499,
-      473500,
-      473501,
-      473502,
-      473503,
-      236736,
-      236737,
-      236738,
-      236739,
-      236740
+    2,
+    0,
+    6,
+    2,
+    14,
+    31,
+    15,
+    13,
+    61,
+    29,
+    25,
+    24,
+    120,
+    56,
+    242,
+    114,
+    486,
+    230,
+    974,
+    463,
+    1950,
+    1951,
+    925,
+    1848,
+    7399,
+    3698,
+    14797,
+    473482,
+    473483,
+    473484,
+    473485,
+    473486,
+    473487,
+    473488,
+    473489,
+    473490,
+    473491,
+    473492,
+    473493,
+    473494,
+    473495,
+    473496,
+    473497,
+    473498,
+    473499,
+    473500,
+    473501,
+    473502,
+    473503,
+    236736,
+    236737,
+    236738,
+    236739,
+    236740
   );
   RVLC_ESCAPE_LENGTHS: array[0..53] of Byte = (
-      2,
-      2,
-      3,
-      3,
-      4,
-      5,
-      5,
-      5,
-      6,
-      6,
-      6,
-      6,
-      7,
-      7,
-      8,
-      8,
-      9,
-      9,
-      10,
-      10,
-      11,
-      11,
-      11,
-      12,
-      14,
-      13,
-      15,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      20,
-      19,
-      19,
-      19,
-      19,
-      19
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    11,
+    12,
+    14,
+    13,
+    15,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    19,
+    19,
+    19,
+    19
   );
 // RVLC TABLES END
 
@@ -176,13 +153,7 @@ begin
   Result.Init(Data);
 end;
 
-procedure AACReadRVLCHeader(
-    var Bits: TBitReader;
-    const Books: array of Integer;
-    Count: Integer;
-    ShortWindows: Boolean;
-    out Info: TAACRVLCInfo
-);
+procedure AACReadRVLCHeader(var Bits: TBitReader; const Books: array of Integer; Count: Integer; ShortWindows: Boolean; out Info: TAACRVLCInfo);
 begin
   Info := Default(TAACRVLCInfo);
   Info.Concealment := Bits.ReadBit;
@@ -207,17 +178,12 @@ begin
     Info.NoiseLast := Bits.ReadBits(9);
 end;
 
-procedure AACReadRVLCData(
-    var Bits: TBitReader;
-    const Info: TAACRVLCInfo;
-    const Books: array of Integer;
-    Count, Gain: Integer;
-    var Scales: array of Integer
-);
+procedure AACReadRVLCData(var Bits: TBitReader; const Info: TAACRVLCInfo; const Books: array of Integer; Count, Gain: Integer; var Scales: array of Integer);
 var
   SF, Escapes: TBitReader;
   Offset, Noise, Intensity, Delta, LastIntensity: Integer;
   NoiseFirst, IntensityUsed, SpectrumUsed: Boolean;
+
   function ReadDelta: Integer;
   begin
     Result := SF.ReadVLC(RVLC_CODES, RVLC_LENGTHS) - 7;
@@ -236,6 +202,7 @@ var
         Inc(Result, Delta);
     end;
   end;
+
 begin
   SF := SliceBits(Bits, Info.LengthSF);
   Escapes := SliceBits(Bits, Info.LengthEscapes);
@@ -247,22 +214,23 @@ begin
   SpectrumUsed := False;
   for var i := 0 to Count - 1 do
     case Books[i] of
-      0: Scales[i] := 0;
+      0:
+        Scales[i] := 0;
       13:
-      begin
-        if NoiseFirst then
-          Inc(Noise, Info.NoiseSeed - 256)
-        else
-          Inc(Noise, ReadDelta);
-        NoiseFirst := False;
-        Scales[i] := EnsureRange(Noise, -100, 155);
-      end;
+        begin
+          if NoiseFirst then
+            Inc(Noise, Info.NoiseSeed - 256)
+          else
+            Inc(Noise, ReadDelta);
+          NoiseFirst := False;
+          Scales[i] := EnsureRange(Noise, -100, 155);
+        end;
       14, 15:
-      begin
-        Inc(Intensity, ReadDelta);
-        IntensityUsed := True;
-        Scales[i] := EnsureRange(Intensity, -155, 100);
-      end;
+        begin
+          Inc(Intensity, ReadDelta);
+          IntensityUsed := True;
+          Scales[i] := EnsureRange(Intensity, -155, 100);
+        end;
     else
       SpectrumUsed := True;
       Inc(Offset, ReadDelta);
@@ -282,50 +250,43 @@ begin
     raise EPlayerFormat.Create('AAC RVLC payload length mismatch');
 end;
 
-procedure AACReadHCR(
-    var Bits: TBitReader;
-    LengthBits, Longest, FrameLength, Groups, MaxSFB, WindowLength: Integer;
-    const GroupLength, Books: array of Integer;
-    const Offsets: array of Word;
-    const Tables: array of TVLCTable;
-    var Quantized: array of Integer
-);
+procedure AACReadHCR(var Bits: TBitReader; LengthBits, Longest, FrameLength, Groups, MaxSFB, WindowLength: Integer; const GroupLength, Books: array of Integer; const Offsets: array of Word; const Tables: array of TVLCTable; var Quantized: array of Integer);
 const
   PRIORITY: array[0..31] of Integer =
-      (0, 21, 21, 20, 20, 19, 19, 18, 18, 17, 17, 0, 0, 0, 0, 0, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1);
+    (0, 21, 21, 20, 20, 19, 19, 18, 18, 17, 17, 0, 0, 0, 0, 0, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1);
   MAX_LENGTH: array[0..31] of Integer = (
-      0,
-      11,
-      9,
-      20,
-      16,
-      13,
-      11,
-      14,
-      12,
-      17,
-      14,
-      49,
-      0,
-      0,
-      0,
-      0,
-      14,
-      17,
-      21,
-      21,
-      25,
-      25,
-      29,
-      29,
-      29,
-      29,
-      33,
-      33,
-      33,
-      37,
-      37,
-      41
+    0,
+    11,
+    9,
+    20,
+    16,
+    13,
+    11,
+    14,
+    12,
+    17,
+    14,
+    49,
+    0,
+    0,
+    0,
+    0,
+    14,
+    17,
+    21,
+    21,
+    25,
+    25,
+    29,
+    29,
+    29,
+    29,
+    33,
+    33,
+    33,
+    37,
+    37,
+    41
   );
 type
   TCodeword = record
@@ -333,19 +294,24 @@ type
     Data: TArray<Boolean>;
     Done: Boolean;
   end;
+
   TSegment = record
     Start, Width, Low, High: Integer;
   end;
+
   PCodeword = ^TCodeword;
+
   PSegment = ^TSegment;
 var
   Codewords: TArray<TCodeword>;
   Segments: TArray<TSegment>;
   Payload: TArray<Boolean>;
   WindowBase, Count, Book, Dimension, Used, Width, SegmentCount: Integer;
+
   function TryDecode(var CW: TCodeword; out Consumed: Integer; out Values: TArray<Integer>): Boolean;
   var
     Position, Node, Code, Radix, Bias, Index, Value, Escape, DecodeBook: Integer;
+
     function Bit(out B: Integer): Boolean;
     begin
       Result := Position < Length(CW.Data);
@@ -355,6 +321,7 @@ var
         Inc(Position);
       end;
     end;
+
   begin
     Result := False;
     Position := 0;
@@ -429,9 +396,10 @@ var
     Consumed := Position;
     Result := True;
   end;
+
   procedure Feed(CWIndex, SegmentIndex: Integer; Reverse: Boolean);
   var
-    Fresh, Previous, Consumed, Local: Integer;
+    Fresh, Previous, Consumed, local: Integer;
     Values: TArray<Integer>;
   begin
     var CW: PCodeword := @Codewords[CWIndex];
@@ -446,10 +414,10 @@ var
     for var i := 0 to Fresh - 1 do
     begin
       if Reverse then
-        Local := Segment.Width - Segment.High - 1 - i
+        local := Segment.Width - Segment.High - 1 - i
       else
-        Local := Segment.Low + i;
-      CW.Data[Previous + i] := Payload[Segment.Start + Local];
+        local := Segment.Low + i;
+      CW.Data[Previous + i] := Payload[Segment.Start + local];
     end;
     Consumed := Fresh + Previous;
     if TryDecode(CW^, Consumed, Values) then
@@ -466,6 +434,7 @@ var
     else
       Inc(Segment.Low, Consumed - Previous);
   end;
+
 begin
   if (LengthBits < 0) or (LengthBits > 12288) or (LengthBits > Bits.Remaining) then
     raise EPlayerFormat.Create('Invalid AAC HCR length');
@@ -475,9 +444,9 @@ begin
   WindowBase := 0;
   for var g := 0 to Groups - 1 do
   begin
-    for var b := 0 to MaxSFB - 1 do
+    for var B := 0 to MaxSFB - 1 do
     begin
-      Book := Books[g * MaxSFB + b];
+      Book := Books[g * MaxSFB + B];
       if (Book = 0) or (Book in [13, 14, 15]) then
         Continue;
       if (Book < 1) or (Book = 12) or (Book > 31) then
@@ -488,10 +457,10 @@ begin
         Dimension := 2;
       for var w := 0 to GroupLength[g] - 1 do
       begin
-        var Line := Integer(Offsets[b]);
-        while Line < Offsets[b + 1] do
+        var Line := Integer(Offsets[B]);
+        while Line < Offsets[B + 1] do
         begin
-          if Line + Dimension > Offsets[b + 1] then
+          if Line + Dimension > Offsets[B + 1] then
             raise EPlayerFormat.Create('AAC HCR tuple crosses band');
           Count := Length(Codewords);
           SetLength(Codewords, Count + 1);
@@ -499,7 +468,7 @@ begin
           Codewords[Count].Dimension := Dimension;
           Codewords[Count].Destination := (WindowBase + w) * WindowLength + Line;
           Codewords[Count].Key :=
-              (PRIORITY[Book] * WindowLength + (Line and not 3)) * (FrameLength div WindowLength) + WindowBase + w;
+            (PRIORITY[Book] * WindowLength + (Line and not 3)) * (FrameLength div WindowLength) + WindowBase + w;
           Inc(Line, Dimension);
         end;
       end;
@@ -565,3 +534,4 @@ begin
 end;
 
 end.
+

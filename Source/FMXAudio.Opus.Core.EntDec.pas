@@ -1,17 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.EntDec;
 
-{
-  FMXAudio.Opus.Core.EntDec.pas - Opus range decoder (RFC 6716 section 4.1)
-
-  Faithful port of libopus celt/entdec.c, entcode.c and laplace.c
-  (Copyright (c) 2001-2011 Timothy B. Terriberry, 2008-2009 Xiph.Org
-  Foundation, BSD license). Bit-exact with the reference decoder, which
-  matters because bit allocation decisions depend on ec_tell().
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

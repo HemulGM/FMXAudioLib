@@ -3,15 +3,12 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  System.Generics.Collections,
-  System.SyncObjs,
-  FMXAudio.Playlists,
-  FMXAudio.HLS.Model;
+  System.SysUtils, System.Classes, System.Generics.Collections, System.SyncObjs,
+  FMXAudio.Playlists, FMXAudio.HLS.Model;
 
 type
   THLSPush = reference to procedure(const Data: TBytes; Discontinuity: Boolean);
+
   THLSStatusEvent = reference to procedure(const Status: THLSStatus);
 
   // Audio HLS: packed ADTS/MP3, MPEG-TS AAC/MP3, fragmented MP4 AAC, AES-128 CBC.
@@ -31,11 +28,8 @@ type
     FNotify: THLSStatusEvent;
     procedure Publish;
     function SampleAES(const Data, IV: TBytes): TBytes;
-    function Fetch(
-        const URL: string;
-        const ByteRange: string = '';
-        Limit: Integer = MAX_PLAYLIST_BYTES
-    ): TPlaylistHTTPResult;
+    function Fetch(const URL: string; const ByteRange: string = ''; Limit: Integer = MAX_PLAYLIST_BYTES
+): TPlaylistHTTPResult;
     procedure Section(PID: Integer; Start: Boolean; const Data: TBytes);
     function Transport(const Data: TBytes): TBytes;
     function Fragment(const Data: TBytes; SampleEncrypted: Boolean = False): TBytes;
@@ -49,12 +43,8 @@ type
 implementation
 
 uses
-  System.StrUtils,
-  System.Math,
-  FMXAudio.Types,
-  FMXAudio.MP4,
-  FMXAudio.HLS.Crypto,
-  FMXAudio.HLS.Cenc;
+  System.StrUtils, System.Math, FMXAudio.Types, FMXAudio.MP4,
+  FMXAudio.HLS.Crypto, FMXAudio.HLS.Cenc;
 
 class function TAudioHLS.Decrypt(const Data, Key, IV: TBytes): TBytes;
 var
@@ -95,13 +85,13 @@ begin
       on E: Exception do
       begin
         if (E is EPlaylistHTTPStatus)
-            and ((EPlaylistHTTPStatus(E).StatusCode = 400)
-                or (EPlaylistHTTPStatus(E).StatusCode = 401)
-                or (EPlaylistHTTPStatus(E).StatusCode = 403)
-                or (EPlaylistHTTPStatus(E).StatusCode = 404)
-                or (EPlaylistHTTPStatus(E).StatusCode = 410)
-                or (EPlaylistHTTPStatus(E).StatusCode = 412)
-                or (EPlaylistHTTPStatus(E).StatusCode = 416)) then
+          and ((EPlaylistHTTPStatus(E).StatusCode = 400)
+          or (EPlaylistHTTPStatus(E).StatusCode = 401)
+          or (EPlaylistHTTPStatus(E).StatusCode = 403)
+          or (EPlaylistHTTPStatus(E).StatusCode = 404)
+          or (EPlaylistHTTPStatus(E).StatusCode = 410)
+          or (EPlaylistHTTPStatus(E).StatusCode = 412)
+          or (EPlaylistHTTPStatus(E).StatusCode = 416)) then
           raise;
         Inc(FStatus.Retries);
         FStatus.Reconnecting := True;
@@ -409,9 +399,9 @@ begin
   begin
     for var Item in Copy(Path, Separator + 1, MaxInt).Split(['&']) do
       if (Item <> '')
-          and not StartsText('_HLS_msn=', Item)
-          and not StartsText('_HLS_part=', Item)
-          and not StartsText('_HLS_skip=', Item) then
+        and not StartsText('_HLS_msn=', Item)
+        and not StartsText('_HLS_part=', Item)
+        and not StartsText('_HLS_skip=', Item) then
       begin
         if Query <> '' then
           Query := Query + '&';
@@ -503,8 +493,8 @@ var
       if (FOptions.MaxBitrate > 0) and (Variants[i].Bandwidth > FOptions.MaxBitrate) then
         Continue;
       if (Variants[i].Codecs <> '')
-          and not ContainsText(Variants[i].Codecs, 'mp4a')
-          and not ContainsText(Variants[i].Codecs, 'mp3') then
+        and not ContainsText(Variants[i].Codecs, 'mp4a')
+        and not ContainsText(Variants[i].Codecs, 'mp3') then
         Continue;
       if (Lowest < 0) or (Variants[i].Bandwidth < Variants[Lowest].Bandwidth) then
         Lowest := i;
@@ -564,15 +554,15 @@ var
     if Item.Map.URL <> '' then
     begin
       MapIdentity :=
-          Item.Map.URL
-              + '|'
-              + Item.Map.ByteRange
-              + '|'
-              + Item.Map.Key.URL
-              + '|'
-              + Item.Map.Key.IV
-              + '|'
-              + IntToStr(Item.Map.Key.Generation);
+        Item.Map.URL
+        + '|'
+        + Item.Map.ByteRange
+        + '|'
+        + Item.Map.Key.URL
+        + '|'
+        + Item.Map.Key.IV
+        + '|'
+        + IntToStr(Item.Map.Key.Generation);
       if FMapURL <> MapIdentity then
       begin
         FInit := Fetch(Item.Map.URL, Item.Map.ByteRange).Data;
@@ -593,11 +583,11 @@ var
     else if (Length(Result) >= 10) and (Result[0] = Ord('I')) and (Result[1] = Ord('D')) and (Result[2] = Ord('3')) then
     begin
       var Size :=
-          10
-              + ((Result[6] and 127) shl 21)
-              + ((Result[7] and 127) shl 14)
-              + ((Result[8] and 127) shl 7)
-              + (Result[9] and 127);
+        10
+        + ((Result[6] and 127) shl 21)
+        + ((Result[7] and 127) shl 14)
+        + ((Result[8] and 127) shl 7)
+        + (Result[9] and 127);
       if Result[5] and $10 <> 0 then
         Inc(Size, 10);
       if Size > Length(Result) then
@@ -611,8 +601,8 @@ var
   function ReadItem(const Item: THLSItem): TPlaylistHTTPResult;
   begin
     if (CachedHint = Item.URL)
-        and ((CachedRange = Item.ByteRange)
-            or ((CachedRange <> '') and EndsText('-', CachedRange) and StartsText(CachedRange, Item.ByteRange))) then
+      and ((CachedRange = Item.ByteRange)
+      or ((CachedRange <> '') and EndsText('-', CachedRange) and StartsText(CachedRange, Item.ByteRange))) then
     begin
       Result := HintResponse;
       if (Item.ByteRange <> '') and not EndsText('-', Item.ByteRange) then
@@ -698,8 +688,8 @@ begin
         if NextProgramTime >= 0 then
           for var Item in Model.Items do
             if ((Item.Part < 0) or (Item.Part = 0))
-                and (Item.ProgramTime >= 0)
-                and (Abs(Item.ProgramTime - NextProgramTime) < 0.03) then
+              and (Item.ProgramTime >= 0)
+              and (Abs(Item.ProgramTime - NextProgramTime) < 0.03) then
             begin
               NextSequence := Item.Sequence;
               NextPart := 0;
@@ -716,7 +706,7 @@ begin
         var Found := False;
         for var Item in Model.Items do
           if (Item.StartTime <= Edge - Model.PartHoldBack)
-              and ((Item.Part < 0) or Item.Independent or (Item.Part = 0)) then
+            and ((Item.Part < 0) or Item.Independent or (Item.Part = 0)) then
           begin
             if not Found or (Item.StartTime > Start.StartTime) then
               Start := Item;
@@ -765,9 +755,9 @@ begin
           DeliveredDuration := 0;
         end;
         if (Item.Sequence = NextSequence)
-            and (Item.Part < 0)
-            and (NextPart > 0)
-            and (DeliveredDuration >= Item.Duration - 0.002) then
+          and (Item.Part < 0)
+          and (NextPart > 0)
+          and (DeliveredDuration >= Item.Duration - 0.002) then
         begin
           NextSequence := Item.Sequence + 1;
           NextPart := 0;
@@ -828,9 +818,9 @@ begin
         if Length(Response.Data) >= 1024 then
         begin
           var Measured :=
-              Length(Response.Data)
-                  * 8000.0
-                  / Max(Int64(1), Max(Response.TransferMilliseconds, Response.ElapsedMilliseconds));
+            Length(Response.Data)
+            * 8000.0
+            / Max(Int64(1), Max(Response.TransferMilliseconds, Response.ElapsedMilliseconds));
           if Estimate = 0 then
             Estimate := Measured
           else if Measured < Estimate then
@@ -945,23 +935,23 @@ begin
         raise EPlayerFormat.Create('HLS playlist stopped advancing');
       Previous := Model;
       if LowLatency
-          and Model.HasHint
-          and (Model.Hint.Identity <> LastHint)
-          and ((Model.Hint.Sequence > NextSequence)
-              or ((Model.Hint.Sequence = NextSequence) and (Model.Hint.Part >= NextPart))) then
+        and Model.HasHint
+        and (Model.Hint.Identity <> LastHint)
+        and ((Model.Hint.Sequence > NextSequence)
+        or ((Model.Hint.Sequence = NextSequence) and (Model.Hint.Part >= NextPart))) then
       begin
         LastHint := Model.Hint.Identity;
         try
           HintResponse :=
-              FHTTP.Get(
-                  Model.Hint.URL,
-                  '',
-                  '',
-                  Model.Hint.ByteRange,
-                  32 * 1024 * 1024,
-                  Min(60000, Max(5000, Round(Model.Target * 3000))),
-                  True
-              );
+            FHTTP.Get(
+            Model.Hint.URL,
+            '',
+            '',
+            Model.Hint.ByteRange,
+            32 * 1024 * 1024,
+            Min(60000, Max(5000, Round(Model.Target * 3000))),
+            True
+          );
           CachedHint := Model.Hint.URL;
           CachedRange := Model.Hint.ByteRange;
           Inc(FStatus.ReceivedBytes, Length(HintResponse.Data));
@@ -976,11 +966,11 @@ begin
       if LowLatency and Model.CanBlock then
         ReloadURL := HLSQuery(Current, Max(Int64(0), NextSequence), NextPart, Model.SkipUntil > 0)
       else if FStop.WaitFor(Max(50, Round(IfThen(LowLatency, Model.PartTarget * 500, Model.Target * 500))))
-          = WrSignaled then
+        = WrSignaled then
         Exit;
       try
         Response :=
-            FHTTP.Get(ReloadURL, '', '', '', MAX_PLAYLIST_BYTES, Min(60000, Max(5000, Round(Model.Target * 3000))));
+          FHTTP.Get(ReloadURL, '', '', '', MAX_PLAYLIST_BYTES, Min(60000, Max(5000, Round(Model.Target * 3000))));
       except
         if FStop.WaitFor(0) = WrSignaled then
           Exit;
@@ -996,3 +986,4 @@ begin
 end;
 
 end.
+

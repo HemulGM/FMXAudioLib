@@ -3,10 +3,7 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  System.Generics.Collections,
-  System.SyncObjs,
+  System.SysUtils, System.Classes, System.Generics.Collections, System.SyncObjs,
   System.Net.HttpClient;
 
 const
@@ -35,15 +32,9 @@ type
     IsHLS: Boolean;
     Directives: TArray<string>;
     Entries: TArray<TAudioPlaylistEntry>;
-    class function Parse(
-        const Data: TBytes;
-        const Base: string;
-        const LegacyEncoding: string = 'windows-1251'
+    class function Parse(const Data: TBytes; const Base: string; const LegacyEncoding: string = 'windows-1251'
     ): TAudioPlaylist; static;
-    class function Load(
-        Stream: TStream;
-        const Base: string;
-        const LegacyEncoding: string = 'windows-1251'
+    class function Load(Stream: TStream; const Base: string; const LegacyEncoding: string = 'windows-1251'
     ): TAudioPlaylist; static;
     procedure Save(Stream: TStream);
     class function Resolve(const Base, Reference: string): string; static;
@@ -72,14 +63,7 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure Cancel;
-    function Get(
-        const URL: string;
-        const ETag: string = '';
-        const Modified: string = '';
-        const ByteRange: string = '';
-        Limit: Integer = MAX_PLAYLIST_BYTES;
-        TimeoutMilliseconds: Integer = 5000;
-        FirstFragmentOnly: Boolean = False
+    function Get(const URL: string; const ETag: string = ''; const Modified: string = ''; const ByteRange: string = ''; Limit: Integer = MAX_PLAYLIST_BYTES; TimeoutMilliseconds: Integer = 5000; FirstFragmentOnly: Boolean = False
     ): TPlaylistHTTPResult;
   end;
 
@@ -113,12 +97,8 @@ type
 implementation
 
 uses
-  System.StrUtils,
-  System.IOUtils,
-  System.Net.URLClient,
-  System.NetEncoding,
-  System.Diagnostics,
-  System.Types;
+  System.StrUtils, System.NetConsts, System.IOUtils, System.Net.URLClient,
+  System.NetEncoding, System.Diagnostics, System.Types;
 
 type
   TLimitedPlaylistStream = class(TMemoryStream)
@@ -152,10 +132,12 @@ var
   HeaderSize: Integer;
   BoxSize: UInt64;
   Tag: string;
+
   function ByteAt(Index: Integer): Byte;
   begin
     Result := PByte(NativeUInt(Memory) + NativeUInt(Index))^;
   end;
+
 begin
   if FragmentEnd > 0 then
     Exit;
@@ -347,7 +329,7 @@ begin
     on E: EEncodingError do
     begin
       if SameText(TPath.GetExtension(Base.Split(['?', '#'])[0]), '.m3u8')
-          or ((Length(Data) >= 3) and (Data[0] = $EF) and (Data[1] = $BB) and (Data[2] = $BF)) then
+        or ((Length(Data) >= 3) and (Data[0] = $EF) and (Data[1] = $BB) and (Data[2] = $BF)) then
         raise;
       Encoding := TEncoding.GetEncoding(LegacyEncoding);
       try
@@ -363,8 +345,8 @@ begin
     if StartsText('#EXTENC:', Trim(Line)) then
       EncodingName := Trim(Copy(Trim(Line), 9, MaxInt));
   if (Length(Data) > 0)
-      and not ((Length(Data) >= 3) and (Data[0] = $EF) and (Data[1] = $BB) and (Data[2] = $BF))
-      and not SameText(TPath.GetExtension(Base.Split(['?', '#'])[0]), '.m3u8') then
+    and not ((Length(Data) >= 3) and (Data[0] = $EF) and (Data[1] = $BB) and (Data[2] = $BF))
+    and not SameText(TPath.GetExtension(Base.Split(['?', '#'])[0]), '.m3u8') then
   begin
     var Roundtrip := TEncoding.UTF8.GetBytes(Text);
     if (Length(Roundtrip) <> Length(Data)) or not CompareMem(@Roundtrip[0], @Data[0], Length(Data)) then
@@ -573,7 +555,6 @@ begin
 
   if Request <> nil then
     Request.Cancel;
-
 end;
 
 procedure TPlaylistHTTP.ReceiveData(const Sender: TObject; AContentLength, AReadCount: Int64; var AAbort: Boolean);
@@ -586,11 +567,7 @@ begin
   end;
 end;
 
-function TPlaylistHTTP.Get(
-    const URL, ETag, Modified, ByteRange: string;
-    Limit, TimeoutMilliseconds: Integer;
-    FirstFragmentOnly: Boolean
-): TPlaylistHTTPResult;
+function TPlaylistHTTP.Get(const URL, ETag, Modified, ByteRange: string; Limit, TimeoutMilliseconds: Integer; FirstFragmentOnly: Boolean): TPlaylistHTTPResult;
 var
   Client: THTTPClient;
   Request: IHTTPRequest;
@@ -608,7 +585,6 @@ begin
   Client := FClient;
   Stream := TLimitedPlaylistStream.Create;
   Ready := nil;
-  Prefix := False;
   try
     if FirstFragmentOnly then
     begin
@@ -652,8 +628,8 @@ begin
     if not Result.NotModified and not (Response.StatusCode in [200, 206]) then
       raise EPlaylistHTTPStatus.Create(Response.StatusCode);
     if (ByteRange <> '')
-        and ((Response.StatusCode <> 206)
-            or not StartsText('bytes ' + ByteRange.Split(['-'])[0] + '-', Response.HeaderValue['Content-Range'])) then
+      and ((Response.StatusCode <> 206)
+      or not StartsText('bytes ' + ByteRange.Split(['-'])[0] + '-', Response.HeaderValue['Content-Range'])) then
       raise EStreamError.Create('Server did not honor HLS byte range');
     if (ByteRange = '') and (Response.StatusCode = 206) then
       raise EStreamError.Create('Unexpected partial resource');
@@ -662,17 +638,17 @@ begin
       Ranges := ByteRange.Split(['-']);
       ContentRanges := Copy(Response.HeaderValue['Content-Range'], 7, MaxInt).Split(['-', '/']);
       if (Length(Ranges) <> 2)
-          or (Length(ContentRanges) <> 3)
-          or (StrToInt64(ContentRanges[0]) <> StrToInt64(Ranges[0]))
-          or ((Ranges[1] <> '') and (StrToInt64(ContentRanges[1]) <> StrToInt64(Ranges[1])))
-          or ((ContentRanges[2] <> '*') and (StrToInt64(ContentRanges[2]) <= StrToInt64(ContentRanges[1])))
-          or (not Prefix and (Stream.Size <> StrToInt64(ContentRanges[1]) - StrToInt64(ContentRanges[0]) + 1)) then
+        or (Length(ContentRanges) <> 3)
+        or (StrToInt64(ContentRanges[0]) <> StrToInt64(Ranges[0]))
+        or ((Ranges[1] <> '') and (StrToInt64(ContentRanges[1]) <> StrToInt64(Ranges[1])))
+        or ((ContentRanges[2] <> '*') and (StrToInt64(ContentRanges[2]) <= StrToInt64(ContentRanges[1])))
+        or (not Prefix and (Stream.Size <> StrToInt64(ContentRanges[1]) - StrToInt64(ContentRanges[0]) + 1)) then
         raise EStreamError.Create('Invalid HLS Content-Range');
     end;
     if not Prefix
-        and not Result.NotModified
-        and (Response.ContentLength >= 0)
-        and (Stream.Size <> Response.ContentLength) then
+      and not Result.NotModified
+      and (Response.ContentLength >= 0)
+      and (Stream.Size <> Response.ContentLength) then
       raise EStreamError.Create('Truncated playlist/resource response');
     Result.URL := Request.URL.ToString;
     Result.ETag := Response.HeaderValue['ETag'];
@@ -820,3 +796,4 @@ begin
 end;
 
 end.
+

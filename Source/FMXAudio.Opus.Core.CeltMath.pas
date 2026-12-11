@@ -1,19 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.CeltMath;
 
-{
-  FMXAudio.Opus.Core.CeltMath.pas - CELT numeric kernels: PVQ enumeration (cwrs), vector
-  quantiser helpers (vq), Haar/Hadamard reordering, bit-exact trig helpers,
-  low-overlap inverse MDCT and the pitch comb (post) filter.
-
-  Ported from libopus 1.5.2 celt/cwrs.c (SMALL_FOOTPRINT variant), vq.c,
-  bands.c (haar/hadamard), mathops.c, mdct.c and celt.c (float build).
-  Copyright (c) 2007-2011 Xiph.Org Foundation, Timothy B. Terriberry,
-  Jean-Marc Valin; BSD license.
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

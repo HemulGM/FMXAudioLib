@@ -1,8 +1,5 @@
 ﻿unit FMXAudio.WMA.Tables;
 
-// WMA tables adapted from FFmpeg n7.1, Copyright (c) 2002 The FFmpeg Project.
-// LGPL-2.1-or-later; original tables are in Reference/FFmpeg-WMA/wmadata.h.
-
 interface
 
 const

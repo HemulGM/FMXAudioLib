@@ -3,10 +3,7 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  FMXAudio.Types,
-  FMXAudio.Sources;
+  System.SysUtils, System.Classes, FMXAudio.Types, FMXAudio.Sources;
 
 type
   // RIFF/RF64 PCM8/16/24/32, IEEE float32/64, G.711 and extensible fmt.
@@ -63,10 +60,10 @@ end;
 function FourCC(const Bytes: TBytes; Offset: Integer; const Tag: AnsiString): Boolean;
 begin
   Result :=
-      (Bytes[Offset] = Ord(Tag[1]))
-          and (Bytes[Offset + 1] = Ord(Tag[2]))
-          and (Bytes[Offset + 2] = Ord(Tag[3]))
-          and (Bytes[Offset + 3] = Ord(Tag[4]));
+    (Bytes[Offset] = Ord(Tag[1]))
+    and (Bytes[Offset + 1] = Ord(Tag[2]))
+    and (Bytes[Offset + 2] = Ord(Tag[3]))
+    and (Bytes[Offset + 3] = Ord(Tag[4]));
 end;
 
 constructor TWAVAudioSource.Create(Stream: TStream);
@@ -90,10 +87,10 @@ function TWAVAudioSource.ReadCardinal(const Data: TBytes; Offset: Integer): Card
 begin
   if FBigEndian then
     Result :=
-        (Cardinal(Data[Offset]) shl 24)
-            or (Cardinal(Data[Offset + 1]) shl 16)
-            or (Cardinal(Data[Offset + 2]) shl 8)
-            or Data[Offset + 3]
+      (Cardinal(Data[Offset]) shl 24)
+      or (Cardinal(Data[Offset + 1]) shl 16)
+      or (Cardinal(Data[Offset + 2]) shl 8)
+      or Data[Offset + 3]
   else
     Result := LE32(Data, Offset);
 end;
@@ -276,8 +273,8 @@ begin
       else
       begin
         if not ((FormatTag = 1) and (FBits in [8, 16, 24, 32]))
-            and not (FFloat and (FBits in [32, 64]))
-            and not ((FormatTag in [6, 7]) and (FBits = 8)) then
+          and not (FFloat and (FBits in [32, 64]))
+          and not ((FormatTag in [6, 7]) and (FBits = 8)) then
           raise EPlayerUnsupported.Create('Unsupported WAV encoding or bit depth');
         if FBlockAlign <> FInputChannels * (FBits div 8) then
           raise EPlayerFormat.Create('Invalid WAV block alignment');
@@ -352,103 +349,104 @@ end;
 procedure TWAVAudioSource.DecodeADPCMBlock(Block: Int64);
 const
   STEPS: array[0..88] of Integer = (
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      16,
-      17,
-      19,
-      21,
-      23,
-      25,
-      28,
-      31,
-      34,
-      37,
-      41,
-      45,
-      50,
-      55,
-      60,
-      66,
-      73,
-      80,
-      88,
-      97,
-      107,
-      118,
-      130,
-      143,
-      157,
-      173,
-      190,
-      209,
-      230,
-      253,
-      279,
-      307,
-      337,
-      371,
-      408,
-      449,
-      494,
-      544,
-      598,
-      658,
-      724,
-      796,
-      876,
-      963,
-      1060,
-      1166,
-      1282,
-      1411,
-      1552,
-      1707,
-      1878,
-      2066,
-      2272,
-      2499,
-      2749,
-      3024,
-      3327,
-      3660,
-      4026,
-      4428,
-      4871,
-      5358,
-      5894,
-      6484,
-      7132,
-      7845,
-      8630,
-      9493,
-      10442,
-      11487,
-      12635,
-      13899,
-      15289,
-      16818,
-      18500,
-      20350,
-      22385,
-      24623,
-      27086,
-      29794,
-      32767
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    19,
+    21,
+    23,
+    25,
+    28,
+    31,
+    34,
+    37,
+    41,
+    45,
+    50,
+    55,
+    60,
+    66,
+    73,
+    80,
+    88,
+    97,
+    107,
+    118,
+    130,
+    143,
+    157,
+    173,
+    190,
+    209,
+    230,
+    253,
+    279,
+    307,
+    337,
+    371,
+    408,
+    449,
+    494,
+    544,
+    598,
+    658,
+    724,
+    796,
+    876,
+    963,
+    1060,
+    1166,
+    1282,
+    1411,
+    1552,
+    1707,
+    1878,
+    2066,
+    2272,
+    2499,
+    2749,
+    3024,
+    3327,
+    3660,
+    4026,
+    4428,
+    4871,
+    5358,
+    5894,
+    6484,
+    7132,
+    7845,
+    8630,
+    9493,
+    10442,
+    11487,
+    12635,
+    13899,
+    15289,
+    16818,
+    18500,
+    20350,
+    22385,
+    24623,
+    27086,
+    29794,
+    32767
   );
   INDEX_CHANGE: array[0..7] of Integer = (-1, -1, -1, -1, 2, 4, 6, 8);
   ADAPTATION: array[0..15] of Integer =
-      (230, 230, 230, 230, 307, 409, 512, 614, 768, 614, 512, 409, 307, 230, 230, 230);
+    (230, 230, 230, 230, 307, 409, 512, 614, 768, 614, 512, 409, 307, 230, 230, 230);
 var
   Bytes: TBytes;
   Predictor, StepIndex, Delta, Sample1, Sample2, Coefficient: TArray<Integer>;
   LengthValue, Frames, Offset, Value, Nibble, Step, Difference, FrameIndex, GroupBytes: Integer;
+
   function IMASample(Channel, Code: Integer): SmallInt;
   begin
     Step := STEPS[StepIndex[Channel]];
@@ -465,6 +463,7 @@ var
     StepIndex[Channel] := EnsureRange(StepIndex[Channel] + INDEX_CHANGE[Code and 7], 0, 88);
     Result := Predictor[Channel];
   end;
+
   function MSSample(Channel, Code: Integer): SmallInt;
   var
     SignedCode: Integer;
@@ -474,9 +473,9 @@ var
     if Code >= 8 then
       Dec(SignedCode, 16);
     Prediction :=
-        (Int64(Sample1[Channel]) * FCoefficient1[Coefficient[Channel]]
-                + Int64(Sample2[Channel]) * FCoefficient2[Coefficient[Channel]])
-            div 256;
+      (Int64(Sample1[Channel]) * FCoefficient1[Coefficient[Channel]]
+      + Int64(Sample2[Channel]) * FCoefficient2[Coefficient[Channel]])
+      div 256;
     Prediction := Prediction + Int64(SignedCode) * Delta[Channel];
     Value := EnsureRange(Prediction, Int64(-32768), Int64(32767));
     Sample2[Channel] := Sample1[Channel];
@@ -484,6 +483,7 @@ var
     Delta[Channel] := Max(16, ADAPTATION[Code] * Delta[Channel] div 256);
     Result := Value;
   end;
+
 begin
   LengthValue := Min(Int64(FBlockAlign), FDataBytes - Block * FBlockAlign);
   Frames := ADPCMFrames(LengthValue);
@@ -520,9 +520,9 @@ begin
         for var j := 0 to GroupBytes - 1 do
         begin
           FBlockCache[(FrameIndex + j * 2) * FInputChannels + Ch] :=
-              IMASample(Ch, Bytes[Offset + Ch * GroupBytes + j] and 15);
+            IMASample(Ch, Bytes[Offset + Ch * GroupBytes + j] and 15);
           FBlockCache[(FrameIndex + j * 2 + 1) * FInputChannels + Ch] :=
-              IMASample(Ch, Bytes[Offset + Ch * GroupBytes + j] shr 4);
+            IMASample(Ch, Bytes[Offset + Ch * GroupBytes + j] shr 4);
         end;
       Inc(Offset, GroupBytes * FInputChannels);
       Inc(FrameIndex, GroupBytes * 2);
@@ -552,7 +552,7 @@ begin
       if FInputChannels = 1 then
         Inc(FrameIndex);
       FBlockCache[FrameIndex * FInputChannels + FInputChannels - 1] :=
-          MSSample(FInputChannels - 1, Bytes[Offset] and 15);
+        MSSample(FInputChannels - 1, Bytes[Offset] and 15);
       Inc(FrameIndex);
       Inc(Offset);
     end;
@@ -567,12 +567,18 @@ var
 begin
   if (FInputChannels > 2) and (FChannelMask = 0) then
     case FInputChannels of
-      3: FChannelMask := $7;
-      4: FChannelMask := $33;
-      5: FChannelMask := $37;
-      6: FChannelMask := $3F;
-      7: FChannelMask := $70F;
-      8: FChannelMask := $63F;
+      3:
+        FChannelMask := $7;
+      4:
+        FChannelMask := $33;
+      5:
+        FChannelMask := $37;
+      6:
+        FChannelMask := $3F;
+      7:
+        FChannelMask := $70F;
+      8:
+        FChannelMask := $63F;
     else
       raise EPlayerUnsupported.Create('Multichannel WAV requires a speaker mask');
     end;
@@ -598,22 +604,28 @@ begin
       Left := 0;
       Right := 0;
       case BitIndex of
-        0: Left := 1;
-        1: Right := 1;
+        0:
+          Left := 1;
+        1:
+          Right := 1;
         2, 8:
-        begin
-          Left := Sqrt(0.5);
-          Right := Left;
-        end;
+          begin
+            Left := Sqrt(0.5);
+            Right := Left;
+          end;
         3, 11, 13, 16:
-        begin
+          begin
+            Left := 0.5;
+            Right := 0.5;
+          end;
+        4, 6, 9:
+          Left := Sqrt(0.5);
+        5, 7, 10:
+          Right := Sqrt(0.5);
+        12, 15:
           Left := 0.5;
+        14, 17:
           Right := 0.5;
-        end;
-        4, 6, 9: Left := Sqrt(0.5);
-        5, 7, 10: Right := Sqrt(0.5);
-        12, 15: Left := 0.5;
-        14, 17: Right := 0.5;
       end;
       FMatrix[0, Ch] := Left;
       FMatrix[1, Ch] := Right;
@@ -787,15 +799,18 @@ end;
 
 initialization
   TAudioSourceRegistry.RegisterFormat(
-      'WAV/PCM/Float',
-      function(const Header: TBytes): Boolean
-      begin
-        Result :=
-            (Length(Header) >= 12)
-                and (FourCC(Header, 0, 'RIFF') or FourCC(Header, 0, 'RF64') or FourCC(Header, 0, 'RIFX'))
-                and FourCC(Header, 8, 'WAVE');
-      end,
-      function(Stream: TStream): IAudioSource begin Result := TWAVAudioSource.Create(Stream) end
-  );
+    'WAV/PCM/Float',
+    function(const Header: TBytes): Boolean
+    begin
+      Result :=
+        (Length(Header) >= 12)
+        and (FourCC(Header, 0, 'RIFF') or FourCC(Header, 0, 'RF64') or FourCC(Header, 0, 'RIFX'))
+        and FourCC(Header, 8, 'WAVE');
+    end,
+    function(Stream: TStream): IAudioSource
+    begin
+      Result := TWAVAudioSource.Create(Stream)
+    end);
 
 end.
+

@@ -5,11 +5,11 @@ interface
 {$SCOPEDENUMS ON}
 
 uses
-  System.SysUtils,
-  FMXAudio.Types;
+  System.SysUtils, FMXAudio.Types;
 
 type
   TAudioOSAction = (Play, Pause, Stop, Next, Previous, Seek);
+
   TAudioOSActions = set of TAudioOSAction;
 
   // Notifications of focus changes are policy inputs, not automatic Play calls.
@@ -63,10 +63,12 @@ function CreateAudioOSIntegration(Enabled: Boolean = True): TAudioOSIntegration;
 implementation
 
 {$IFDEF ANDROID}
+
 uses
   FMXAudio.UI.OS.Android;
 {$ENDIF}
 {$IFDEF MSWINDOWS}
+
 uses
   FMXAudio.UI.OS.Windows;
 {$ENDIF}
@@ -94,16 +96,17 @@ type
 
 function CreateAudioOSIntegration(Enabled: Boolean): TAudioOSIntegration;
 begin
-  if not Enabled then Exit(TNullAudioOSIntegration.Create);
-{$IFDEF ANDROID}
+  if not Enabled then
+    Exit(TNullAudioOSIntegration.Create);
+  {$IFDEF ANDROID}
   Result := TAndroidAudioOSIntegration.Create;
-{$ELSE}
-{$IFDEF MSWINDOWS}
+  {$ELSE}
+    {$IFDEF MSWINDOWS}
   Result := TWindowsAudioOSIntegration.Create;
-{$ELSE}
+    {$ELSE}
   Result := TNullAudioOSIntegration.Create;
-{$ENDIF}
-{$ENDIF}
+    {$ENDIF}
+  {$ENDIF}
 end;
 
 function TNullAudioOSIntegration.Supported: Boolean;
@@ -139,3 +142,4 @@ begin
 end;
 
 end.
+

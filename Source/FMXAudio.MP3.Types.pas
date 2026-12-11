@@ -1,20 +1,5 @@
 ﻿unit FMXAudio.MP3.Types;
 
-{
-  FMXAudio.MP3.Types.pas - Types and constants for minimp3-faithful MP3 decoder
-
-  Original: minimp3 (https://github.com/lieff/minimp3)
-  Translated to Delphi Pascal
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-
-  To the extent possible under law, the author(s) of the original minimp3
-  have dedicated all copyright and related and neighboring rights to this
-  software to the public domain worldwide. This translation maintains the
-  same public domain dedication.
-}
-
 {$POINTERMATH ON}
 
 interface

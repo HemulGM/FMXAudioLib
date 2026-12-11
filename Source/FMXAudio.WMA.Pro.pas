@@ -1,7 +1,4 @@
 ﻿unit FMXAudio.WMA.Pro;
-// Delphi decoder adapted from FFmpeg n7.1 wmaprodec.c and wma.c.
-// Copyright 2007 Baptiste Coudurier, Benjamin Larsson, Ulion;
-// Copyright 2008-2009 Sascha Sommer. LGPL-2.1-or-later.
 
 interface
 

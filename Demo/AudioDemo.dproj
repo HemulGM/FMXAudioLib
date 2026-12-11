@@ -1,4 +1,4 @@
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{0B898F23-AEF1-4EBF-BEBD-EEF43DD62FC7}</ProjectGuid>
         <ProjectVersion>20.4</ProjectVersion>
@@ -7,7 +7,7 @@
         <MainSource>AudioDemo.dpr</MainSource>
         <AppType>Application</AppType>
         <TargetedPlatforms>693395</TargetedPlatforms>
-        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Config Condition="'$(Config)'==''">Release</Config>
         <Platform Condition="'$(Platform)'==''">Win64</Platform>
         <ProjectName Condition="'$(ProjectName)'==''">AudioDemo</ProjectName>
     </PropertyGroup>
@@ -363,15 +363,10 @@
         <BT_BuildType>Debug</BT_BuildType>
     </PropertyGroup>
     <ItemGroup>
-        <DCCReference Include="..\Source\FMXAudio.HLS.Model.pas" />
-        <DCCReference Include="..\Source\FMXAudio.HLS.Crypto.pas" />
-        <DCCReference Include="..\Source\FMXAudio.HLS.Cenc.pas" />
-
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="AudioDemo.Spectrum.pas"/>
-        <DCCReference Include="..\Source\ui\FMXAudio.UI.OS.Windows.Taskbar.pas" />
         <DCCReference Include="AudioDemo.Visualizer.pas"/>
         <DCCReference Include="AudioDemo.Main.pas">
             <Form>FormAudioDemo</Form>
@@ -455,6 +450,9 @@
         <DCCReference Include="..\Source\FMXAudio.WMA.Voice.pas"/>
         <DCCReference Include="..\Source\FMXAudio.WMA.VoiceFilter.pas"/>
         <DCCReference Include="..\Source\FMXAudio.WMA.VoiceTables.pas"/>
+        <DCCReference Include="..\Source\ui\FMXAudio.UI.Artwork.pas"/>
+        <DCCReference Include="..\Source\ui\FMXAudio.UI.OS.pas"/>
+        <DCCReference Include="..\Source\ui\FMXAudio.UI.Player.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -954,6 +952,12 @@
                 </DeployFile>
                 <DeployFile LocalName="Win32\Debug\AudioDemo.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
+                        <RemoteName>AudioDemo.exe</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Win64\Debug\AudioDemo.exe" Configuration="Debug" Class="ProjectOutput">
+                    <Platform Name="Win64">
                         <RemoteName>AudioDemo.exe</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>

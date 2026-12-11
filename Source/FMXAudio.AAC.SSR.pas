@@ -1,24 +1,21 @@
 ﻿unit FMXAudio.AAC.SSR;
 
-// SSR gain control and IPQF, adapted from OxideAV/oxideav-aac.
-// Copyright (c) 2026 Karpeles Lab Inc. MIT; see Licenses/OxideAAC-MIT.txt.
-// ISO/IEC 14496-3 4.6.12: four-band inverse filterbank and gain ladders.
-
 interface
 
 uses
-  FMXAudio.Bitstream,
-  FMXAudio.Transform;
+  FMXAudio.Bitstream, FMXAudio.Transform;
 
 type
   TSSRGainWindow = record
     Count: Integer;
     Level, Location: array[0..6] of Integer;
   end;
+
   TSSRGainData = record
     MaxBand: Integer;
     Windows: array[0..3, 0..7] of TSSRGainWindow;
   end;
+
   TAACSSR = class
   private
     FLength, FShort, FPreviousShape, FHistoryPosition: Integer;
@@ -34,12 +31,7 @@ type
     constructor Create(FrameLength: Integer);
     destructor Destroy; override;
     procedure Reset;
-    procedure Synthesize(
-        const Spectrum: array of Double;
-        Sequence, Shape: Integer;
-        const Data: TSSRGainData;
-        out Samples: TFloatSamples
-    );
+    procedure Synthesize(const Spectrum: array of Double; Sequence, Shape: Integer; const Data: TSSRGainData; out Samples: TFloatSamples);
   end;
 
 procedure ReadAACSSRControl(var Bits: TBitReader; Sequence: Integer; out Data: TSSRGainData);
@@ -47,61 +39,59 @@ procedure ReadAACSSRControl(var Bits: TBitReader; Sequence: Integer; out Data: T
 implementation
 
 uses
-  System.SysUtils,
-  System.Math,
-  FMXAudio.Types;
+  System.SysUtils, System.Math, FMXAudio.Types;
 
 // SSR_Q_BEGIN
 const
   SSR_Q: array[0..47] of Double = (
-      9.765529100757551e-5,
-      1.3809589379038567e-4,
-      9.840074925662353e-5,
-      -8.667154478233572e-5,
-      -4.6217998911921346e-4,
-      -1.0211814095158174e-3,
-      -1.6772149340010668e-3,
-      -2.253333895141108e-3,
-      -2.4987888343213967e-3,
-      -2.139081596676188e-3,
-      -9.559539745459777e-4,
-      1.1172111530118943e-3,
-      3.909130912734858e-3,
-      6.963570342011867e-3,
-      9.559544215947834e-3,
-      1.081576654002136e-2,
-      9.87705149917153e-3,
-      6.156256729132736e-3,
-      -4.179394606362971e-4,
-      -9.212874309770764e-3,
-      -1.883077587336902e-2,
-      -2.7226498457701823e-2,
-      -3.2022840857588906e-2,
-      -3.099633252775461e-2,
-      -2.2656858741499447e-2,
-      -6.803111385896335e-3,
-      1.5085400948280744e-2,
-      3.975099338827274e-2,
-      6.244536362943674e-2,
-      7.762232774872133e-2,
-      7.996833849613293e-2,
-      6.561549306847558e-2,
-      3.331365830088269e-2,
-      -1.4691563058190206e-2,
-      -7.230789047533415e-2,
-      -1.2993222541703875e-1,
-      -1.7551641029040532e-1,
-      -1.9626543957670528e-1,
-      -1.807333067021503e-1,
-      -1.2097653136035738e-1,
-      -1.4377370758549035e-2,
-      1.3522730742860303e-1,
-      3.1737852699301633e-1,
-      5.159002179848223e-1,
-      7.108002037976138e-1,
-      8.80906324884448e-1,
-      1.0068321641150089e0,
-      1.0737914947736096e0
+    9.765529100757551e-5,
+    1.3809589379038567e-4,
+    9.840074925662353e-5,
+    -8.667154478233572e-5,
+    -4.6217998911921346e-4,
+    -1.0211814095158174e-3,
+    -1.6772149340010668e-3,
+    -2.253333895141108e-3,
+    -2.4987888343213967e-3,
+    -2.139081596676188e-3,
+    -9.559539745459777e-4,
+    1.1172111530118943e-3,
+    3.909130912734858e-3,
+    6.963570342011867e-3,
+    9.559544215947834e-3,
+    1.081576654002136e-2,
+    9.87705149917153e-3,
+    6.156256729132736e-3,
+    -4.179394606362971e-4,
+    -9.212874309770764e-3,
+    -1.883077587336902e-2,
+    -2.7226498457701823e-2,
+    -3.2022840857588906e-2,
+    -3.099633252775461e-2,
+    -2.2656858741499447e-2,
+    -6.803111385896335e-3,
+    1.5085400948280744e-2,
+    3.975099338827274e-2,
+    6.244536362943674e-2,
+    7.762232774872133e-2,
+    7.996833849613293e-2,
+    6.561549306847558e-2,
+    3.331365830088269e-2,
+    -1.4691563058190206e-2,
+    -7.230789047533415e-2,
+    -1.2993222541703875e-1,
+    -1.7551641029040532e-1,
+    -1.9626543957670528e-1,
+    -1.807333067021503e-1,
+    -1.2097653136035738e-1,
+    -1.4377370758549035e-2,
+    1.3522730742860303e-1,
+    3.1737852699301633e-1,
+    5.159002179848223e-1,
+    7.108002037976138e-1,
+    8.80906324884448e-1,
+    1.0068321641150089e0,
+    1.0737914947736096e0
   );
 // SSR_Q_END
 
@@ -320,47 +310,42 @@ begin
   Flat := (FLength - FShort) div 2;
   case Sequence of
     0:
-    begin
-      SetLength(Output, FLength);
-      for var n := 0 to FLength - 1 do
-        Output[n] := FTail[Band, n] + Input[n];
-      Move(Input[FLength], FTail[Band, 0], FLength * SizeOf(Double));
-    end;
+      begin
+        SetLength(Output, FLength);
+        for var n := 0 to FLength - 1 do
+          Output[n] := FTail[Band, n] + Input[n];
+        Move(Input[FLength], FTail[Band, 0], FLength * SizeOf(Double));
+      end;
     1:
-    begin
-      SetLength(Output, FLength + Flat);
-      for var n := 0 to FLength - 1 do
-        Output[n] := FTail[Band, n] + Input[n];
-      Move(Input[FLength], Output[FLength], Flat * SizeOf(Double));
-      Move(Input[FLength + Flat], FTail[Band, 0], FShort * SizeOf(Double));
-    end;
+      begin
+        SetLength(Output, FLength + Flat);
+        for var n := 0 to FLength - 1 do
+          Output[n] := FTail[Band, n] + Input[n];
+        Move(Input[FLength], Output[FLength], Flat * SizeOf(Double));
+        Move(Input[FLength + Flat], FTail[Band, 0], FShort * SizeOf(Double));
+      end;
     2:
-    begin
-      SetLength(Output, FLength);
-      for var n := 0 to FShort - 1 do
-        Output[n] := FTail[Band, n] + Input[n];
-      for var w := 1 to 7 do
+      begin
+        SetLength(Output, FLength);
         for var n := 0 to FShort - 1 do
-          Output[w * FShort + n] := Input[(w - 1) * FShort * 2 + FShort + n] + Input[w * FShort * 2 + n];
-      Move(Input[15 * FShort], FTail[Band, 0], FShort * SizeOf(Double));
-    end;
+          Output[n] := FTail[Band, n] + Input[n];
+        for var w := 1 to 7 do
+          for var n := 0 to FShort - 1 do
+            Output[w * FShort + n] := Input[(w - 1) * FShort * 2 + FShort + n] + Input[w * FShort * 2 + n];
+        Move(Input[15 * FShort], FTail[Band, 0], FShort * SizeOf(Double));
+      end;
     3:
-    begin
-      SetLength(Output, FLength - Flat);
-      for var n := 0 to FShort - 1 do
-        Output[n] := FTail[Band, n] + Input[Flat + n];
-      Move(Input[Flat + FShort], Output[FShort], Flat * SizeOf(Double));
-      Move(Input[FLength], FTail[Band, 0], FLength * SizeOf(Double));
-    end;
+      begin
+        SetLength(Output, FLength - Flat);
+        for var n := 0 to FShort - 1 do
+          Output[n] := FTail[Band, n] + Input[Flat + n];
+        Move(Input[Flat + FShort], Output[FShort], Flat * SizeOf(Double));
+        Move(Input[FLength], FTail[Band, 0], FLength * SizeOf(Double));
+      end;
   end;
 end;
 
-procedure TAACSSR.Synthesize(
-    const Spectrum: array of Double;
-    Sequence, Shape: Integer;
-    const Data: TSSRGainData;
-    out Samples: TFloatSamples
-);
+procedure TAACSSR.Synthesize(const Spectrum: array of Double; Sequence, Shape: Integer; const Data: TSSRGainData; out Samples: TFloatSamples);
 var
   Bands: array[0..3] of TFloatSamples;
   Coefficients, Time, Windowed, Full: TFloatSamples;
@@ -458,3 +443,4 @@ begin
 end;
 
 end.
+

@@ -2,21 +2,6 @@
 
 {$POINTERMATH ON}
 
-{
-  FMXAudio.MP3.Layer3.pas - MPEG-1/2/2.5 Layer III full decode pipeline
-
-  Supports MPEG1, MPEG2, and MPEG2.5
-  Translated from minimp3.h by lieff
-  Original: https://github.com/lieff/minimp3
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-
-  To the extent possible under law, the author(s) of the original minimp3
-  have dedicated all copyright and related and neighboring rights to this
-  software to the public domain worldwide.
-}
-
 interface
 
 uses

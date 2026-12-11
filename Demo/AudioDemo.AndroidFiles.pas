@@ -48,11 +48,11 @@ begin
   end;
   Name := ExtractFileName(Name.Replace('\', '/'));
   if (Name = '') or (Name = '.') or (Name = '..') then
-    raise Exception.Create('Не удалось получить имя выбранного файла');
+    raise Exception.Create('Could not get the selected file name');
   Result := TPath.Combine(Folder, Name);
   var Input := Resolver.openInputStream(URI);
   if Input = nil then
-    raise Exception.Create('Не удалось открыть выбранный файл');
+    raise Exception.Create('Could not open the selected file');
   try
     Output := TFileStream.Create(Result, fmCreate);
     try

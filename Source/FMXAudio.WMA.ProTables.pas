@@ -1,5 +1,4 @@
 ﻿unit FMXAudio.WMA.ProTables;
-// FFmpeg WMA Pro tables. Copyright 2007-2009 The FFmpeg Project. LGPL-2.1-or-later.
 
 interface
 

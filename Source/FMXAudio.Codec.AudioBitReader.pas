@@ -1,20 +1,5 @@
 ﻿unit FMXAudio.Codec.AudioBitReader;
 
-{
-  FMXAudio.Codec.AudioBitReader.pas - Bit-level reader for compressed audio streams
-
-  Provides MSB-first and LSB-first bit reading over a memory buffer.
-  Used by flac-codec, ogg-container, vorbis-decoder, opus-decoder.
-
-  MSB-first (boMSBFirst): FLAC, Ogg pages, Vorbis, Opus, MP3
-  LSB-first (boLSBFirst): some auxiliary container fields
-
-  All functions operate on TAudioBitReader defined in FMXAudio.Codec.AudioTypes.pas.
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

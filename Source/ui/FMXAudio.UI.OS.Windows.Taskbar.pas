@@ -4,8 +4,8 @@ interface
 
 {$IFDEF MSWINDOWS}
 uses
-  System.SysUtils, System.SyncObjs, System.Generics.Collections, Winapi.Windows, Winapi.ShlObj,
-  FMXAudio.UI.OS;
+  System.SysUtils, System.SyncObjs, System.Generics.Collections, Winapi.Windows,
+  Winapi.ShlObj, FMXAudio.UI.OS;
 
 const
   AUDIO_THUMB_PREVIOUS = $A701;
@@ -52,8 +52,8 @@ implementation
 {$R 'res\windows\fmxaudio-taskbar.res'}
 
 uses
-  System.Classes, System.Math, System.Win.ComObj, System.Win.Registry, Winapi.Messages, Winapi.CommCtrl,
-  Winapi.ActiveX, FMXAudio.Types;
+  System.Classes, System.Math, System.Win.ComObj, System.Win.Registry,
+  Winapi.Messages, Winapi.CommCtrl, Winapi.ActiveX, FMXAudio.Types;
 
 var
   UpdateMessage, TaskbarCreatedMessage: UINT;
@@ -64,12 +64,11 @@ const
   MSGFLT_ALLOW = 1;
 
 // Stock Win7+ API missing from this Delphi RTL declaration set.
-function ChangeWindowMessageFilterEx(Window: HWND; Message: UINT; Action: DWORD;
-  ChangeInfo: Pointer): BOOL; stdcall; external 'user32.dll';
+function ChangeWindowMessageFilterEx(Window: HWND; Message: UINT; Action: DWORD; ChangeInfo: Pointer): BOOL; stdcall; external 'user32.dll';
 
-function ThumbnailWindowProc(Window: HWND; Message: UINT; WParam: WPARAM;
-  LParam: LPARAM; SubclassID: UINT_PTR; RefData: DWORD_PTR): LRESULT; stdcall;
-var Toolbar: TAudioWindowsTaskbar;
+function ThumbnailWindowProc(Window: HWND; Message: UINT; WParam: WParam; LParam: LParam; SubclassID: UINT_PTR; RefData: DWORD_PTR): LRESULT; stdcall;
+var
+  Toolbar: TAudioWindowsTaskbar;
 begin
   Toolbar := TAudioWindowsTaskbar(Pointer(RefData));
   try
@@ -80,16 +79,19 @@ begin
       RemoveProp(Window, OwnerProperty);
       Toolbar.Disconnected;
     end
-    else if Toolbar.MessageReceived(Message, WParam, LParam) then Exit(0);
+    else if Toolbar.MessageReceived(Message, WParam, LParam) then
+      Exit(0);
   except
     // Never unwind Delphi exceptions through the native window dispatcher.
-    on E: Exception do Toolbar.FError := E.Message;
+    on E: Exception do
+      Toolbar.FError := E.Message;
   end;
   Result := DefSubclassProc(Window, Message, WParam, LParam);
 end;
 
 function DarkTheme: Boolean;
-var Registry: TRegistry;
+var
+  Registry: TRegistry;
 begin
   Result := False;
   Registry := TRegistry.Create(KEY_READ);
@@ -97,7 +99,9 @@ begin
     if Registry.OpenKeyReadOnly('Software\Microsoft\Windows\CurrentVersion\Themes\Personalize')
       and Registry.ValueExists('AppsUseLightTheme') then
       Result := Registry.ReadInteger('AppsUseLightTheme') = 0;
-  finally Registry.Free; end;
+  finally
+    Registry.Free;
+  end;
 end;
 
 function AudioWindowsTaskbarWindow(Value: HWND): HWND;
@@ -108,7 +112,8 @@ begin
   while (Result <> 0) and ((GetWindowLong(Result, GWL_EXSTYLE) and WS_EX_APPWINDOW) = 0) do
   begin
     var Owner := GetWindow(Result, GW_OWNER);
-    if Owner = 0 then Break;
+    if Owner = 0 then
+      Break;
     Result := Owner;
   end;
 end;
@@ -128,7 +133,8 @@ var
   Key: string;
 begin
   Key := Name + IntToStr(Size);
-  if FIcons.TryGetValue(Key, Result) then Exit;
+  if FIcons.TryGetValue(Key, Result) then
+    Exit;
   // ICO files deliberately live in RCDATA. RT_GROUP_ICON would change Shell's
   // icon index 0 and introduce host RT_ICON ID collisions when units are linked.
   Stream := TResourceStream.Create(FindHInstance(@ThumbnailWindowProc), Name, RT_RCDATA);
@@ -143,19 +149,28 @@ begin
     begin
       Stream.ReadBuffer(Entry, SizeOf(Entry));
       Width := Entry.Width;
-      if Width = 0 then Width := 256;
+      if Width = 0 then
+        Width := 256;
       Score := Abs(Width - Size);
-      if Width < Size then Inc(Score, 256);
-      if Score < BestScore then begin Best := Entry; BestScore := Score; end;
+      if Width < Size then
+        Inc(Score, 256);
+      if Score < BestScore then
+      begin
+        Best := Entry;
+        BestScore := Score;
+      end;
     end;
     if (Best.Bytes = 0) or (Best.Offset < Cardinal(Stream.Position))
       or (UInt64(Best.Offset) + Best.Bytes > UInt64(Stream.Size)) then
       raise EStreamError.Create('Invalid thumbnail ICO image');
     Result := CreateIconFromResourceEx(PByte(NativeUInt(Stream.Memory) + Best.Offset),
       Best.Bytes, True, $00030000, Size, Size, LR_DEFAULTCOLOR);
-    if Result = 0 then RaiseLastOSError;
+    if Result = 0 then
+      RaiseLastOSError;
     FIcons.Add(Key, Result);
-  finally Stream.Free; end;
+  finally
+    Stream.Free;
+  end;
 end;
 
 constructor TAudioWindowsTaskbar.Create(const Enqueue: TProc<TAudioOSCommand>);
@@ -171,7 +186,8 @@ begin
   SetWindowHandle(0);
   FEnqueue := nil;
   if FIcons <> nil then
-    for var Icon in FIcons.Values do DestroyIcon(Icon);
+    for var Icon in FIcons.Values do
+      DestroyIcon(Icon);
   FIcons.Free;
   FLock.Free;
   inherited;
@@ -185,7 +201,9 @@ begin
     FPosted := False;
     FAdded := False;
     FReady := False;
-  finally FLock.Release; end;
+  finally
+    FLock.Release;
+  end;
   FTaskbar := nil;
   if FUninitialize then
   begin
@@ -195,7 +213,9 @@ begin
 end;
 
 procedure TAudioWindowsTaskbar.SetWindowHandle(Value: HWND);
-var ProcessID: DWORD; Controls: TInitCommonControlsEx;
+var
+  ProcessID: DWORD;
+  Controls: TInitCommonControlsEx;
 begin
   Value := AudioWindowsTaskbarWindow(Value);
   if FWindow <> 0 then
@@ -219,15 +239,24 @@ begin
     // Windows cannot remove a toolbar. Hide its complete fixed button set.
     FLock.Acquire;
     var WasActive := FActive;
-    try FActive := False; finally FLock.Release; end;
+    try
+      FActive := False;
+    finally
+      FLock.Release;
+    end;
     Refresh;
     FLock.Acquire;
-    try FActive := WasActive; finally FLock.Release; end;
+    try
+      FActive := WasActive;
+    finally
+      FLock.Release;
+    end;
     RemoveWindowSubclass(FWindow, ThumbnailWindowProc, NativeUInt(Self));
     RemoveProp(FWindow, OwnerProperty);
     Disconnected;
   end;
-  if Value = 0 then Exit;
+  if Value = 0 then
+    Exit;
   if GetProp(Value, OwnerProperty) <> 0 then
     raise EArgumentException.Create('This HWND already owns an audio thumbnail toolbar');
   FUninitialize := Succeeded(CoInitializeEx(nil, COINIT_APARTMENTTHREADED));
@@ -252,7 +281,9 @@ begin
     // For a previously shown window, TaskbarButtonCreated has already occurred.
     // New windows are registered when the actual Shell message arrives.
     FReady := FAdded or IsWindowVisible(Value);
-  finally FLock.Release; end;
+  finally
+    FLock.Release;
+  end;
   Refresh;
 end;
 
@@ -269,10 +300,13 @@ procedure TAudioWindowsTaskbar.SetActive(Value: Boolean);
 begin
   FLock.Acquire;
   try
-    if FActive = Value then Exit;
+    if FActive = Value then
+      Exit;
     FActive := Value;
     Schedule;
-  finally FLock.Release; end;
+  finally
+    FLock.Release;
+  end;
 end;
 
 procedure TAudioWindowsTaskbar.SetPlayback(const Value: TAudioOSPlayback);
@@ -280,23 +314,31 @@ begin
   FLock.Acquire;
   try
     if (FPlayback.State = Value.State) and (FPlayback.Buffering = Value.Buffering)
-      and (FPlayback.Actions = Value.Actions) then Exit;
+      and (FPlayback.Actions = Value.Actions) then
+      Exit;
     FPlayback := Value;
     Schedule;
-  finally FLock.Release; end;
+  finally
+    FLock.Release;
+  end;
 end;
 
-function TAudioWindowsTaskbar.Publish(AddButtons: Boolean;
-  const Buttons: TArray<TThumbButton>): HRESULT;
+function TAudioWindowsTaskbar.Publish(AddButtons: Boolean; const Buttons: TArray<TThumbButton>): HRESULT;
 begin
   if FTaskbar = nil then
   begin
     FTaskbar := CreateComObject(CLSID_TaskbarList) as ITaskbarList3;
     Result := FTaskbar.HrInit;
-    if Result < 0 then begin FTaskbar := nil; Exit; end;
+    if Result < 0 then
+    begin
+      FTaskbar := nil;
+      Exit;
+    end;
   end;
-  if AddButtons then Result := FTaskbar.ThumbBarAddButtons(FWindow, Length(Buttons), @Buttons[0])
-  else Result := FTaskbar.ThumbBarUpdateButtons(FWindow, Length(Buttons), @Buttons[0]);
+  if AddButtons then
+    Result := FTaskbar.ThumbBarAddButtons(FWindow, Length(Buttons), @Buttons[0])
+  else
+    Result := FTaskbar.ThumbBarUpdateButtons(FWindow, Length(Buttons), @Buttons[0]);
 end;
 
 procedure TAudioWindowsTaskbar.Refresh;
@@ -314,8 +356,10 @@ var
     Buttons[Index].dwMask := THB_ICON or THB_TOOLTIP or THB_FLAGS;
     Buttons[Index].hIcon := LoadButtonIcon('FMXAUDIO_THUMB_' + IconName + Palette, Size);
     StringToWideChar(Tip, Buttons[Index].szTip, Length(Buttons[Index].szTip));
-    if not Active then Buttons[Index].dwFlags := THBF_HIDDEN or THBF_DISABLED
-    else if not (Action in Playback.Actions) then Buttons[Index].dwFlags := THBF_DISABLED;
+    if not Active then
+      Buttons[Index].dwFlags := THBF_HIDDEN or THBF_DISABLED
+    else if not (Action in Playback.Actions) then
+      Buttons[Index].dwFlags := THBF_DISABLED;
   end;
 
 begin
@@ -324,16 +368,24 @@ begin
     FPosted := False;
     Playback := FPlayback;
     Active := FActive;
-  finally FLock.Release; end;
-  if (FWindow = 0) or not FReady or (not Active and not FAdded) then Exit;
+  finally
+    FLock.Release;
+  end;
+  if (FWindow = 0) or not FReady or (not Active and not FAdded) then
+    Exit;
   try
-    if DarkTheme then Palette := '_DARK' else Palette := '_LIGHT';
+    if DarkTheme then
+      Palette := '_DARK'
+    else
+      Palette := '_LIGHT';
     Size := GetSystemMetrics(SM_CXSMICON);
     SetLength(Buttons, 3);
     Playing := (Playback.State = TPlayerState.Playing) or Playback.Buffering;
     Button(0, AUDIO_THUMB_PREVIOUS, 'PREVIOUS', 'Previous', TAudioOSAction.Previous);
-    if Playing then Button(1, AUDIO_THUMB_PLAY_PAUSE, 'PAUSE', 'Pause', TAudioOSAction.Pause)
-    else Button(1, AUDIO_THUMB_PLAY_PAUSE, 'PLAY', 'Play', TAudioOSAction.Play);
+    if Playing then
+      Button(1, AUDIO_THUMB_PLAY_PAUSE, 'PAUSE', 'Pause', TAudioOSAction.Pause)
+    else
+      Button(1, AUDIO_THUMB_PLAY_PAUSE, 'PLAY', 'Play', TAudioOSAction.Play);
     Button(2, AUDIO_THUMB_NEXT, 'NEXT', 'Next', TAudioOSAction.Next);
     Code := Publish(not FAdded, Buttons);
     if Succeeded(Code) then
@@ -345,15 +397,20 @@ begin
     else
     begin
       FError := SysErrorMessage(Code);
-      if not FAdded then FReady := False; // Wait for the Shell readiness message.
+      if not FAdded then
+        FReady := False; // Wait for the Shell readiness message.
     end;
   except
-    on E: Exception do FError := E.Message; // Thumbnail failure must not stop audio.
+    on E: Exception do
+      FError := E.Message; // Thumbnail failure must not stop audio.
   end;
 end;
 
-function TAudioWindowsTaskbar.MessageReceived(Message: UINT; WParam: WPARAM; LParam: LPARAM): Boolean;
-var Command: TAudioOSCommand; Playback: TAudioOSPlayback; Action: TAudioOSAction;
+function TAudioWindowsTaskbar.MessageReceived(Message: UINT; WParam: WParam; LParam: LParam): Boolean;
+var
+  Command: TAudioOSCommand;
+  Playback: TAudioOSPlayback;
+  Action: TAudioOSAction;
 begin
   Result := False;
   if Message = TaskbarCreatedMessage then
@@ -365,12 +422,20 @@ begin
     FReady := True;
     Refresh;
   end
-  else if Message = UpdateMessage then begin Refresh; Result := True; end
+  else if Message = UpdateMessage then
+  begin
+    Refresh;
+    Result := True;
+  end
   else if (Message = WM_THEMECHANGED) or (Message = WM_SETTINGCHANGE)
     or (Message = WM_DPICHANGED) then
   begin
     FLock.Acquire;
-    try Schedule; finally FLock.Release; end;
+    try
+      Schedule;
+    finally
+      FLock.Release;
+    end;
   end
   else if (Message = WM_COMMAND) and (HiWord(WParam) = THBN_CLICKED)
     and (LoWord(WParam) >= AUDIO_THUMB_PREVIOUS) and (LoWord(WParam) <= AUDIO_THUMB_NEXT) then
@@ -378,19 +443,38 @@ begin
     Result := True;
     FLock.Acquire;
     try
-      if not FActive or not FAdded then Exit;
+      if not FActive or not FAdded then
+        Exit;
       Playback := FPlayback;
-    finally FLock.Release; end;
+    finally
+      FLock.Release;
+    end;
     Command := Default(TAudioOSCommand);
     case LoWord(WParam) of
-      AUDIO_THUMB_PREVIOUS: begin Command.Kind := TAudioOSCommandKind.Previous; Action := TAudioOSAction.Previous; end;
-      AUDIO_THUMB_NEXT: begin Command.Kind := TAudioOSCommandKind.Next; Action := TAudioOSAction.Next; end;
+      AUDIO_THUMB_PREVIOUS:
+        begin
+          Command.Kind := TAudioOSCommandKind.Previous;
+          Action := TAudioOSAction.Previous;
+        end;
+      AUDIO_THUMB_NEXT:
+        begin
+          Command.Kind := TAudioOSCommandKind.Next;
+          Action := TAudioOSAction.Next;
+        end;
     else
       if (Playback.State = TPlayerState.Playing) or Playback.Buffering then
-      begin Command.Kind := TAudioOSCommandKind.Pause; Action := TAudioOSAction.Pause; end
-      else begin Command.Kind := TAudioOSCommandKind.Play; Action := TAudioOSAction.Play; end;
+      begin
+        Command.Kind := TAudioOSCommandKind.Pause;
+        Action := TAudioOSAction.Pause;
+      end
+      else
+      begin
+        Command.Kind := TAudioOSCommandKind.Play;
+        Action := TAudioOSAction.Play;
+      end;
     end;
-    if (Action in Playback.Actions) and Assigned(FEnqueue) then FEnqueue(Command);
+    if (Action in Playback.Actions) and Assigned(FEnqueue) then
+      FEnqueue(Command);
   end;
 end;
 
@@ -400,3 +484,4 @@ initialization
 {$ENDIF}
 
 end.
+

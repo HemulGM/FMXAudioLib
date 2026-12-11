@@ -16,7 +16,7 @@ type
   public
     constructor Create(Size: Integer);
     procedure Execute(const Coefficients: array of Double; Offset: Integer; out Samples: TFloatSamples);
-    procedure Forward(const Samples: TFloatSamples; out Coefficients: TFloatSamples);
+    procedure forward(const Samples: TFloatSamples; out Coefficients: TFloatSamples);
   end;
 
 function AACWindow(Size: Integer; Kaiser: Boolean): TFloatSamples;
@@ -139,6 +139,7 @@ var
       end;
     end;
   end;
+
 begin
   if (Offset < 0) or (Length(Coefficients) - Offset < FSize) then
     raise EArgumentException.Create('Truncated MDCT coefficients');
@@ -204,7 +205,7 @@ begin
   end;
 end;
 
-procedure TInverseMDCT.Forward(const Samples: TFloatSamples; out Coefficients: TFloatSamples);
+procedure TInverseMDCT.forward(const Samples: TFloatSamples; out Coefficients: TFloatSamples);
 var
   Folded, Transformed: TFloatSamples;
   Half: Integer;
@@ -265,3 +266,4 @@ begin
 end;
 
 end.
+

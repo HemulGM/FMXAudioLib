@@ -1,15 +1,5 @@
 ﻿unit FMXAudio.MP3.Bitstream;
 
-{
-  FMXAudio.MP3.BitStream.pas - Bit-level stream reader for MP3 decoding
-
-  Reads bits MSB-first from a byte buffer.
-  Translated from minimp3 (https://github.com/lieff/minimp3)
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

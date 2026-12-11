@@ -33,10 +33,10 @@ implementation
 {$IFDEF MSWINDOWS}
 uses
   System.SysUtils, System.SyncObjs, System.Math, System.Generics.Collections,
-  System.Win.ComObj, System.Win.WinRT,
-  Winapi.Windows, Winapi.Messages, Winapi.ActiveX, Winapi.WinRT,
-  Winapi.Foundation, Winapi.CommonTypes, Winapi.Media, Winapi.Storage.Streams,
-  FMXAudio.Types, FMXAudio.UI.OS.Windows.WinRT, FMXAudio.UI.OS.Windows.Identity;
+  System.Win.ComObj, System.Win.WinRT, Winapi.Windows, Winapi.Messages,
+  Winapi.ActiveX, Winapi.WinRT, Winapi.Foundation, Winapi.CommonTypes,
+  Winapi.Media, Winapi.Storage.Streams, FMXAudio.Types,
+  FMXAudio.UI.OS.Windows.WinRT, FMXAudio.UI.OS.Windows.Identity;
 
 type
   // SMTC callbacks can arrive on RPC threads. They own the queue, never a player
@@ -45,9 +45,7 @@ type
     ['{94EA2B94-E9CC-49E0-C0FF-EE64CA8F5B90}']
   end;
 
-  TCommandSink = class(TInterfacedObject, IAudioAgileObject,
-    TypedEventHandler_2__ISystemMediaTransportControls__ISystemMediaTransportControlsButtonPressedEventArgs,
-    TypedEventHandler_2__ISystemMediaTransportControls__ISystemMediaTransportControlsPlaybackPositionChangeRequestedEventArgs)
+  TCommandSink = class(TInterfacedObject, IAudioAgileObject, TypedEventHandler_2__ISystemMediaTransportControls__ISystemMediaTransportControlsButtonPressedEventArgs, TypedEventHandler_2__ISystemMediaTransportControls__ISystemMediaTransportControlsPlaybackPositionChangeRequestedEventArgs)
   private
     FLock: TCriticalSection;
     FQueue: TQueue<TAudioOSCommand>;
@@ -59,10 +57,8 @@ type
     destructor Destroy; override;
     procedure Configure(Active: Boolean; Actions: TAudioOSActions);
     function Poll(out Command: TAudioOSCommand): Boolean;
-    procedure Invoke(sender: ISystemMediaTransportControls;
-      args: ISystemMediaTransportControlsButtonPressedEventArgs); overload; safecall;
-    procedure Invoke(sender: ISystemMediaTransportControls;
-      args: IPlaybackPositionChangeRequestedEventArgs); overload; safecall;
+    procedure Invoke(sender: ISystemMediaTransportControls; args: ISystemMediaTransportControlsButtonPressedEventArgs); overload; safecall;
+    procedure Invoke(sender: ISystemMediaTransportControls; args: IPlaybackPositionChangeRequestedEventArgs); overload; safecall;
   end;
 
   TWindowsWorker = class(TThread)
@@ -87,9 +83,7 @@ type
   end;
 
 // Stock Windows shcore.dll; the IStream adapter retains the Delphi stream.
-function CreateRandomAccessStreamOverStream(const Stream: IStream; Options: Integer;
-  const IID: TGUID; out ResultStream): HRESULT; stdcall;
-  external 'shcore.dll';
+function CreateRandomAccessStreamOverStream(const Stream: IStream; Options: Integer; const IID: TGUID; out ResultStream): HRESULT; stdcall; external 'shcore.dll';
 
 function Artwork(const Metadata: TAudioOSMetadata): IRandomAccessStreamReference;
 var
@@ -110,7 +104,8 @@ begin
         TUri.CreateUri(TWindowsString.Create(Metadata.ArtworkURI)));
       Exit;
     end;
-    if Source = nil then Exit;
+    if Source = nil then
+      Exit;
     Adapter := TStreamAdapter.Create(Source, soOwned);
     Source := nil;
     OleCheck(CreateRandomAccessStreamOverStream(Adapter, 0, IRandomAccessStream, Random));
@@ -140,7 +135,8 @@ begin
   try
     FActive := Active;
     FActions := Actions;
-    if not Active then FQueue.Clear;
+    if not Active then
+      FQueue.Clear;
   finally
     FLock.Release;
   end;
@@ -152,11 +148,13 @@ var
 begin
   FLock.Acquire;
   try
-    if not FActive or not (Action in FActions) then Exit;
+    if not FActive or not (Action in FActions) then
+      Exit;
     Command.Kind := Kind;
     Command.Position := Position;
     // Do not grow indefinitely when the application stops consuming commands.
-    if FQueue.Count < 128 then FQueue.Enqueue(Command);
+    if FQueue.Count < 128 then
+      FQueue.Enqueue(Command);
   finally
     FLock.Release;
   end;
@@ -168,26 +166,30 @@ begin
   try
     Command := Default(TAudioOSCommand);
     Result := FQueue.Count > 0;
-    if Result then Command := FQueue.Dequeue;
+    if Result then
+      Command := FQueue.Dequeue;
   finally
     FLock.Release;
   end;
 end;
 
-procedure TCommandSink.Invoke(sender: ISystemMediaTransportControls;
-  args: ISystemMediaTransportControlsButtonPressedEventArgs);
+procedure TCommandSink.Invoke(sender: ISystemMediaTransportControls; args: ISystemMediaTransportControlsButtonPressedEventArgs);
 begin
   case args.Button of
-    SystemMediaTransportControlsButton.Play: Push(TAudioOSCommandKind.Play, TAudioOSAction.Play);
-    SystemMediaTransportControlsButton.Pause: Push(TAudioOSCommandKind.Pause, TAudioOSAction.Pause);
-    SystemMediaTransportControlsButton.Stop: Push(TAudioOSCommandKind.Stop, TAudioOSAction.Stop);
-    SystemMediaTransportControlsButton.Next: Push(TAudioOSCommandKind.Next, TAudioOSAction.Next);
-    SystemMediaTransportControlsButton.Previous: Push(TAudioOSCommandKind.Previous, TAudioOSAction.Previous);
+    SystemMediaTransportControlsButton.Play:
+      Push(TAudioOSCommandKind.Play, TAudioOSAction.Play);
+    SystemMediaTransportControlsButton.Pause:
+      Push(TAudioOSCommandKind.Pause, TAudioOSAction.Pause);
+    SystemMediaTransportControlsButton.Stop:
+      Push(TAudioOSCommandKind.Stop, TAudioOSAction.Stop);
+    SystemMediaTransportControlsButton.Next:
+      Push(TAudioOSCommandKind.Next, TAudioOSAction.Next);
+    SystemMediaTransportControlsButton.Previous:
+      Push(TAudioOSCommandKind.Previous, TAudioOSAction.Previous);
   end;
 end;
 
-procedure TCommandSink.Invoke(sender: ISystemMediaTransportControls;
-  args: IPlaybackPositionChangeRequestedEventArgs);
+procedure TCommandSink.Invoke(sender: ISystemMediaTransportControls; args: IPlaybackPositionChangeRequestedEventArgs);
 begin
   Push(TAudioOSCommandKind.Seek, TAudioOSAction.Seek,
     Max(Int64(0), args.RequestedPlaybackPosition.Duration div 10));
@@ -233,13 +235,18 @@ begin
       on E: Exception do
       begin
         FLock.Acquire;
-        try FError := E.Message; finally FLock.Release; end;
+        try
+          FError := E.Message;
+        finally
+          FLock.Release;
+        end;
       end;
     end;
   finally
     FSink.Configure(False, []);
     FReady.SetEvent;
-    if Initialized then RoUninitialize;
+    if Initialized then
+      RoUninitialize;
   end;
 end;
 
@@ -264,7 +271,8 @@ var
 begin
   Window := CreateWindowEx(WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE, 'STATIC',
     'FMXAudio media session', WS_POPUP, 0, 0, 0, 0, 0, 0, HInstance, nil);
-  if Window = 0 then RaiseLastOSError;
+  if Window = 0 then
+    RaiseLastOSError;
   ButtonsAdded := False;
   SeekAdded := False;
   AppliedActive := False;
@@ -314,7 +322,11 @@ begin
           if Supports(Updater.MusicProperties, IMusicDisplayProperties2, Music2) then
             Music2.put_AlbumTitle(TWindowsString.Create(Metadata.Album));
           // Artwork is optional; an unreadable cover must not stop audio.
-          try Updater.Thumbnail := Artwork(Metadata); except Updater.Thumbnail := nil; end;
+          try
+            Updater.Thumbnail := Artwork(Metadata);
+          except
+            Updater.Thumbnail := nil;
+          end;
           Updater.Update;
           AppliedRevision := Revision;
         end;
@@ -327,13 +339,17 @@ begin
           Controls.IsPreviousEnabled := TAudioOSAction.Previous in Playback.Actions;
         end;
         case Playback.State of
-          TPlayerState.Playing: Status := MediaPlaybackStatus.Playing;
-          TPlayerState.Paused: Status := MediaPlaybackStatus.Paused;
-          TPlayerState.Closed: Status := MediaPlaybackStatus.Closed;
+          TPlayerState.Playing:
+            Status := MediaPlaybackStatus.Playing;
+          TPlayerState.Paused:
+            Status := MediaPlaybackStatus.Paused;
+          TPlayerState.Closed:
+            Status := MediaPlaybackStatus.Closed;
         else
           Status := MediaPlaybackStatus.Stopped;
         end;
-        if Playback.Buffering then Status := MediaPlaybackStatus.Changing;
+        if Playback.Buffering then
+          Status := MediaPlaybackStatus.Changing;
         if not AppliedActive or (Playback.State <> Previous.State)
           or (Playback.Buffering <> Previous.Buffering) then
         begin
@@ -351,7 +367,8 @@ begin
           // a zero-width seek range; Windows must not infer seekability.
           Time.Duration := Min(Max(Max(Int64(0), Metadata.Duration), Playback.Position), High(Int64) div 10) * 10;
           Timeline.EndTime := Time;
-          if TAudioOSAction.Seek in Playback.Actions then Timeline.MaxSeekTime := Time;
+          if TAudioOSAction.Seek in Playback.Actions then
+            Timeline.MaxSeekTime := Time;
           Time.Duration := Min(Max(Int64(0), Playback.Position), High(Int64) div 10) * 10;
           Timeline.Position := Time;
           if not (TAudioOSAction.Seek in Playback.Actions) then
@@ -382,11 +399,20 @@ begin
     // Revoke both handlers before releasing WinRT and the owning window.
     if Controls <> nil then
     begin
-      try Controls.IsEnabled := False; except end;
+      try
+        Controls.IsEnabled := False;
+      except
+      end;
       if ButtonsAdded then
-        try Controls.remove_ButtonPressed(ButtonToken); except end;
+      try
+        Controls.remove_ButtonPressed(ButtonToken);
+      except
+      end;
       if SeekAdded then
-        try Controls2.remove_PlaybackPositionChangeRequested(SeekToken); except end;
+      try
+        Controls2.remove_PlaybackPositionChangeRequested(SeekToken);
+      except
+      end;
     end;
     Timeline := nil;
     Music2 := nil;
@@ -410,12 +436,17 @@ begin
   FTaskbar := TAudioWindowsTaskbar.Create(
     procedure(Command: TAudioOSCommand)
     begin
-      if KeepAlive = nil then Exit;
+      if KeepAlive = nil then
+        Exit;
       case Command.Kind of
-        TAudioOSCommandKind.Previous: Sink.Push(Command.Kind, TAudioOSAction.Previous);
-        TAudioOSCommandKind.Next: Sink.Push(Command.Kind, TAudioOSAction.Next);
-        TAudioOSCommandKind.Play: Sink.Push(Command.Kind, TAudioOSAction.Play);
-        TAudioOSCommandKind.Pause: Sink.Push(Command.Kind, TAudioOSAction.Pause);
+        TAudioOSCommandKind.Previous:
+          Sink.Push(Command.Kind, TAudioOSAction.Previous);
+        TAudioOSCommandKind.Next:
+          Sink.Push(Command.Kind, TAudioOSAction.Next);
+        TAudioOSCommandKind.Play:
+          Sink.Push(Command.Kind, TAudioOSAction.Play);
+        TAudioOSCommandKind.Pause:
+          Sink.Push(Command.Kind, TAudioOSAction.Pause);
       end;
     end);
 end;
@@ -433,20 +464,24 @@ begin
 end;
 
 procedure TWindowsAudioOSIntegration.SetActive(Value: Boolean);
-var W: TWindowsWorker;
+var
+  W: TWindowsWorker;
 begin
   W := TWindowsWorker(FWorker);
   W.FLock.Acquire;
   try
     W.FActive := Value;
     W.FSink.Configure(Value, W.FPlayback.Actions);
-  finally W.FLock.Release; end;
+  finally
+    W.FLock.Release;
+  end;
   W.FWake.SetEvent;
   FTaskbar.SetActive(Value);
 end;
 
 procedure TWindowsAudioOSIntegration.SetMetadata(const Value: TAudioOSMetadata);
-var W: TWindowsWorker;
+var
+  W: TWindowsWorker;
 begin
   W := TWindowsWorker(FWorker);
   W.FLock.Acquire;
@@ -454,19 +489,24 @@ begin
     W.FMetadata := Value;
     W.FMetadata.ArtworkData := Copy(Value.ArtworkData);
     Inc(W.FRevision);
-  finally W.FLock.Release; end;
+  finally
+    W.FLock.Release;
+  end;
   W.FWake.SetEvent;
 end;
 
 procedure TWindowsAudioOSIntegration.SetPlayback(const Value: TAudioOSPlayback);
-var W: TWindowsWorker;
+var
+  W: TWindowsWorker;
 begin
   W := TWindowsWorker(FWorker);
   W.FLock.Acquire;
   try
     W.FPlayback := Value;
     W.FSink.Configure(W.FActive, Value.Actions);
-  finally W.FLock.Release; end;
+  finally
+    W.FLock.Release;
+  end;
   W.FWake.SetEvent;
   FTaskbar.SetPlayback(Value);
 end;
@@ -492,12 +532,18 @@ begin
 end;
 
 function TWindowsAudioOSIntegration.Error: string;
-var W: TWindowsWorker;
+var
+  W: TWindowsWorker;
 begin
   W := TWindowsWorker(FWorker);
   W.FLock.Acquire;
-  try Result := W.FError; finally W.FLock.Release; end;
+  try
+    Result := W.FError;
+  finally
+    W.FLock.Release;
+  end;
 end;
 {$ENDIF}
 
 end.
+

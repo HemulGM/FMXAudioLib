@@ -3,14 +3,8 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  System.SyncObjs,
-  System.Generics.Collections,
-  System.Net.HttpClient,
-  FMXAudio.Types,
-  FMXAudio.Playlists,
-  FMXAudio.HLS.Model;
+  System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
+  System.Net.HttpClient, FMXAudio.Types, FMXAudio.Playlists, FMXAudio.HLS.Model;
 
 type
   EAudioNetworkDiscontinuity = class(EStreamError);
@@ -91,13 +85,8 @@ type
 implementation
 
 uses
-  System.Types,
-  System.Math,
-  System.NetConsts,
-  System.StrUtils,
-  System.Diagnostics,
-  System.Net.URLClient,
-  FMXAudio.HLS;
+  System.Types, System.Math, System.NetConsts, System.StrUtils,
+  System.Diagnostics, System.Net.URLClient, FMXAudio.HLS;
 
 type
   TResponseSink = class(TStream)
@@ -154,20 +143,20 @@ begin
   if (HLS.InitialBitrate < 0) or (HLS.MaxBitrate < 0) then
     raise EArgumentOutOfRangeException.Create('Invalid HLS bitrate limits');
   if (BufferMilliseconds < 100)
-      or (MaxBufferMilliseconds < BufferMilliseconds)
-      or (MaxBufferMilliseconds > 120000)
-      or (MaxEncodedBytes < 65536)
-      or (MaxEncodedBytes > 64 * 1024 * 1024)
-      or (MaxDownloadBytes < 65536)
-      or (ConnectionTimeout < 100)
-      or (ReceiveTimeout < 100)
-      or (ConnectionTimeout > 60000)
-      or (ReceiveTimeout > 60000)
-      or (ReconnectDelay < 10)
-      or (MaxReconnectDelay < ReconnectDelay)
-      or (MaxReconnectDelay > 60000)
-      or (MaxReconnectAttempts < 0)
-      or (MaxReconnectAttempts > 1000) then
+    or (MaxBufferMilliseconds < BufferMilliseconds)
+    or (MaxBufferMilliseconds > 120000)
+    or (MaxEncodedBytes < 65536)
+    or (MaxEncodedBytes > 64 * 1024 * 1024)
+    or (MaxDownloadBytes < 65536)
+    or (ConnectionTimeout < 100)
+    or (ReceiveTimeout < 100)
+    or (ConnectionTimeout > 60000)
+    or (ReceiveTimeout > 60000)
+    or (ReconnectDelay < 10)
+    or (MaxReconnectDelay < ReconnectDelay)
+    or (MaxReconnectDelay > 60000)
+    or (MaxReconnectAttempts < 0)
+    or (MaxReconnectAttempts > 1000) then
     raise EArgumentOutOfRangeException.Create('Invalid network buffer, timeout or reconnect options');
 end;
 
@@ -446,30 +435,30 @@ begin
   begin
     RangeText := FResponse.HeaderValue['Content-Range'];
     if (Status <> 206)
-        or not StartsText('bytes ' + IntToStr(FResume) + '-', RangeText)
-        or (FValidator = '')
-        or (Validator <> FValidator) then
+      or not StartsText('bytes ' + IntToStr(FResume) + '-', RangeText)
+      or (FValidator = '')
+      or (Validator <> FValidator) then
       raise EAudioNetworkFatal.Create('Server did not safely resume the same audio representation');
     Parts := Copy(RangeText, 7, MaxInt).Split(['-', '/']);
     if (Length(Parts) <> 3)
-        or not TryStrToInt64(Parts[0], FirstByte)
-        or not TryStrToInt64(Parts[1], LastByte)
-        or not TryStrToInt64(Parts[2], TotalBytes)
-        or (FirstByte <> FResume)
-        or (LastByte < FirstByte)
-        or (TotalBytes <= LastByte)
-        or (FExpected <> LastByte - FirstByte + 1) then
+      or not TryStrToInt64(Parts[0], FirstByte)
+      or not TryStrToInt64(Parts[1], LastByte)
+      or not TryStrToInt64(Parts[2], TotalBytes)
+      or (FirstByte <> FResume)
+      or (LastByte < FirstByte)
+      or (TotalBytes <= LastByte)
+      or (FExpected <> LastByte - FirstByte + 1) then
       raise EAudioNetworkFatal.Create('Invalid Content-Range in resumed audio');
   end;
   if (FResume = 0) and (Status <> 200) then
     raise EAudioNetworkFatal.Create('Unexpected partial HTTP representation');
   ContentType := LowerCase(FResponse.MimeType);
   FIsPlaylist :=
-      ContainsText(ContentType, 'mpegurl')
-          or ContainsText(ContentType, 'scpls')
-          or EndsText('.m3u', FOwner.FURL.Split(['?', '#'])[0])
-          or EndsText('.m3u8', FOwner.FURL.Split(['?', '#'])[0])
-          or EndsText('.pls', FOwner.FURL);
+    ContainsText(ContentType, 'mpegurl')
+    or ContainsText(ContentType, 'scpls')
+    or EndsText('.m3u', FOwner.FURL.Split(['?', '#'])[0])
+    or EndsText('.m3u8', FOwner.FURL.Split(['?', '#'])[0])
+    or EndsText('.pls', FOwner.FURL);
   FOwner.FLock.Acquire;
   try
     FOwner.FSnapshot.IsLive := FLive;
@@ -496,7 +485,7 @@ begin
       Roundtrip := nil;
   end;
   if (Length(Roundtrip) <> Length(FMetadata))
-      or ((Length(FMetadata) > 0) and not CompareMem(@Roundtrip[0], @FMetadata[0], Length(FMetadata))) then
+    or ((Length(FMetadata) > 0) and not CompareMem(@Roundtrip[0], @FMetadata[0], Length(FMetadata))) then
   begin
     SetLength(Text, Length(FMetadata));
     for var i := 0 to High(FMetadata) do
@@ -682,8 +671,8 @@ begin
             raise EAudioNetworkFatal.Create('Too many nested radio playlists');
           NextURL := '';
           if not StartsText(
-              '[playlist]',
-              TEncoding.UTF8.GetString(Sink.FPlaylist).TrimLeft([#$FEFF, #13, #10, ' '])) then
+            '[playlist]',
+            TEncoding.UTF8.GetString(Sink.FPlaylist).TrimLeft([#$FEFF, #13, #10, ' '])) then
           begin
             var Playlist := TAudioPlaylist.Parse(Sink.FPlaylist, Request.URL.ToString);
             if Playlist.IsHLS then
@@ -696,43 +685,39 @@ begin
                 FLock.Release;
               end;
               var HLS :=
-                  TAudioHLS.Create(
-                      FPlaylistHTTP,
-                      FStop,
-                      procedure(const Data: TBytes; Discontinuity: Boolean)
-                      begin
-                        if Discontinuity then
-                          Push(nil, True);
-                        Push(Data);
-                      end
-                  );
+                TAudioHLS.Create(
+                FPlaylistHTTP,
+                FStop,
+                procedure(const Data: TBytes; Discontinuity: Boolean)
+                begin
+                  if Discontinuity then
+                    Push(nil, True);
+                  Push(Data);
+                end);
               try
                 var LastHLSRetries: Integer := 0;
                 HLS.Configure(
-                    FOptions.HLS,
-                    procedure(const Status: THLSStatus)
-                    begin
-                      FLock.Acquire;
-                      try
-                        FSnapshot.HLS := Status;
-                        Inc(FSnapshot.ReconnectCount, Max(0, Status.Retries - LastHLSRetries));
-                        LastHLSRetries := Status.Retries;
-                        if Status.Reconnecting then
-                          FSnapshot.State := TAudioNetworkState.Reconnecting
-                        else
-                          FSnapshot.State := TAudioNetworkState.Receiving;
-                      finally
-                        FLock.Release;
-                      end;
-                    end
-                );
+                  FOptions.HLS,
+                  procedure(const Status: THLSStatus)
+                  begin
+                    FLock.Acquire;
+                    try
+                      FSnapshot.HLS := Status;
+                      Inc(FSnapshot.ReconnectCount, Max(0, Status.Retries - LastHLSRetries));
+                      LastHLSRetries := Status.Retries;
+                      if Status.Reconnecting then
+                        FSnapshot.State := TAudioNetworkState.Reconnecting
+                      else
+                        FSnapshot.State := TAudioNetworkState.Receiving;
+                    finally
+                      FLock.Release;
+                    end;
+                  end);
 
                 HLS.Play(Sink.FPlaylist, Request.URL.ToString);
-
               finally
 
                 HLS.Free;
-
               end;
               Break;
             end;
@@ -821,7 +806,7 @@ begin
         SetFailure(E.ClassName + ': ' + E.Message);
   end;
   FChanged.SetEvent;
-
 end;
 
 end.
+

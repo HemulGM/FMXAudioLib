@@ -1,20 +1,5 @@
 ﻿unit FMXAudio.Codec.VorbisCodebook;
 
-{
-  FMXAudio.Codec.VorbisCodebook.pas - Vorbis codebook: Huffman codeword assignment, decode and VQ lookup
-
-  Codeword assignment follows the Vorbis I spec section 3.2.1: entries are
-  processed in order and each receives the lowest available leaf of its
-  length (this is NOT canonical Huffman ordering by length).
-
-  Decode uses a fast table for codes up to VORBIS_FAST_BITS bits and a
-  binary search over MSB-aligned sorted codewords for longer codes, the
-  same scheme as stb_vorbis (public domain, nothings/stb).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

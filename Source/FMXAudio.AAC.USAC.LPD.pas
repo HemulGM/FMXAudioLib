@@ -1,14 +1,9 @@
 ﻿unit FMXAudio.AAC.USAC.LPD;
 
-// USAC LPD synthesis, adapted from Android libxaac (Ittiam Systems).
-// Copyright (C) 2018 The Android Open Source Project. Apache-2.0.
-
 interface
 
 uses
-  FMXAudio.Bitstream,
-  FMXAudio.Transform,
-  FMXAudio.AAC.USAC,
+  FMXAudio.Bitstream, FMXAudio.Transform, FMXAudio.AAC.USAC,
   FMXAudio.AAC.USAC.LPC;
 
 type
@@ -40,399 +35,375 @@ type
     FBassActive: Boolean;
     FFDFAC: TFloatSamples;
     FFDFACGain: Integer;
-    procedure ReadFrame(
-        var Bits: TBitReader;
-        var Arithmetic: TAACArithState;
-        Independent: Boolean;
-        out Frame: TLPDFrame
-    );
+    procedure ReadFrame(var Bits: TBitReader; var Arithmetic: TAACArithState; Independent: Boolean; out Frame: TLPDFrame);
     procedure SynthesizeTCX(const Frame: TLPDFrame; Block: Integer; const OldLSF, NewLSF: TUSACLSF);
     procedure SynthesizeACELP(const Frame: TLPDFrame; Block: Integer; const OldLSF, NewLSF: TUSACLSF);
-    procedure BassFilter(
-        const Frame: TLPDFrame;
-        out Samples: TFloatSamples;
-        LookaheadOverride: Integer = -1;
-        ProcessBlocks: Integer = -1
-    );
+    procedure BassFilter(const Frame: TLPDFrame; out Samples: TFloatSamples; LookaheadOverride: Integer = -1; ProcessBlocks: Integer = -1
+);
   public
     constructor Create(FrameLength, Rate: Integer);
     procedure Reset;
     procedure ReadFDTransition(var Bits: TBitReader; ShortWindow: Boolean);
-    procedure SynthesizeFD(
-        const Spectrum: TFloatSamples;
-        Sequence, Shape: Integer;
-        out Samples, Overlap: TFloatSamples
-    );
-    procedure Decode(
-        var Bits: TBitReader;
-        var Arithmetic: TAACArithState;
-        Independent: Boolean;
-        var NoiseSeed: Cardinal;
-        const FDOverlap: TFloatSamples;
-        PreviousShort: Boolean;
-        out Samples: TFloatSamples
-    );
+    procedure SynthesizeFD(const Spectrum: TFloatSamples; Sequence, Shape: Integer; out Samples, Overlap: TFloatSamples);
+    procedure Decode(var Bits: TBitReader; var Arithmetic: TAACArithState; Independent: Boolean; var NoiseSeed: Cardinal; const FDOverlap: TFloatSamples; PreviousShort: Boolean; out Samples: TFloatSamples);
   end;
 
 implementation
 
 uses
-  System.Math,
-  System.SysUtils,
-  FMXAudio.Types;
+  System.Math, System.SysUtils, FMXAudio.Types;
 
 const
   PREFIX = 1024;
   CODE_BITS: array[0..7, 0..3] of Integer = (
-      (5, 5, 5, 5),
-      (9, 9, 5, 5),
-      (9, 9, 9, 9),
-      (13, 13, 9, 9),
-      (13, 13, 13, 13),
-      (16, 16, 16, 16),
-      (1, 5, 1, 5),
-      (1, 5, 5, 5)
+    (5, 5, 5, 5),
+    (9, 9, 5, 5),
+    (9, 9, 9, 9),
+    (13, 13, 9, 9),
+    (13, 13, 13, 13),
+    (16, 16, 16, 16),
+    (1, 5, 1, 5),
+    (1, 5, 5, 5)
   );
-
   ACELP_GAIN: array[0..255] of Double = (
-      0.012445,
-      0.215546,
-      0.028326,
-      0.965442,
-      0.053042,
-      0.525819,
-      0.065409,
-      1.495322,
-      0.078212,
-      2.323725,
-      0.100504,
-      0.751276,
-      0.112617,
-      3.427530,
-      0.113124,
-      0.309583,
-      0.121763,
-      1.140685,
-      0.143515,
-      7.519609,
-      0.162430,
-      0.568752,
-      0.164940,
-      1.904113,
-      0.165429,
-      4.947562,
-      0.194985,
-      0.855463,
-      0.213527,
-      1.281019,
-      0.223544,
-      0.414672,
-      0.243135,
-      2.781766,
-      0.257180,
-      1.659565,
-      0.269488,
-      0.636749,
-      0.286539,
-      1.003938,
-      0.328124,
-      2.225436,
-      0.328761,
-      0.330278,
-      0.336807,
-      11.500983,
-      0.339794,
-      3.805726,
-      0.344454,
-      1.494626,
-      0.346165,
-      0.738748,
-      0.363605,
-      1.141454,
-      0.398729,
-      0.517614,
-      0.415276,
-      2.928666,
-      0.416282,
-      0.862935,
-      0.423421,
-      1.873310,
-      0.444151,
-      0.202244,
-      0.445842,
-      1.301113,
-      0.455671,
-      5.519512,
-      0.484764,
-      0.387607,
-      0.488696,
-      0.967884,
-      0.488730,
-      0.666771,
-      0.508189,
-      1.516224,
-      0.508792,
-      2.348662,
-      0.531504,
-      3.883870,
-      0.548649,
-      1.112861,
-      0.551182,
-      0.514986,
-      0.564397,
-      1.742030,
-      0.566598,
-      0.796454,
-      0.589255,
-      3.081743,
-      0.598816,
-      1.271936,
-      0.617654,
-      0.333501,
-      0.619073,
-      2.040522,
-      0.625282,
-      0.950244,
-      0.630798,
-      0.594883,
-      0.638918,
-      4.863197,
-      0.650102,
-      1.464846,
-      0.668412,
-      0.747138,
-      0.669490,
-      2.583027,
-      0.683757,
-      1.125479,
-      0.691216,
-      1.739274,
-      0.718441,
-      3.297789,
-      0.722608,
-      0.902743,
-      0.728827,
-      2.194941,
-      0.729586,
-      0.633849,
-      0.730907,
-      7.432957,
-      0.731017,
-      0.431076,
-      0.731543,
-      1.387847,
-      0.759183,
-      1.045210,
-      0.768606,
-      1.789648,
-      0.771245,
-      4.085637,
-      0.772613,
-      0.778145,
-      0.786483,
-      1.283204,
-      0.792467,
-      2.412891,
-      0.802393,
-      0.544588,
-      0.807156,
-      0.255978,
-      0.814280,
-      1.544409,
-      0.817839,
-      0.938798,
-      0.826959,
-      2.910633,
-      0.830453,
-      0.684066,
-      0.833431,
-      1.171532,
-      0.841208,
-      1.908628,
-      0.846440,
-      5.333522,
-      0.868280,
-      0.841519,
-      0.868662,
-      1.435230,
-      0.871449,
-      3.675784,
-      0.881317,
-      2.245058,
-      0.882020,
-      0.480249,
-      0.882476,
-      1.105804,
-      0.902856,
-      0.684850,
-      0.904419,
-      1.682113,
-      0.909384,
-      2.787801,
-      0.916558,
-      7.500981,
-      0.918444,
-      0.950341,
-      0.919721,
-      1.296319,
-      0.940272,
-      4.682978,
-      0.940273,
-      1.991736,
-      0.950291,
-      3.507281,
-      0.957455,
-      1.116284,
-      0.957723,
-      0.793034,
-      0.958217,
-      1.497824,
-      0.962628,
-      2.514156,
-      0.968507,
-      0.588605,
-      0.974739,
-      0.339933,
-      0.991738,
-      1.750201,
-      0.997210,
-      0.936131,
-      1.002422,
-      1.250008,
-      1.006040,
-      2.167232,
-      1.008848,
-      3.129940,
-      1.014404,
-      5.842819,
-      1.027798,
-      4.287319,
-      1.039404,
-      1.489295,
-      1.039628,
-      8.947958,
-      1.043214,
-      0.765733,
-      1.045089,
-      2.537806,
-      1.058994,
-      1.031496,
-      1.060415,
-      0.478612,
-      1.072132,
-      12.8,
-      1.074778,
-      1.910049,
-      1.076570,
-      15.9999,
-      1.107853,
-      3.843067,
-      1.110673,
-      1.228576,
-      1.110969,
-      2.758471,
-      1.140058,
-      1.603077,
-      1.155384,
-      0.668935,
-      1.176229,
-      6.717108,
-      1.179008,
-      2.011940,
-      1.187735,
-      0.963552,
-      1.199569,
-      4.891432,
-      1.206311,
-      3.316329,
-      1.215323,
-      2.507536,
-      1.223150,
-      1.387102,
-      1.296012,
-      9.684225
+    0.012445,
+    0.215546,
+    0.028326,
+    0.965442,
+    0.053042,
+    0.525819,
+    0.065409,
+    1.495322,
+    0.078212,
+    2.323725,
+    0.100504,
+    0.751276,
+    0.112617,
+    3.427530,
+    0.113124,
+    0.309583,
+    0.121763,
+    1.140685,
+    0.143515,
+    7.519609,
+    0.162430,
+    0.568752,
+    0.164940,
+    1.904113,
+    0.165429,
+    4.947562,
+    0.194985,
+    0.855463,
+    0.213527,
+    1.281019,
+    0.223544,
+    0.414672,
+    0.243135,
+    2.781766,
+    0.257180,
+    1.659565,
+    0.269488,
+    0.636749,
+    0.286539,
+    1.003938,
+    0.328124,
+    2.225436,
+    0.328761,
+    0.330278,
+    0.336807,
+    11.500983,
+    0.339794,
+    3.805726,
+    0.344454,
+    1.494626,
+    0.346165,
+    0.738748,
+    0.363605,
+    1.141454,
+    0.398729,
+    0.517614,
+    0.415276,
+    2.928666,
+    0.416282,
+    0.862935,
+    0.423421,
+    1.873310,
+    0.444151,
+    0.202244,
+    0.445842,
+    1.301113,
+    0.455671,
+    5.519512,
+    0.484764,
+    0.387607,
+    0.488696,
+    0.967884,
+    0.488730,
+    0.666771,
+    0.508189,
+    1.516224,
+    0.508792,
+    2.348662,
+    0.531504,
+    3.883870,
+    0.548649,
+    1.112861,
+    0.551182,
+    0.514986,
+    0.564397,
+    1.742030,
+    0.566598,
+    0.796454,
+    0.589255,
+    3.081743,
+    0.598816,
+    1.271936,
+    0.617654,
+    0.333501,
+    0.619073,
+    2.040522,
+    0.625282,
+    0.950244,
+    0.630798,
+    0.594883,
+    0.638918,
+    4.863197,
+    0.650102,
+    1.464846,
+    0.668412,
+    0.747138,
+    0.669490,
+    2.583027,
+    0.683757,
+    1.125479,
+    0.691216,
+    1.739274,
+    0.718441,
+    3.297789,
+    0.722608,
+    0.902743,
+    0.728827,
+    2.194941,
+    0.729586,
+    0.633849,
+    0.730907,
+    7.432957,
+    0.731017,
+    0.431076,
+    0.731543,
+    1.387847,
+    0.759183,
+    1.045210,
+    0.768606,
+    1.789648,
+    0.771245,
+    4.085637,
+    0.772613,
+    0.778145,
+    0.786483,
+    1.283204,
+    0.792467,
+    2.412891,
+    0.802393,
+    0.544588,
+    0.807156,
+    0.255978,
+    0.814280,
+    1.544409,
+    0.817839,
+    0.938798,
+    0.826959,
+    2.910633,
+    0.830453,
+    0.684066,
+    0.833431,
+    1.171532,
+    0.841208,
+    1.908628,
+    0.846440,
+    5.333522,
+    0.868280,
+    0.841519,
+    0.868662,
+    1.435230,
+    0.871449,
+    3.675784,
+    0.881317,
+    2.245058,
+    0.882020,
+    0.480249,
+    0.882476,
+    1.105804,
+    0.902856,
+    0.684850,
+    0.904419,
+    1.682113,
+    0.909384,
+    2.787801,
+    0.916558,
+    7.500981,
+    0.918444,
+    0.950341,
+    0.919721,
+    1.296319,
+    0.940272,
+    4.682978,
+    0.940273,
+    1.991736,
+    0.950291,
+    3.507281,
+    0.957455,
+    1.116284,
+    0.957723,
+    0.793034,
+    0.958217,
+    1.497824,
+    0.962628,
+    2.514156,
+    0.968507,
+    0.588605,
+    0.974739,
+    0.339933,
+    0.991738,
+    1.750201,
+    0.997210,
+    0.936131,
+    1.002422,
+    1.250008,
+    1.006040,
+    2.167232,
+    1.008848,
+    3.129940,
+    1.014404,
+    5.842819,
+    1.027798,
+    4.287319,
+    1.039404,
+    1.489295,
+    1.039628,
+    8.947958,
+    1.043214,
+    0.765733,
+    1.045089,
+    2.537806,
+    1.058994,
+    1.031496,
+    1.060415,
+    0.478612,
+    1.072132,
+    12.8,
+    1.074778,
+    1.910049,
+    1.076570,
+    15.9999,
+    1.107853,
+    3.843067,
+    1.110673,
+    1.228576,
+    1.110969,
+    2.758471,
+    1.140058,
+    1.603077,
+    1.155384,
+    0.668935,
+    1.176229,
+    6.717108,
+    1.179008,
+    2.011940,
+    1.187735,
+    0.963552,
+    1.199569,
+    4.891432,
+    1.206311,
+    3.316329,
+    1.215323,
+    2.507536,
+    1.223150,
+    1.387102,
+    1.296012,
+    9.684225
   );
   ACELP_INTERPOL: array[0..64] of Double = (
-      0.940000,
-      0.856390,
-      0.632268,
-      0.337560,
-      0.059072,
-      -0.131059,
-      -0.199393,
-      -0.158569,
-      -0.056359,
-      0.047606,
-      0.106749,
-      0.103705,
-      0.052062,
-      -0.015182,
-      -0.063705,
-      -0.073660,
-      -0.046497,
-      -0.000983,
-      0.038227,
-      0.053143,
-      0.040059,
-      0.009308,
-      -0.021674,
-      -0.037767,
-      -0.033186,
-      -0.013028,
-      0.010702,
-      0.025901,
-      0.026318,
-      0.013821,
-      -0.003645,
-      -0.016813,
-      -0.019855,
-      -0.012766,
-      -0.000530,
-      0.010080,
-      0.014122,
-      0.010657,
-      0.002594,
-      -0.005363,
-      -0.009344,
-      -0.008101,
-      -0.003182,
-      0.002330,
-      0.005635,
-      0.005562,
-      0.002844,
-      -0.000627,
-      -0.002993,
-      -0.003362,
-      -0.002044,
-      -0.000116,
-      0.001315,
-      0.001692,
-      0.001151,
-      0.000259,
-      -0.000417,
-      -0.000618,
-      -0.000434,
-      -0.000133,
-      0.000063,
-      0.000098,
-      0.000048,
-      0.000007,
-      0.000000
+    0.940000,
+    0.856390,
+    0.632268,
+    0.337560,
+    0.059072,
+    -0.131059,
+    -0.199393,
+    -0.158569,
+    -0.056359,
+    0.047606,
+    0.106749,
+    0.103705,
+    0.052062,
+    -0.015182,
+    -0.063705,
+    -0.073660,
+    -0.046497,
+    -0.000983,
+    0.038227,
+    0.053143,
+    0.040059,
+    0.009308,
+    -0.021674,
+    -0.037767,
+    -0.033186,
+    -0.013028,
+    0.010702,
+    0.025901,
+    0.026318,
+    0.013821,
+    -0.003645,
+    -0.016813,
+    -0.019855,
+    -0.012766,
+    -0.000530,
+    0.010080,
+    0.014122,
+    0.010657,
+    0.002594,
+    -0.005363,
+    -0.009344,
+    -0.008101,
+    -0.003182,
+    0.002330,
+    0.005635,
+    0.005562,
+    0.002844,
+    -0.000627,
+    -0.002993,
+    -0.003362,
+    -0.002044,
+    -0.000116,
+    0.001315,
+    0.001692,
+    0.001151,
+    0.000259,
+    -0.000417,
+    -0.000618,
+    -0.000434,
+    -0.000133,
+    0.000063,
+    0.000098,
+    0.000048,
+    0.000007,
+    0.000000
   );
   ACELP_BASS: array[0..12] of Double = (
-      0.088250,
-      0.086410,
-      0.081074,
-      0.072768,
-      0.062294,
-      0.050623,
-      0.038774,
-      0.027692,
-      0.018130,
-      0.010578,
-      0.005221,
-      0.001946,
-      0.000385
+    0.088250,
+    0.086410,
+    0.081074,
+    0.072768,
+    0.062294,
+    0.050623,
+    0.038774,
+    0.027692,
+    0.018130,
+    0.010578,
+    0.005221,
+    0.001946,
+    0.000385
   );
 
 procedure ReadFAC(var Bits: TBitReader; Count: Integer; out Data: TFloatSamples);
@@ -544,31 +515,31 @@ var
 begin
   case (Index shr 14) and 3 of
     0:
-    begin
-      Offset := 0;
-      if Index and (1 shl 13) <> 0 then
-        Offset := 8;
-      Shift := Offset;
-      if Index and 32 <> 0 then
-        Inc(Shift, 4);
-      PulseTwo(Index and 31, 2, Shift, Track, Code);
-      PulseTwo((Index shr 6) and 127, 3, Offset, Track, Code);
-    end;
+      begin
+        Offset := 0;
+        if Index and (1 shl 13) <> 0 then
+          Offset := 8;
+        Shift := Offset;
+        if Index and 32 <> 0 then
+          Inc(Shift, 4);
+        PulseTwo(Index and 31, 2, Shift, Track, Code);
+        PulseTwo((Index shr 6) and 127, 3, Offset, Track, Code);
+      end;
     1:
-    begin
-      PulseOne(Index shr 10, 3, 0, Track, Code);
-      PulseThree(Index, 3, 8, Track, Code);
-    end;
+      begin
+        PulseOne(Index shr 10, 3, 0, Track, Code);
+        PulseThree(Index, 3, 8, Track, Code);
+      end;
     2:
-    begin
-      PulseTwo(Index shr 7, 3, 0, Track, Code);
-      PulseTwo(Index, 3, 8, Track, Code);
-    end;
+      begin
+        PulseTwo(Index shr 7, 3, 0, Track, Code);
+        PulseTwo(Index, 3, 8, Track, Code);
+      end;
     3:
-    begin
-      PulseThree(Index shr 4, 3, 0, Track, Code);
-      PulseOne(Index, 3, 8, Track, Code);
-    end;
+      begin
+        PulseThree(Index shr 4, 3, 0, Track, Code);
+        PulseOne(Index, 3, 8, Track, Code);
+      end;
   end;
 end;
 
@@ -638,11 +609,7 @@ begin
   end;
 end;
 
-procedure TUSACLPD.SynthesizeFD(
-    const Spectrum: TFloatSamples;
-    Sequence, Shape: Integer;
-    out Samples, Overlap: TFloatSamples
-);
+procedure TUSACLPD.SynthesizeFD(const Spectrum: TFloatSamples; Sequence, Shape: Integer; out Samples, Overlap: TFloatSamples);
 var
   Transform: TInverseMDCT;
   Full, Temp, Window, PreviousWindow, Prior, PackedData, Signal, Correction: TFloatSamples;
@@ -700,7 +667,7 @@ begin
           Full[FLength + i] := Full[FLength + i] / FLength
         else if i < (FLength + NShort) div 2 then
           Full[FLength + i] :=
-              Full[FLength + i] * AACWindow(NShort, Shape = 1)[(FLength + NShort) div 2 - 1 - i] / FLength
+            Full[FLength + i] * AACWindow(NShort, Shape = 1)[(FLength + NShort) div 2 - 1 - i] / FLength
         else
           Full[FLength + i] := 0;
       end
@@ -724,9 +691,9 @@ begin
     Synthesis(A, Correction, 16, 2 * L);
     for var i := 0 to L - 1 do
       Correction[16 + i] :=
-          Correction[16 + i]
-              + FAlias[1 + FSubframe div 2 + i] * (1 - Sqr(PreviousWindow[L + i]))
-              + FAlias[FSubframe div 2 - 1 - i + 1] * PreviousWindow[L - 1 - i] * PreviousWindow[L + i];
+        Correction[16 + i]
+        + FAlias[1 + FSubframe div 2 + i] * (1 - Sqr(PreviousWindow[L + i]))
+        + FAlias[FSubframe div 2 - 1 - i + 1] * PreviousWindow[L - 1 - i] * PreviousWindow[L + i];
     if Sequence <> 2 then
     begin
       Transform := TInverseMDCT.Create(FLength);
@@ -775,15 +742,9 @@ begin
   var BPFFrame := Default(TLPDFrame);
   BPFFrame.BassFilter := True;
   BassFilter(BPFFrame, Samples, FLength div 2 - 256, FLength div 128 + 3);
-
 end;
 
-procedure TUSACLPD.ReadFrame(
-    var Bits: TBitReader;
-    var Arithmetic: TAACArithState;
-    Independent: Boolean;
-    out Frame: TLPDFrame
-);
+procedure TUSACLPD.ReadFrame(var Bits: TBitReader; var Arithmetic: TAACArithState; Independent: Boolean; out Frame: TLPDFrame);
 var
   Mode, Block, LastMode, Count, Subframes: Integer;
   CoreLast, FACPresent, FirstTCX, ResetArithmetic: Boolean;
@@ -894,7 +855,7 @@ begin
   if FPreviousMode > 0 then
     for var i := 0 to 2 * PreviousFAC - 1 do
       FAlias[FACLength - PreviousFAC + 1 + i] :=
-          FAlias[FACLength - PreviousFAC + 1 + i] * PrevWindow[2 * PreviousFAC - 1 - i];
+        FAlias[FACLength - PreviousFAC + 1 + i] * PrevWindow[2 * PreviousFAC - 1 - i];
   for var i := 0 to FACLength - PreviousFAC - 1 do
     FAlias[i + FACLength + PreviousFAC + 1] := 0;
   Noise := (8 - Frame.Noise[Block]) / 16;
@@ -1004,9 +965,9 @@ begin
     Synthesis(A, FACSignal, 16, 2 * FACLength);
     for var j := 0 to FACLength - 1 do
       FACSignal[16 + j] :=
-          FACSignal[16 + j]
-              + FAlias[1 + FACLength + j] * (1 - Sqr(PrevWindow[FACLength + j]))
-              + FAlias[FACLength - j] * PrevWindow[FACLength - 1 - j] * PrevWindow[FACLength + j];
+        FACSignal[16 + j]
+        + FAlias[1 + FACLength + j] * (1 - Sqr(PrevWindow[FACLength + j]))
+        + FAlias[FACLength - j] * PrevWindow[FACLength - 1 - j] * PrevWindow[FACLength + j];
   end;
   for var j := 0 to High(Buffer) do
     Buffer[j] := Buffer[j] * Gain * 2 / N;
@@ -1053,8 +1014,7 @@ var
   LPC: array[0..4] of TUSACLPC;
   Code, Adaptive, Processed, Syn: TFloatSamples;
   Stability, Delta, Weight, Energy, PitchEnergy, GainPitch, GainCode, RV, Smooth, CPE, Memory, Value: Double;
-  Start, ExcStart, Offset, MinPitch, Fr2, MaxPitch, Lag, Fraction, LagMin, Index, Base, F, Position, PitchIndex, Tracks:
-      Integer;
+  Start, ExcStart, Offset, MinPitch, Fr2, MaxPitch, Lag, Fraction, LagMin, Index, Base, F, Position, PitchIndex, Tracks: Integer;
 begin
   Start := PREFIX + FDelay + Block * FSubframe;
   ExcStart := PREFIX + Block * FSubframe;
@@ -1161,9 +1121,9 @@ begin
       Value := 0;
       for var j := 0 to 15 do
         Value :=
-            Value
-                + FExc[Base + i - j] * ACELP_INTERPOL[F + 4 * j]
-                + FExc[Base + i + 1 + j] * ACELP_INTERPOL[4 - F + 4 * j];
+          Value
+          + FExc[Base + i - j] * ACELP_INTERPOL[F + 4 * j]
+          + FExc[Base + i + 1 + j] * ACELP_INTERPOL[4 - F + 4 * j];
       FExc[Position + i] := Value;
     end;
     if not Frame.PitchFilter[Block, sf] then
@@ -1203,18 +1163,18 @@ begin
         for var t := 0 to 1 do
           PulseOne(Frame.Pulse[Block, sf, t * 2 + 1], 4, 0, 2 * Frame.Pulse[Block, sf, t * 2] + t, Code);
       7:
-      begin
-        Index := 1;
-        Base := 1;
-        if Frame.Pulse[Block, sf, 0] <> 0 then
-          Base := 3;
-        for var t := 0 to 3 do
-          if t <> Base then
-          begin
-            PulseOne(Frame.Pulse[Block, sf, Index], 4, 0, t, Code);
-            Inc(Index);
-          end;
-      end;
+        begin
+          Index := 1;
+          Base := 1;
+          if Frame.Pulse[Block, sf, 0] <> 0 then
+            Base := 3;
+          for var t := 0 to 3 do
+            if t <> Base then
+            begin
+              PulseOne(Frame.Pulse[Block, sf, Index], 4, 0, t, Code);
+              Inc(Index);
+            end;
+        end;
     end;
     for var i := 63 downto 1 do
       Code[i] := Code[i] - 0.3 * Code[i - 1];
@@ -1232,8 +1192,8 @@ begin
     end;
     GainPitch := ACELP_GAIN[2 * Frame.Gains[Block, sf]];
     GainCode :=
-        ACELP_GAIN[2 * Frame.Gains[Block, sf] + 1]
-            * Power(10, 0.05 * (Frame.Energy[Block] * 12 + 18 - 10 * Log10(Energy / 64)));
+      ACELP_GAIN[2 * Frame.Gains[Block, sf] + 1]
+      * Power(10, 0.05 * (Frame.Energy[Block] * 12 + 18 - 10 * Log10(Energy / 64)));
     PitchEnergy := PitchEnergy * Sqr(GainPitch);
     Energy := Energy * Sqr(GainCode);
     RV := (PitchEnergy - Energy) / (PitchEnergy + Energy);
@@ -1284,11 +1244,7 @@ begin
   end;
 end;
 
-procedure TUSACLPD.BassFilter(
-    const Frame: TLPDFrame;
-    out Samples: TFloatSamples;
-    LookaheadOverride, ProcessBlocks: Integer
-);
+procedure TUSACLPD.BassFilter(const Frame: TLPDFrame; out Samples: TFloatSamples; LookaheadOverride, ProcessBlocks: Integer);
 var
   Noise: array[0..139] of Double;
   SavedGains: TFloatSamples;
@@ -1360,7 +1316,7 @@ begin
       for var i := 0 to 63 do
         if i < Count then
           Noise[76 + i] :=
-              Alpha * (FSynth[Position + i] - 0.5 * FSynth[Position + i - Lag] - 0.5 * FSynth[Position + i + Lag])
+            Alpha * (FSynth[Position + i] - 0.5 * FSynth[Position + i - Lag] - 0.5 * FSynth[Position + i + Lag])
         else
           Noise[76 + i] := Alpha * (FSynth[Position + i] - FSynth[Position + i - Lag]);
     end
@@ -1391,15 +1347,7 @@ begin
   end;
 end;
 
-procedure TUSACLPD.Decode(
-    var Bits: TBitReader;
-    var Arithmetic: TAACArithState;
-    Independent: Boolean;
-    var NoiseSeed: Cardinal;
-    const FDOverlap: TFloatSamples;
-    PreviousShort: Boolean;
-    out Samples: TFloatSamples
-);
+procedure TUSACLPD.Decode(var Bits: TBitReader; var Arithmetic: TAACArithState; Independent: Boolean; var NoiseSeed: Cardinal; const FDOverlap: TFloatSamples; PreviousShort: Boolean; out Samples: TFloatSamples);
 var
   Frame: TLPDFrame;
   OldLSF, NewLSF: TUSACLSF;
@@ -1485,7 +1433,6 @@ begin
         FExc[PREFIX - 2 * FSubframe + i] := Memory;
       end;
     end;
-
   end;
   OldLSF := FLSF;
   Block := 0;
@@ -1538,3 +1485,4 @@ begin
 end;
 
 end.
+

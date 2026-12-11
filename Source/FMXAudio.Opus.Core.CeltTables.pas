@@ -1,16 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.CeltTables;
 
-{
-  FMXAudio.Opus.Core.CeltTables.pas - Static tables of the CELT 48 kHz / 960-sample mode
-
-  Generated from libopus 1.5.2 (celt/static_modes_float.h, celt/modes.c,
-  celt/quant_bands.c). Table data Copyright (c) 2007-2009 Xiph.Org Foundation,
-  used under the BSD license of libopus.
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 interface
 
 const

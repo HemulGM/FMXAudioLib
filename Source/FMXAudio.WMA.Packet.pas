@@ -1,5 +1,4 @@
 ﻿unit FMXAudio.WMA.Packet;
-// Shared bounded packet reservoir for WMA Pro and Lossless; LGPL-2.1-or-later.
 
 interface
 

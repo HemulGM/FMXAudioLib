@@ -3,9 +3,7 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  FMXAudio.Types;
+  System.SysUtils, System.Classes, FMXAudio.Types;
 
 type
   EAudioReadCancelled = class(EPlayerError);
@@ -30,6 +28,7 @@ type
   end;
 
   TAudioSourceProbe = reference to function(const Header: TBytes): Boolean;
+
   TAudioSourceStreamProbe = reference to function(Stream: TStream): Boolean;
   // Factory borrows Stream. The registry retains it for the source's lifetime.
 
@@ -37,12 +36,8 @@ type
 
   TAudioSourceRegistry = class
   public
-    class procedure RegisterFormat(
-        const Name: string;
-        const Probe: TAudioSourceProbe;
-        const Factory: TAudioSourceFactory;
-        const StreamProbe: TAudioSourceStreamProbe = nil
-    ); static;
+    class procedure RegisterFormat(const Name: string; const Probe: TAudioSourceProbe; const Factory: TAudioSourceFactory; const StreamProbe: TAudioSourceStreamProbe = nil
+); static;
     class function Open(Stream: TStream; OwnsStream: Boolean = False): IAudioSource; static;
     class function Formats: TArray<string>; static;
   end;
@@ -116,12 +111,7 @@ begin
     Control.SetCancellation(Check);
 end;
 
-class procedure TAudioSourceRegistry.RegisterFormat(
-    const Name: string;
-    const Probe: TAudioSourceProbe;
-    const Factory: TAudioSourceFactory;
-    const StreamProbe: TAudioSourceStreamProbe
-);
+class procedure TAudioSourceRegistry.RegisterFormat(const Name: string; const Probe: TAudioSourceProbe; const Factory: TAudioSourceFactory; const StreamProbe: TAudioSourceStreamProbe);
 var
   Item, Existing: TRegistration;
 begin
@@ -218,3 +208,4 @@ finalization
   RegistryLock.Free;
 
 end.
+

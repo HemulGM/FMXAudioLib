@@ -1,19 +1,5 @@
 ﻿unit FMXAudio.Codec.FLACBitReader;
 
-{
-  FMXAudio.Codec.FLACBitReader.pas - FLAC-specific bit-reader helpers
-
-  Thin layer on top of FMXAudio.Codec.AudioBitReader that adds:
-    - UTF-8 encoded integer reading (FLAC frame/sample numbers, up to 36 bits)
-    - CRC-8/CRC-16 accumulation during reading
-    - Convenience re-exports of commonly used FMXAudio.Codec.AudioBitReader functions
-
-  All FLAC bitstream data is MSB-first (boMSBFirst).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

@@ -1,15 +1,5 @@
 ﻿unit FMXAudio.MP3.Huffman;
 
-{
-  FMXAudio.MP3.Huffman.pas - Huffman decoding for MP3 Layer III
-
-  Translated from minimp3.h L3_huffman() by lieff
-  Original: https://github.com/lieff/minimp3
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

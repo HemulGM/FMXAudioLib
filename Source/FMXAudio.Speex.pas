@@ -1,38 +1,4 @@
-﻿//
-// Copyright (C) 2003 Jean-Marc Valin
-// Copyright (C) 1999-2003 Wimba S.A., All Rights Reserved.
-// Copyright (C) 2008 Filip Navara
-// Copyright (C) 2009-2010 Christoph Frцschl
-//
-// Redistribution and use in source and binary forms, with or without
-// modification, are permitted provided that the following conditions
-// are met:
-//
-// - Redistributions of source code must retain the above copyright
-// notice, this list of conditions and the following disclaimer.
-//
-// - Redistributions in binary form must reproduce the above copyright
-// notice, this list of conditions and the following disclaimer in the
-// documentation and/or other materials provided with the distribution.
-//
-// - Neither the name of the Xiph.org Foundation nor the names of its
-// contributors may be used to endorse or promote products derived from
-// this software without specific prior written permission.
-//
-// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-// ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-// A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR
-// CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-// PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-// PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-// LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-// NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-// SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-//
-
-unit FMXAudio.Speex;
+﻿unit FMXAudio.Speex;
 
 // Decoder-only Delphi port of NSpeex/JSpeex. No managed runtime or native library.
 // Ogg is handled separately. Bad packets fail before publishing partial PCM.
@@ -42,8 +8,7 @@ unit FMXAudio.Speex;
 interface
 
 uses
-  System.SysUtils,
-  FMXAudio.Bitstream;
+  System.SysUtils, FMXAudio.Bitstream;
 
 type
   TSpeexSamples = TArray<Single>;
@@ -81,18 +46,9 @@ type
 implementation
 
 uses
-  System.Math,
-  FMXAudio.Types,
-  FMXAudio.Speex.Tables;
+  System.Math, FMXAudio.Types, FMXAudio.Speex.Tables;
 
-procedure IIR(
-    const Input: TSpeexSamples;
-    InputOffset: Integer;
-    const LPC: TSpeexSamples;
-    var Output: TSpeexSamples;
-    OutputOffset, Count: Integer;
-    var Mem: TSpeexSamples
-);
+procedure IIR(const Input: TSpeexSamples; InputOffset: Integer; const LPC: TSpeexSamples; var Output: TSpeexSamples; OutputOffset, Count: Integer; var Mem: TSpeexSamples);
 var
   i, j, Order: Integer;
   V: Single;
@@ -144,12 +100,7 @@ begin
   end;
 end;
 
-procedure QMF(
-    const Input: TSpeexSamples;
-    const Coeff: array of Single;
-    var Mem: TSpeexSamples;
-    out Output: TSpeexSamples
-);
+procedure QMF(const Input: TSpeexSamples; const Coeff: array of Single; var Mem: TSpeexSamples; out Output: TSpeexSamples);
 var
   i, j, N: Integer;
   X: TSpeexSamples;
@@ -180,10 +131,10 @@ end;
 
 procedure PitchInterpolate(const Exc: TSpeexSamples; Offset, Pitch: Integer; out Output: TSpeexSamples);
 const
-  COEFF: array[0..2, 0..6] of Single = (
-      (-0.011915, 0.046995, -0.152373, 0.614108, 0.614108, -0.152373, 0.046995),
-      (-0.0324855, 0.0859768, -0.2042986, 0.9640297, 0.2086420, -0.0302054, -0.0063646),
-      (-0.0063646, -0.0302054, 0.2086420, 0.9640297, -0.2042986, 0.0859768, -0.0324855)
+  Coeff: array[0..2, 0..6] of Single = (
+    (-0.011915, 0.046995, -0.152373, 0.614108, 0.614108, -0.152373, 0.046995),
+    (-0.0324855, 0.0859768, -0.2042986, 0.9640297, 0.2086420, -0.0302054, -0.0063646),
+    (-0.0063646, -0.0302054, 0.2086420, 0.9640297, -0.2042986, 0.0859768, -0.0324855)
   );
 var
   Corr: array[0..3, 0..6] of Single;
@@ -197,7 +148,7 @@ begin
     begin
       V := 0;
       for k := Max(0, 3 - j) to Min(7, 10 - j) - 1 do
-        V := V + COEFF[i, k] * Corr[0, j + k - 3];
+        V := V + Coeff[i, k] * Corr[0, j + k - 3];
       Corr[i + 1, j] := V;
     end;
   BestI := 0;
@@ -219,18 +170,12 @@ begin
       V := Exc[Offset + i - (Pitch - BestJ + 3)]
     else
       for k := 0 to 6 do
-        V := V + Exc[Offset + i - (Pitch - BestJ + 3) + k - 3] * COEFF[BestI - 1, k];
+        V := V + Exc[Offset + i - (Pitch - BestJ + 3) + k - 3] * Coeff[BestI - 1, k];
     Output[i] := V;
   end;
 end;
 
-procedure Comb(
-    const Exc: TSpeexSamples;
-    Offset, Pitch: Integer;
-    Strength: Single;
-    var PCM: TSpeexSamples;
-    Dest: Integer
-);
+procedure Comb(const Exc: TSpeexSamples; Offset, Pitch: Integer; Strength: Single; var PCM: TSpeexSamples; Dest: Integer);
 var
   A, B: TSpeexSamples;
   EA, EB, E, CorrA, CorrB, PG1, PG2, C1, C2, G1, G2, GainA, GainB, OldE, NewE, Scale: Single;
@@ -350,13 +295,7 @@ begin
     Bits.Skip(SIZES[Kind]);
 end;
 
-procedure UnpackLSP(
-    var Bits: TBitReader;
-    var Values: TSpeexSamples;
-    const Table: array of Integer;
-    Scale: Single;
-    Count, Start: Integer
-);
+procedure UnpackLSP(var Bits: TBitReader; var Values: TSpeexSamples; const Table: array of Integer; Scale: Single; Count, Start: Integer);
 var
   Index, i: Integer;
 begin
@@ -465,69 +404,69 @@ begin
   Signed := False;
   case Kind of
     1:
-    begin
-      for i := 0 to Size - 1 do
-        Values[Offset + i] := Values[Offset + i] + Noise;
-      Exit
-    end;
+      begin
+        for i := 0 to Size - 1 do
+          Values[Offset + i] := Values[Offset + i] + Noise;
+        Exit
+      end;
     2:
-    begin
-      Width := 10;
-      NBits := 4;
-      Table := TArray<Integer>.Create();
-      SetLength(Table, Length(EXC_10_16_TABLE));
-      Move(EXC_10_16_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 10;
+        NBits := 4;
+        Table := TArray<Integer>.Create();
+        SetLength(Table, Length(EXC_10_16_TABLE));
+        Move(EXC_10_16_TABLE, Table[0], Length(Table) * 4)
+      end;
     3:
-    begin
-      Width := 10;
-      NBits := 5;
-      SetLength(Table, Length(EXC_10_32_TABLE));
-      Move(EXC_10_32_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 10;
+        NBits := 5;
+        SetLength(Table, Length(EXC_10_32_TABLE));
+        Move(EXC_10_32_TABLE, Table[0], Length(Table) * 4)
+      end;
     4:
-    begin
-      Width := 8;
-      NBits := 7;
-      SetLength(Table, Length(EXC_8_128_TABLE));
-      Move(EXC_8_128_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 8;
+        NBits := 7;
+        SetLength(Table, Length(EXC_8_128_TABLE));
+        Move(EXC_8_128_TABLE, Table[0], Length(Table) * 4)
+      end;
     5, 7:
-    begin
-      Width := 5;
-      NBits := 6;
-      SetLength(Table, Length(EXC_5_64_TABLE));
-      Move(EXC_5_64_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 5;
+        NBits := 6;
+        SetLength(Table, Length(EXC_5_64_TABLE));
+        Move(EXC_5_64_TABLE, Table[0], Length(Table) * 4)
+      end;
     6:
-    begin
-      Width := 5;
-      NBits := 8;
-      SetLength(Table, Length(EXC_5_256_TABLE));
-      Move(EXC_5_256_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 5;
+        NBits := 8;
+        SetLength(Table, Length(EXC_5_256_TABLE));
+        Move(EXC_5_256_TABLE, Table[0], Length(Table) * 4)
+      end;
     8:
-    begin
-      Width := 20;
-      NBits := 5;
-      SetLength(Table, Length(EXC_20_32_TABLE));
-      Move(EXC_20_32_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 20;
+        NBits := 5;
+        SetLength(Table, Length(EXC_20_32_TABLE));
+        Move(EXC_20_32_TABLE, Table[0], Length(Table) * 4)
+      end;
     10:
-    begin
-      Width := 10;
-      NBits := 5;
-      SetLength(Table, Length(HEXC_10_32_TABLE));
-      Move(HEXC_10_32_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 10;
+        NBits := 5;
+        SetLength(Table, Length(HEXC_10_32_TABLE));
+        Move(HEXC_10_32_TABLE, Table[0], Length(Table) * 4)
+      end;
     11:
-    begin
-      Width := 8;
-      NBits := 7;
-      Signed := True;
-      SetLength(Table, Length(HEXC_TABLE));
-      Move(HEXC_TABLE, Table[0], Length(Table) * 4)
-    end;
+      begin
+        Width := 8;
+        NBits := 7;
+        Signed := True;
+        SetLength(Table, Length(HEXC_TABLE));
+        Move(HEXC_TABLE, Table[0], Length(Table) * 4)
+      end;
   else
     raise EPlayerFormat.Create('Invalid Speex innovation mode')
   end;
@@ -548,7 +487,7 @@ const
   SIDE_SIZE: array[0..7] of Integer = (4, 36, 112, 192, 352, -1, -1, -1);
   SUB_G1: array[0..1] of Single = (-0.35, 0.05);
   SUB_G3: array[0..7] of Single =
-      (-2.794750, -1.810660, -1.169850, -0.848119, -0.587190, -0.329818, -0.063266, 0.282826);
+    (-2.794750, -1.810660, -1.169850, -0.848119, -0.587190, -0.329818, -0.063266, 0.282826);
 var
   Mode, i, j, K, Sub, Pitch, OLPitch, Index, Offset, PP, A, B, Layers, BestPitch: Integer;
   OLCoef, OLGain, Energy, V, G, IGain, BestGain, Tmp: Single;
@@ -685,17 +624,17 @@ begin
           Tmp := Tmp - 0.5 * Gains[i];
     end;
     if ((Tmp > BestGain)
-            and (Abs(2 * BestPitch - Pitch) >= 3)
-            and (Abs(3 * BestPitch - Pitch) >= 4)
-            and (Abs(4 * BestPitch - Pitch) >= 5))
-        or ((Tmp > 0.6 * BestGain)
-            and ((Abs(BestPitch - 2 * Pitch) < 3)
-                or (Abs(BestPitch - 3 * Pitch) < 4)
-                or (Abs(BestPitch - 4 * Pitch) < 5)))
-        or ((0.67 * Tmp > BestGain)
-            and ((Abs(2 * BestPitch - Pitch) < 3)
-                or (Abs(3 * BestPitch - Pitch) < 4)
-                or (Abs(4 * BestPitch - Pitch) < 5))) then
+      and (Abs(2 * BestPitch - Pitch) >= 3)
+      and (Abs(3 * BestPitch - Pitch) >= 4)
+      and (Abs(4 * BestPitch - Pitch) >= 5))
+      or ((Tmp > 0.6 * BestGain)
+      and ((Abs(BestPitch - 2 * Pitch) < 3)
+      or (Abs(BestPitch - 3 * Pitch) < 4)
+      or (Abs(BestPitch - 4 * Pitch) < 5)))
+      or ((0.67 * Tmp > BestGain)
+      and ((Abs(2 * BestPitch - Pitch) < 3)
+      or (Abs(3 * BestPitch - Pitch) < 4)
+      or (Abs(4 * BestPitch - Pitch) < 5))) then
     begin
       BestPitch := Pitch;
       BestGain := Max(BestGain, Tmp)
@@ -755,13 +694,20 @@ begin
     FRMS[Sub] := Sqrt(FRMS[Sub] / 40);
   end;
   case Mode of
-    2: G := 0.6;
-    3: G := 0.55;
-    4: G := 0.45;
-    5: G := 0.25;
-    6: G := 0.15;
-    7: G := 0.05;
-    8: G := 0.5;
+    2:
+      G := 0.6;
+    3:
+      G := 0.55;
+    4:
+      G := 0.45;
+    5:
+      G := 0.25;
+    6:
+      G := 0.15;
+    7:
+      G := 0.05;
+    8:
+      G := 0.5;
   else
     G := 0
   end;
@@ -820,23 +766,23 @@ end;
 
 function TSpeexDecoder.Wide(var Bits: TBitReader; out PCM: TSpeexSamples): Boolean;
 const
-  GAINS: array[0..15] of Single = (
-      0.97979,
-      1.28384,
-      1.68223,
-      2.20426,
-      2.88829,
-      3.78458,
-      4.95900,
-      6.49787,
-      8.51428,
-      11.15642,
-      14.61846,
-      19.15484,
-      25.09895,
-      32.88761,
-      43.09325,
-      56.46588
+  Gains: array[0..15] of Single = (
+    0.97979,
+    1.28384,
+    1.68223,
+    2.20426,
+    2.88829,
+    3.78458,
+    4.95900,
+    6.49787,
+    8.51428,
+    11.15642,
+    14.61846,
+    19.15484,
+    25.09895,
+    32.88761,
+    43.09325,
+    56.46588
   );
 var
   Mode, Sub, i, K, ShapeKind: Integer;
@@ -899,7 +845,7 @@ begin
       end
       else
       begin
-        Gain := 0.87360 * GAINS[Bits.ReadBits(4)];
+        Gain := 0.87360 * Gains[Bits.ReadBits(4)];
         Energy := FLow.FRMS[Sub];
         if FSubSize = 80 then
           Gain := Gain * 1.4142;
@@ -975,3 +921,4 @@ begin
 end;
 
 end.
+

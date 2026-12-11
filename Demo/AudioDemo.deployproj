@@ -4,8 +4,8 @@
         <ProjectFileVersion>12</ProjectFileVersion>
     </ProjectExtensions>
     <PropertyGroup>
-        <DeviceId Condition="'$(Platform)'=='Android'">adb-A5CS024306003086-6Q4WM5._adb-tls-connect._tcp</DeviceId>
-        <DeviceId Condition="'$(Platform)'=='Android64'">192.168.0.67:37287</DeviceId>
+        <DeviceId Condition="'$(Platform)'=='Android'">A7QXVB1A05007328</DeviceId>
+        <DeviceId Condition="'$(Platform)'=='Android64'">A7QXVB1A05007328</DeviceId>
         <DeviceId Condition="'$(Platform)'=='iOSDevice64'"/>
         <DeviceId Condition="'$(Platform)'=='iOSSimARM64'"/>
     </PropertyGroup>
@@ -731,7 +731,18 @@
     </ItemGroup>
     <ItemGroup Condition="'$(Platform)'=='Android'"/>
     <ItemGroup Condition="'$(Platform)'=='OSXARM64'"/>
-    <ItemGroup Condition="'$(Platform)'=='Win64'"/>
+    <ItemGroup Condition="'$(Platform)'=='Win64'">
+        <DeployFile Include="Win64\Debug\AudioDemo.exe" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>AudioDemo\</RemoteDir>
+            <RemoteName>AudioDemo.exe</RemoteName>
+            <DeployClass>ProjectOutput</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+    </ItemGroup>
     <ItemGroup Condition="'$(Platform)'=='iOSDevice64'"/>
     <ItemGroup Condition="'$(Platform)'=='iOSSimARM64'"/>
     <ItemGroup Condition="'$(Platform)'=='Win64x'"/>

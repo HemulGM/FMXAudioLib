@@ -21,6 +21,7 @@ type
       public
         constructor Create(Owner: TAudioOSPlayer);
       end;
+
       TArtworkWorker = class(TThread)
       private
         FOwner: TAudioOSPlayer;
@@ -62,8 +63,7 @@ type
     function GetError: string;
   public
     // A supplied Integration is owned as well; useful for platform hosts/tests.
-    constructor Create(Player: TAudioPlayer; Integration: TAudioOSIntegration = nil;
-      IntegrationEnabled: Boolean = True);
+    constructor Create(Player: TAudioPlayer; Integration: TAudioOSIntegration = nil; IntegrationEnabled: Boolean = True);
     destructor Destroy; override;
     procedure Open(const FileName: string; const Metadata: TAudioOSMetadata);
     procedure SetMetadata(const Metadata: TAudioOSMetadata);
@@ -103,7 +103,8 @@ begin
   while not Terminated do
   begin
     FOwner.FArtworkWake.WaitFor(INFINITE);
-    if Terminated then Exit;
+    if Terminated then
+      Exit;
     FOwner.FLock.Acquire;
     try
       FileName := FOwner.FArtworkFileName;
@@ -111,7 +112,8 @@ begin
     finally
       FOwner.FLock.Release;
     end;
-    if (FileName = '') or not TryReadAudioArtwork(FileName, Data) then Continue;
+    if (FileName = '') or not TryReadAudioArtwork(FileName, Data) then
+      Continue;
     FOwner.FLock.Acquire;
     try
       if not Terminated and not FOwner.FClosing
@@ -152,7 +154,10 @@ begin
           FOwner.FActive := False;
           // Cleanup errors must not escape the worker or hide the original error.
           if FOwner.FIntegrationEnabled and (FOwner.FOS <> nil) then
-            try FOwner.FOS.SetActive(False); except end;
+          try
+            FOwner.FOS.SetActive(False);
+          except
+          end;
         end;
       end;
     finally
@@ -162,18 +167,19 @@ begin
   end;
 end;
 
-constructor TAudioOSPlayer.Create(Player: TAudioPlayer; Integration: TAudioOSIntegration;
-  IntegrationEnabled: Boolean);
+constructor TAudioOSPlayer.Create(Player: TAudioPlayer; Integration: TAudioOSIntegration; IntegrationEnabled: Boolean);
 begin
   inherited Create;
-  if Player = nil then raise EArgumentNilException.Create('Audio player is nil');
+  if Player = nil then
+    raise EArgumentNilException.Create('Audio player is nil');
   FPlayer := Player;
   FLock := TCriticalSection.Create;
   FWake := TEvent.Create(nil, False, False, '');
   FArtworkWake := TEvent.Create(nil, False, False, '');
   FOS := Integration;
   FIntegrationEnabled := IntegrationEnabled;
-  if (FOS = nil) and IntegrationEnabled then FOS := CreateAudioOSIntegration;
+  if (FOS = nil) and IntegrationEnabled then
+    FOS := CreateAudioOSIntegration;
   FWorker := TWorker.Create(Self);
   FArtworkWorker := TArtworkWorker.Create(Self);
   FWorker.Start;
@@ -204,7 +210,8 @@ begin
     FArtworkWorker.Free;
   end;
   // Do not leave native audio running after its foreground owner disappears.
-  if FPlayer <> nil then FPlayer.Pause;
+  if FPlayer <> nil then
+    FPlayer.Pause;
   FOS.Free;
   FArtworkWake.Free;
   FWake.Free;
@@ -223,19 +230,26 @@ end;
 function TAudioOSPlayer.GetIntegrationEnabled: Boolean;
 begin
   FLock.Acquire;
-  try Result := FIntegrationEnabled; finally FLock.Release; end;
+  try
+    Result := FIntegrationEnabled;
+  finally
+    FLock.Release;
+  end;
 end;
 
 procedure TAudioOSPlayer.SetIntegrationEnabled(Value: Boolean);
 begin
   FLock.Acquire;
   try
-    if Value = FIntegrationEnabled then Exit;
+    if Value = FIntegrationEnabled then
+      Exit;
     if Value then
     begin
-      if FOS = nil then FOS := CreateAudioOSIntegration;
+      if FOS = nil then
+        FOS := CreateAudioOSIntegration;
       var Discard: TAudioOSCommand;
-      while FOS.PollCommand(Discard) do ;
+      while FOS.PollCommand(Discard) do
+        ;
       FOS.SetWindowHandle(FWindowHandle);
       // Android requires foreground promotion/focus before resuming audio.
       if FPlayer.Snapshot.State = TPlayerState.Playing then
@@ -251,7 +265,8 @@ begin
       FOS.SetWindowHandle(0);
       // Discard commands accepted before deactivation, including test/host backends.
       var Discard: TAudioOSCommand;
-      while FOS.PollCommand(Discard) do ;
+      while FOS.PollCommand(Discard) do
+        ;
     end;
     FIntegrationEnabled := Value;
     FActive := False;
@@ -268,7 +283,8 @@ begin
   FLock.Acquire;
   try
     FWindowHandle := Value;
-    if (FOS <> nil) and (FIntegrationEnabled or (Value = 0)) then FOS.SetWindowHandle(Value);
+    if (FOS <> nil) and (FIntegrationEnabled or (Value = 0)) then
+      FOS.SetWindowHandle(Value);
   finally
     FLock.Release;
   end;
@@ -341,7 +357,8 @@ begin
     FPendingPlay := False;
     FRunning := False;
     FPlayer.Stop;
-    if FIntegrationEnabled and (FOS <> nil) then FOS.SetActive(False);
+    if FIntegrationEnabled and (FOS <> nil) then
+      FOS.SetActive(False);
     FActive := False;
   finally
     FLock.Release;
@@ -370,7 +387,8 @@ begin
       procedure
       begin
         try
-          if not FClosing and Assigned(FOnNavigate) then FOnNavigate(Direction);
+          if not FClosing and Assigned(FOnNavigate) then
+            FOnNavigate(Direction);
         finally
           NavigationFinished;
         end;
@@ -393,7 +411,8 @@ procedure TAudioOSPlayer.PublishOpening;
 var
   Playback: TAudioOSPlayback;
 begin
-  if not FIntegrationEnabled or not FActive then Exit;
+  if not FIntegrationEnabled or not FActive then
+    Exit;
   if not FMetadataPublished then
   begin
     FOS.SetMetadata(FMetadata);
@@ -404,16 +423,17 @@ begin
   Playback.State := TPlayerState.Ready;
   Playback.Buffering := FPendingPlay;
   Playback.Actions := [TAudioOSAction.Play, TAudioOSAction.Pause, TAudioOSAction.Stop];
-  if Assigned(FOnNavigate) then Playback.Actions := Playback.Actions + [TAudioOSAction.Next, TAudioOSAction.Previous];
+  if Assigned(FOnNavigate) then
+    Playback.Actions := Playback.Actions + [TAudioOSAction.Next, TAudioOSAction.Previous];
   FOS.SetPlayback(Playback);
 end;
 
 procedure TAudioOSPlayer.Handle(const Command: TAudioOSCommand);
 begin
   case Command.Kind of
-    TAudioOSCommandKind.Play: BeginPlay;
-    TAudioOSCommandKind.Pause, TAudioOSCommandKind.FocusLossTransient,
-    TAudioOSCommandKind.FocusDuck, TAudioOSCommandKind.BecomingNoisy:
+    TAudioOSCommandKind.Play:
+      BeginPlay;
+    TAudioOSCommandKind.Pause, TAudioOSCommandKind.FocusLossTransient, TAudioOSCommandKind.FocusDuck, TAudioOSCommandKind.BecomingNoisy:
       begin
         FPendingPlay := False;
         FPlayer.Pause;
@@ -435,8 +455,10 @@ begin
     TAudioOSCommandKind.Seek:
       if FPlayer.Snapshot.Seekable and not FPlayer.Snapshot.IsNetwork then
         FPlayer.Seek(Command.Position);
-    TAudioOSCommandKind.Next: QueueNavigate(1);
-    TAudioOSCommandKind.Previous: QueueNavigate(-1);
+    TAudioOSCommandKind.Next:
+      QueueNavigate(1);
+    TAudioOSCommandKind.Previous:
+      QueueNavigate(-1);
   end;
 end;
 
@@ -449,14 +471,18 @@ var
   EndSequence: UInt64;
 begin
   if FIntegrationEnabled then
-    while FOS.PollCommand(Command) do Handle(Command);
-  if FActive and (FOS.Error <> '') then raise EPlayerError.Create(FOS.Error);
+    while FOS.PollCommand(Command) do
+      Handle(Command);
+  if FActive and (FOS.Error <> '') then
+    raise EPlayerError.Create(FOS.Error);
   Snapshot := FPlayer.Snapshot;
   if FWaitingOpen and (Snapshot.OpenSequence = FOpenSequence) and not Snapshot.Opening then
   begin
-    if Snapshot.Error <> '' then raise EPlayerError.Create(Snapshot.Error);
+    if Snapshot.Error <> '' then
+      raise EPlayerError.Create(Snapshot.Error);
     if (Snapshot.State in [TPlayerState.Ready, TPlayerState.Paused])
-      and SameFileName(Snapshot.FileName, FExpectedFileName) then FWaitingOpen := False;
+      and SameFileName(Snapshot.FileName, FExpectedFileName) then
+      FWaitingOpen := False;
   end;
   if FPendingPlay then
   begin
@@ -479,7 +505,8 @@ begin
         Playback := Default(TAudioOSPlayback);
         Playback.State := TPlayerState.Ready;
         Playback.Actions := [TAudioOSAction.Play, TAudioOSAction.Pause, TAudioOSAction.Stop];
-        if Assigned(FOnNavigate) then Playback.Actions := Playback.Actions + [TAudioOSAction.Next, TAudioOSAction.Previous];
+        if Assigned(FOnNavigate) then
+          Playback.Actions := Playback.Actions + [TAudioOSAction.Next, TAudioOSAction.Previous];
         FOS.SetPlayback(Playback);
       end;
       if FOS.RequestAudioFocus then
@@ -495,7 +522,8 @@ begin
     end;
   end;
 
-  if not FRunning then Exit;
+  if not FRunning then
+    Exit;
   if FWaitingOpen then
   begin
     PublishOpening;
@@ -508,8 +536,10 @@ begin
     Metadata.Duration := Snapshot.Duration;
     if Snapshot.IsNetwork then
     begin
-      if Snapshot.Network.StreamTitle <> '' then Metadata.Title := Snapshot.Network.StreamTitle;
-      if Snapshot.Network.StationName <> '' then Metadata.Artist := Snapshot.Network.StationName;
+      if Snapshot.Network.StreamTitle <> '' then
+        Metadata.Title := Snapshot.Network.StreamTitle;
+      if Snapshot.Network.StationName <> '' then
+        Metadata.Artist := Snapshot.Network.StationName;
     end;
     if not FMetadataPublished or (Metadata.Title <> FPublishedMetadata.Title)
       or (Metadata.Artist <> FPublishedMetadata.Artist) or (Metadata.Duration <> FPublishedMetadata.Duration) then
@@ -522,8 +552,10 @@ begin
     Playback.State := Snapshot.State;
     Playback.Position := Snapshot.Position;
     Playback.Actions := [TAudioOSAction.Play, TAudioOSAction.Pause, TAudioOSAction.Stop];
-    if Snapshot.Seekable and not Snapshot.IsNetwork then Include(Playback.Actions, TAudioOSAction.Seek);
-    if Assigned(FOnNavigate) then Playback.Actions := Playback.Actions + [TAudioOSAction.Next, TAudioOSAction.Previous];
+    if Snapshot.Seekable and not Snapshot.IsNetwork then
+      Include(Playback.Actions, TAudioOSAction.Seek);
+    if Assigned(FOnNavigate) then
+      Playback.Actions := Playback.Actions + [TAudioOSAction.Next, TAudioOSAction.Previous];
     FOS.SetPlayback(Playback);
   end;
   if (Snapshot.State = TPlayerState.Ended) and (FLastState <> TPlayerState.Ended)
@@ -535,7 +567,8 @@ begin
       procedure
       begin
         try
-          if not FClosing and (FOpenSequence = EndSequence) and Assigned(FOnEnded) then FOnEnded;
+          if not FClosing and (FOpenSequence = EndSequence) and Assigned(FOnEnded) then
+            FOnEnded;
         finally
           NavigationFinished;
         end;
@@ -545,7 +578,8 @@ begin
   if not FPendingPlay and (FNavigationPending = 0)
     and (Snapshot.State in [TPlayerState.Ended, TPlayerState.Failed]) then
   begin
-    if FIntegrationEnabled and (FOS <> nil) then FOS.SetActive(False);
+    if FIntegrationEnabled and (FOS <> nil) then
+      FOS.SetActive(False);
     FActive := False;
     FRunning := False;
   end;
@@ -562,3 +596,4 @@ begin
 end;
 
 end.
+

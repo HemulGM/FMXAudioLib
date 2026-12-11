@@ -1,35 +1,5 @@
 ﻿unit FMXAudio.Codec.AudioCRC;
 
-{
-  FMXAudio.Codec.AudioCRC.pas - CRC routines for the audio codec stack
-
-  Provides the three CRC variants used by the codecs:
-
-    CRC-8  (FLAC frame header)
-      Poly: 0x07  (x^8 + x^2 + x + 1), initial value 0x00
-
-    CRC-16 (FLAC frame footer)
-      Poly: 0x8005 reflected as 0xA001, BUT FLAC uses the non-reflected form:
-      FLAC CRC-16 poly: 0x8005, init 0x0000, no reflection, no final XOR.
-      This matches the FLAC reference decoder (libFLAC).
-
-    CRC-32 (Ogg page checksum)
-      Poly: 0x04C11DB7, init 0x00000000, no reflection, no final XOR.
-      This matches the Ogg specification (RFC 3533).
-
-  Usage:
-    Incremental:
-      Crc := CRC8_Init;
-      Crc := CRC8_Update(Crc, Buf, Len);
-      if Crc <> ExpectedCrc then ...
-
-    One-shot:
-      Crc := CRC8_Calc(Buf, Len);
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

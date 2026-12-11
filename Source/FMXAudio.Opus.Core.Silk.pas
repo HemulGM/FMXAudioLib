@@ -1,22 +1,5 @@
 ﻿unit FMXAudio.Opus.Core.Silk;
 
-{
-  FMXAudio.Opus.Core.Silk.pas - SILK decoder (RFC 6716 section 4.2)
-
-  Port of libopus 1.5.2 silk/ decoder: dec_API.c, decode_frame.c,
-  decode_indices.c, decode_parameters.c, decode_pulses.c, shell_coder.c,
-  code_signs.c, decode_pitch.c, decode_core.c, NLSF_decode.c, NLSF_unpack.c,
-  gain_quant.c, stereo_decode_pred.c, stereo_MS_to_LR.c, PLC.c, CNG.c,
-  decoder_set_fs.c, init_decoder.c, resampler.c, resampler_private_up2_HQ.c,
-  resampler_private_IIR_FIR.c. Copyright (c) 2006-2011 Skype Limited,
-  Xiph.Org Foundation; BSD license. Fixed-point, bit-exact with the reference.
-
-  Output: interleaved int16 at 48 kHz (API sample rate fixed to 48000).
-
-  License of this unit: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 {$Q-}
 {$R-}

@@ -1,27 +1,5 @@
 ﻿unit FMXAudio.Codec.OggTypes;
 
-{
-  FMXAudio.Codec.OggTypes.pas - Ogg container types and constants
-
-  Implements the Ogg bitstream format as defined in RFC 3533
-  (https://www.rfc-editor.org/rfc/rfc3533).
-
-  Key structural facts:
-    - Every Ogg page starts with capture pattern "OggS" (0x4F676753)
-    - Pages contain 1..255 segments; each segment is 0..255 bytes
-    - A lace value of 255 means the packet continues into the next segment
-    - A lace value < 255 terminates the packet in that segment
-    - If a packet length is an exact multiple of 255, a 0-byte final segment
-      is required to mark packet end
-    - The CRC-32 field covers the entire page with that field zeroed during
-      computation (Ogg-specific poly: 0x04C11DB7, no reflection, init 0)
-    - Granule position of a page = position of the last complete packet ending
-      on that page; -1 if no packet ends on this page
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

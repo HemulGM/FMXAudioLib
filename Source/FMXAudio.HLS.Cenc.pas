@@ -3,31 +3,35 @@
 // ISO BMFF audio protection metadata. Only identity-key audio decryption is done
 // here; protected files are not exposed as clear to the ordinary MP4 adapter.
 interface
+
 uses
   System.SysUtils;
+
 type
   THLSCenc = class
   public
     class function Clear(const Init, Fragment, Key: TBytes): TBytes; static;
   end;
+
 implementation
+
 uses
-  System.Classes,
-  System.Generics.Collections,
-  FMXAudio.Types,
-  FMXAudio.MP4,
+  System.Classes, System.Generics.Collections, FMXAudio.Types, FMXAudio.MP4,
   FMXAudio.HLS.Crypto;
+
 type
   TBox = record
     Start, Data, Limit: Integer;
     Tag: string;
   end;
+
   TProtection = record
     ID: Cardinal;
     IVSize, Crypt, Skip: Integer;
     Encrypted: Boolean;
     IV, KID: TBytes;
   end;
+
   TBoxes = class
   public
     Bytes: TBytes;
@@ -47,33 +51,39 @@ begin
   if (Offset < 0) or (Count < 0) or (Offset > Length(Bytes)) or (Count > Length(Bytes) - Offset) then
     raise EPlayerFormat.Create('Truncated Common Encryption metadata');
 end;
+
 function TBoxes.U8(var Offset: Integer): Byte;
 begin
   Need(Offset, 1);
   Result := Bytes[Offset];
   Inc(Offset);
 end;
+
 function TBoxes.U16(var Offset: Integer): Word;
 begin
   Result := U8(Offset) shl 8;
   Result := Result or U8(Offset);
 end;
+
 function TBoxes.U32(var Offset: Integer): Cardinal;
 begin
   Result := Cardinal(U16(Offset)) shl 16;
   Result := Result or U16(Offset);
 end;
+
 function TBoxes.U64(var Offset: Integer): UInt64;
 begin
   Result := UInt64(U32(Offset)) shl 32;
   Result := Result or U32(Offset);
 end;
+
 function TBoxes.Take(var Offset: Integer; Count: Integer): TBytes;
 begin
   Need(Offset, Count);
   Result := Copy(Bytes, Offset, Count);
   Inc(Offset, Count);
 end;
+
 function TBoxes.Children(Start, Limit: Integer): TArray<TBox>;
 var
   Box: TBox;
@@ -103,6 +113,7 @@ begin
     Offset := Box.Limit;
   end;
 end;
+
 function TBoxes.Find(const Parent: TBox; const Tag: string): TBox;
 begin
   for var Box in Children(Parent.Data, Parent.Limit) do
@@ -110,6 +121,7 @@ begin
       Exit(Box);
   Result := Default(TBox);
 end;
+
 function TBoxes.Root(const Tag: string): TBox;
 begin
   for var Box in Children(0, Length(Bytes)) do
@@ -168,12 +180,7 @@ var
     end;
   end;
 
-  procedure DecryptSample(
-      const Sample: TMP4Sample;
-      const P: TProtection;
-      const Vector: TBytes;
-      const Regions: TArray<Integer>
-  );
+  procedure DecryptSample(const Sample: TMP4Sample; const P: TProtection; const Vector: TBytes; const Regions: TArray<Integer>);
   var
     Cursor, ClearCount, EncryptedCount: Integer;
     Plain: TBytes;
@@ -196,8 +203,8 @@ var
       ClearCount := Regions[i * 2];
       EncryptedCount := Regions[i * 2 + 1];
       if (ClearCount < 0)
-          or (EncryptedCount < 0)
-          or (Int64(ClearCount) + EncryptedCount > Sample.Offset + Sample.Size - Cursor) then
+        or (EncryptedCount < 0)
+        or (Int64(ClearCount) + EncryptedCount > Sample.Offset + Sample.Size - Cursor) then
         raise EPlayerFormat.Create('CENC subsample exceeds audio sample');
       Inc(Cursor, ClearCount);
       // cbcs restarts the chain and the pattern at every protected subsample.
@@ -323,14 +330,14 @@ begin
                   if (Version >= 1) and (EntryLength = 0) then
                     EntryLength := Boxes.U32(Offset);
                   var EntryStart := Offset;
-                  var Override := ReadProtection(Offset, False);
-                  if not CompareMem(@Override.KID[0], @Config.KID[0], 16) and Override.Encrypted then
+                  var override := ReadProtection(Offset, False);
+                  if not CompareMem(@override.KID[0], @Config.KID[0], 16) and override.Encrypted then
                     raise EPlayerUnsupported.Create('A seig KID change requires a separate identity key URI');
-                  Entries := Entries + [Override];
+                  Entries := Entries + [override];
                   if EntryLength > 0 then
                   begin
                     if (EntryLength > Cardinal(GroupBox.Limit - EntryStart))
-                        or (Offset > EntryStart + Integer(EntryLength)) then
+                      or (Offset > EntryStart + Integer(EntryLength)) then
                       raise EPlayerFormat.Create('Invalid seig length');
                     Offset := EntryStart + Integer(EntryLength);
                   end;
@@ -468,4 +475,6 @@ begin
     Boxes.Free;
   end;
 end;
+
 end.
+

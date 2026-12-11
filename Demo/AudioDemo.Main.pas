@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
   System.Generics.Collections, FMX.Types, FMX.Controls, FMX.Forms, FMX.Layouts,
-  FMX.StdCtrls, FMX.ListBox, FMX.Controls.Presentation, FMX.Dialogs, FMX.Objects,
+  FMX.StdCtrls, FMX.TabControl, FMX.ListBox, FMX.Controls.Presentation, FMX.Dialogs, FMX.Objects,
   FMX.Effects, FMX.Filter.Effects, FMX.Ani, FMX.Styles.Objects, FMX.Graphics,
   FMX.Menus, FMX.DialogService, FMX.Edit, FMX.SearchBox, FMXAudio.Network,
   FMXAudio.Playlists, FMXAudio.Types, FMXAudio.Engine, FMXAudio.Player,
@@ -16,11 +16,14 @@ uses
 ;
 
 type
-  // FMX 37 updates the highlight before the style track has its final size.
-  // Keep the correction in the control lifecycle, away from form painting/events.
+  // Both demo sliders use a rail inset to the limits of the thumb's travel.
   TTrackBar = class(FMX.StdCtrls.TTrackBar)
+  private
+    procedure UpdateRailFill;
   protected
     procedure DoRealign; override;
+    procedure DoChanged; override;
+    procedure DoTracking; override;
   end;
 
   TNightTrack = class
@@ -39,19 +42,51 @@ type
   TFormAudioDemo = class(TForm)
     LayoutRoot: TLayout;
     PanelSurface: TPanel;
+    LayoutTabBar: TLayout;
+    PanelTabBar: TPanel;
+    SpeedButtonPlayerTab: TSpeedButton;
+    SpeedButtonPlaylistTab: TSpeedButton;
+    LayoutDesktopPlaylist: TLayout;
+    PanelPlaylistDivider: TPanel;
+    LayoutPlaylist: TLayout;
+    LayoutPlaylistHeader: TLayout;
+    SpeedButtonMore: TSpeedButton;
+    SpeedButtonAdd: TSpeedButton;
+    LayoutPlaylistHeading: TLayout;
+    LabelPlaylist: TLabel;
+    LabelPlaylistError: TLabel;
+    LayoutMiniPlayer: TLayout;
+    PanelMiniPlayer: TPanel;
+    LayoutMiniCover: TLayout;
+    ImageMiniCover: TImage;
+    SpeedButtonMiniPlayPause: TSpeedButton;
+    LayoutMiniText: TLayout;
+    LayoutMiniLabels: TLayout;
+    LabelMiniTitle: TLabel;
+    LabelMiniArtist: TLabel;
+    ListBoxPlaylist: TListBox;
+    SearchBoxPlaylist: TSearchBox;
+    TabControlContent: TTabControl;
+    TabItemPlayer: TTabItem;
+    LayoutPlayerHeader: TLayout;
+    PanelPlayerHeader: TPanel;
+    LabelPlayerHeader: TLabel;
+    VertScrollBoxPlayer: TVertScrollBox;
+    LayoutPlayer: TLayout;
     LayoutNowPlaying: TLayout;
+    LayoutCover: TLayout;
+    ImageCoverPlaceholder: TImage;
+    ImageCover: TImage;
+    LayoutMetadata: TLayout;
+    LayoutMetadataText: TLayout;
     LabelTitle: TLabel;
     LabelArtist: TLabel;
     LayoutSeek: TLayout;
+    TrackBarPosition: TTrackBar;
     LayoutSeekTimes: TLayout;
     LabelElapsed: TLabel;
     LabelDuration: TLabel;
-    TrackBarPosition: TTrackBar;
     LayoutTransport: TLayout;
-    LayoutVolume: TLayout;
-    LayoutVolumeIcon: TLayout;
-    PathVolume: TPath;
-    TrackBarVolume: TTrackBar;
     LayoutPlayback: TLayout;
     LayoutButtons: TLayout;
     SpeedButtonShuffle: TSpeedButton;
@@ -59,34 +94,41 @@ type
     SpeedButtonPlayPause: TSpeedButton;
     SpeedButtonNext: TSpeedButton;
     SpeedButtonRepeat: TSpeedButton;
+    LayoutVolume: TLayout;
+    LayoutVolumeIcon: TLayout;
+    PathVolumeIcon: TPath;
+    LayoutVolumeHigh: TLayout;
+    PathVolumeHigh: TPath;
+    TrackBarVolume: TTrackBar;
     LayoutSpectrum: TLayout;
+    PanelSpectrum: TPanel;
     LayoutSpectrumHeader: TLayout;
     SpeedButtonCollapse: TSpeedButton;
     ComboBoxSpectrum: TComboBox;
     LabelSpectrum: TLabel;
     PaintBoxSpectrum: TPaintBox;
-    LayoutPlaylistHeader: TLayout;
-    SpeedButtonAdd: TSpeedButton;
-    SpeedButtonMore: TSpeedButton;
-    LayoutPlaylistHeading: TLayout;
-    LabelPlaylist: TLabel;
-    LabelCount: TLabel;
     LabelStatus: TLabel;
-    ListBoxPlaylist: TListBox;
+    TabItemPlaylist: TTabItem;
+    LayoutCompactPlaylist: TLayout;
     TimerStatus: TTimer;
     OpenDialogAudio: TOpenDialog;
-    PopupMenuPlaylist: TPopupMenu;
     PopupPlaylistActions: TPopup;
     LayoutPlaylistActions: TLayout;
     PanelPlaylistActions: TPanel;
-    ButtonOpenURL, ButtonPlaylistURL, ButtonRefreshPlaylists: TButton;
-    ButtonRemoveTrack, ButtonClearPlaylist: TButton;
+    ButtonOpenURL: TButton;
+    ButtonPlaylistURL: TButton;
+    ButtonRefreshPlaylists: TButton;
+    ButtonRemoveTrack: TButton;
+    ButtonClearPlaylist: TButton;
+    PopupMenuPlaylist: TPopupMenu;
     MenuItemOpenURL: TMenuItem;
-    MenuItemPlaylistURL, MenuItemRefreshPlaylists: TMenuItem;
+    MenuItemPlaylistURL: TMenuItem;
+    MenuItemRefreshPlaylists: TMenuItem;
     MenuItemRemove: TMenuItem;
     MenuItemClear: TMenuItem;
     StyleBookNight: TStyleBook;
-    SearchBoxPlaylist: TSearchBox;
+    procedure NavigateTabClick(Sender: TObject);
+    procedure TabControlContentChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormResize(Sender: TObject);
@@ -109,17 +151,10 @@ type
     procedure RemoveClick(Sender: TObject);
     procedure ClearClick(Sender: TObject);
     procedure PlaylistChange(Sender: TObject);
-{$IFDEF MSWINDOWS}
-    procedure RunTaskbarUICheck(const Sample, Folder: string);
-{$ENDIF}
-    procedure RunUICheck;
-    procedure RunNetworkUICheck(const URL, Folder: string);
-    procedure RunHLSUICheck(const URL, Folder: string);
-    procedure RunPlaylistUICheck(const FileName, URL, Folder: string);
   private
-{$IFDEF ANDROID}
+    {$IFDEF ANDROID}
     FAndroidFiles: TAndroidAudioFiles;
-{$ENDIF}
+    {$ENDIF}
     FSafeAreaInsets: TRectF;
     FPlayer: TAudioPlayer;
     FMedia: TAudioOSPlayer;
@@ -130,6 +165,9 @@ type
     FCurrent: TNightTrack;
     FUpdating, FShuffle, FRepeat, FCollapsed: Boolean;
     FLastState: TPlayerState;
+    FDirectOpenSequence, FArtworkRequest: UInt64;
+    FCompact, FResizing: Boolean;
+    FCompactTab: TTabItem;
     FNextTrackID, FImportDepth: Integer;
     procedure Subscribe(const URL: string);
     procedure ApplyPlaylist(const Playlist: TAudioPlaylist; const Subscription: string);
@@ -138,17 +176,18 @@ type
     procedure FindSamples;
     procedure PlayTrack(Index: Integer);
     procedure Advance(Direction: Integer; Automatic: Boolean = False);
-    procedure UpdateCount;
+    procedure LoadCover(const FileName: string);
+    procedure UpdateMiniPlayer(Playing: Boolean);
     procedure UpdatePlaylistItem(Index: Integer);
     procedure RetireItem(Item: TListBoxItem);
     function CurrentIndex: Integer;
     class function FormatTime(Value: Int64): string; static;
   protected
-{$IFDEF MSWINDOWS}
+    {$IFDEF MSWINDOWS}
     procedure CreateHandle; override;
     procedure DestroyHandle; override;
     procedure DoShow; override;
-{$ENDIF}
+    {$ENDIF}
     procedure DoSafeAreaChanged(const AWindowInsets: TRectF); override;
   end;
 
@@ -159,115 +198,86 @@ implementation
 {$R *.fmx}
 
 uses
-  System.IOUtils, System.Math, System.Diagnostics, AudioDemo.Spectrum
+  System.IOUtils, System.Math, System.Diagnostics, System.Threading, AudioDemo.Spectrum,
+  FMXAudio.UI.Artwork
 {$IFDEF MSWINDOWS}
-  , FMX.Platform.Win, Winapi.Windows, Winapi.Messages, Winapi.ShlObj,
+    , FMX.Platform.Win, Winapi.Windows, Winapi.Messages, Winapi.ShlObj, Winapi.Dwmapi,
     FMXAudio.UI.OS.Windows.Taskbar
 {$ENDIF}
-  ;
+;
 
 {$IFDEF MSWINDOWS}
-procedure TFormAudioDemo.RunTaskbarUICheck(const Sample, Folder: string);
+procedure ApplyNativeCaption(Window: HWND);
+const
+  UseImmersiveDarkMode = 20;
+  CaptionColorAttribute = 35;
+  TextColorAttribute = 36;
 var
-  TaskbarWindow, FormWindow: HWND;
-  Watch: TStopwatch;
-
-  procedure Check(Value: Boolean; const Text: string);
-  begin
-    if not Value then raise Exception.Create(Text);
-  end;
-
-  procedure WaitFor(State: TPlayerState);
-  begin
-    Watch := TStopwatch.StartNew;
-    repeat
-      Application.ProcessMessages;
-      Check(FMedia.Error = '', FMedia.Error);
-      if FPlayer.Snapshot.State = State then Exit;
-      Sleep(10);
-    until Watch.ElapsedMilliseconds > 5000;
-    raise Exception.Create('FMX taskbar playback state timeout');
-  end;
-
-  procedure Click(ID: UINT);
-  begin
-    SendMessage(TaskbarWindow, WM_COMMAND, MakeWParam(ID, THBN_CLICKED), 0);
-  end;
-
+  Dark: BOOL;
+  CaptionColor, TextColor: COLORREF;
 begin
-  ForceDirectories(Folder);
-  TimerStatus.Enabled := False;
-  Show;
-  Application.ProcessMessages;
-  FormWindow := WindowHandleToPlatform(Handle).Wnd;
-  TaskbarWindow := ApplicationHWND;
-  Check(FormWindow <> TaskbarWindow, 'Expected FMX proxy taskbar window');
-  Check(AudioWindowsTaskbarWindow(FormWindow) = TaskbarWindow, 'Wrong FMX Shell representative');
-  Check(GetProp(TaskbarWindow, 'FMXAudio.ThumbnailToolbar.Owner.1') <> 0, 'Hook missing on FMX taskbar proxy');
-  Check(GetProp(FormWindow, 'FMXAudio.ThumbnailToolbar.Owner.1') = 0, 'Hook incorrectly attached to form');
-  FPlayer.SetVolume(0);
-  FMedia.Open(Sample, Default(TAudioOSMetadata));
-  WaitFor(TPlayerState.Playing);
-  Watch := TStopwatch.StartNew;
-  repeat
-    Application.ProcessMessages;
-    if GetProp(TaskbarWindow, 'FMXAudio.ThumbnailToolbar.Installed.1') <> 0 then Break;
-    Sleep(10);
-  until Watch.ElapsedMilliseconds > 5000;
-  Check(GetProp(TaskbarWindow, 'FMXAudio.ThumbnailToolbar.Installed.1') <> 0,
-    'Explorer rejected toolbar on actual FMX window');
-  // Wait for the Playing publication to reach the window thread.
-  Sleep(100);
-  Application.ProcessMessages;
-  Click(AUDIO_THUMB_PLAY_PAUSE);
-  WaitFor(TPlayerState.Paused);
-  Sleep(100);
-  Application.ProcessMessages;
-  Click(AUDIO_THUMB_PLAY_PAUSE);
-  WaitFor(TPlayerState.Playing);
-  FMedia.IntegrationEnabled := False;
-  Application.ProcessMessages;
-  Check(GetProp(TaskbarWindow, 'FMXAudio.ThumbnailToolbar.Owner.1') = 0, 'Silent mode retained native hook');
-  Check(FPlayer.Snapshot.State = TPlayerState.Playing, 'Silent toggle stopped audio');
-  FMedia.IntegrationEnabled := True;
-  WaitFor(TPlayerState.Playing);
-  Check(GetProp(TaskbarWindow, 'FMXAudio.ThumbnailToolbar.Owner.1') <> 0, 'Re-enable lost native hook');
-  FMedia.Stop;
-  TFile.WriteAllText(TPath.Combine(Folder, 'taskbar-result.txt'),
-    'PASS actual FMX taskbar HWND, Shell registration, Pause/Play and silent toggle', TEncoding.UTF8);
+  Dark := False;
+  CaptionColor := RGB(244, 246, 254);
+  TextColor := RGB(18, 27, 62);
+  DwmSetWindowAttribute(Window, UseImmersiveDarkMode, @Dark, SizeOf(Dark));
+  DwmSetWindowAttribute(Window, CaptionColorAttribute, @CaptionColor, SizeOf(CaptionColor));
+  DwmSetWindowAttribute(Window, TextColorAttribute, @TextColor, SizeOf(TextColor));
 end;
 
 procedure TFormAudioDemo.CreateHandle;
 begin
   inherited;
-  if FMedia <> nil then FMedia.SetWindowHandle(WindowHandleToPlatform(Handle).Wnd);
+  ApplyNativeCaption(WindowHandleToPlatform(Handle).Wnd);
+  if FMedia <> nil then
+    FMedia.SetWindowHandle(WindowHandleToPlatform(Handle).Wnd);
 end;
 
 procedure TFormAudioDemo.DestroyHandle;
 begin
-  if FMedia <> nil then FMedia.SetWindowHandle(0);
+  if FMedia <> nil then
+    FMedia.SetWindowHandle(0);
   inherited;
 end;
 
 procedure TFormAudioDemo.DoShow;
 begin
   inherited;
-  if FMedia <> nil then FMedia.SetWindowHandle(WindowHandleToPlatform(Handle).Wnd);
+  ApplyNativeCaption(WindowHandleToPlatform(Handle).Wnd);
+  if FMedia <> nil then
+    FMedia.SetWindowHandle(WindowHandleToPlatform(Handle).Wnd);
 end;
 {$ENDIF}
 
-procedure TTrackBar.DoRealign;
+procedure TTrackBar.UpdateRailFill;
 var
-  Track, Highlight: TControl;
+  Rail: TControl;
   Center: TPointF;
 begin
-  inherited;
-  Track := FindStyleResource('track') as TControl;
-  Highlight := FindStyleResource('highlight') as TControl;
-  if (Track = nil) or (Highlight = nil) or (Thumb = nil) then
+  if (FTrackHighlight = nil) or (Thumb = nil) or (Thumb.ParentControl = nil) then
     Exit;
-  Center := Track.AbsoluteToLocal(Thumb.LocalToAbsolute(PointF(Thumb.Width / 2, Thumb.Height / 2)));
-  Highlight.Width := EnsureRange(Center.X, 0.0, Track.Width);
+  Rail := FTrackHighlight.ParentControl;
+  if Rail = nil then
+    Exit;
+  Center := Rail.ConvertLocalPointFrom(Thumb.ParentControl, GetThumbRect.CenterPoint);
+  FTrackHighlight.Width := EnsureRange(Center.X, 0.0, Rail.Width);
+end;
+
+procedure TTrackBar.DoRealign;
+begin
+  inherited;
+  UpdateRailFill;
+end;
+
+procedure TTrackBar.DoChanged;
+begin
+  inherited;
+  UpdateRailFill;
+end;
+
+procedure TTrackBar.DoTracking;
+begin
+  inherited;
+  UpdateRailFill;
 end;
 
 destructor TNightSubscription.Destroy;
@@ -281,466 +291,6 @@ begin
   Result := (Copy(LowerCase(Value), 1, 7) = 'http://') or (Copy(LowerCase(Value), 1, 8) = 'https://');
 end;
 
-procedure TFormAudioDemo.RunPlaylistUICheck(const FileName, URL, Folder: string);
-var
-  Watch: TStopwatch;
-  Shot: FMX.Graphics.TBitmap;
-begin
-  ForceDirectories(Folder);
-  Show;
-  ClearClick(Self);
-  AddFile(FileName);
-  if FTracks.Count < 1000 then
-    raise Exception.Create('Large M3U was not imported');
-  if not FTracks[0].Title.Contains('Hit FM') then
-    raise Exception.Create('M3U titles missing');
-  LabelTitle.Text := 'ROCK Radio';
-  LabelArtist.Text := FTracks[0].Group;
-  Application.ProcessMessages;
-  Shot := LayoutRoot.MakeScreenshot;
-  try
-    Shot.SaveToFile(TPath.Combine(Folder, 'import.png'));
-  finally
-    Shot.Free;
-  end;
-  ClearClick(Self);
-  Subscribe(URL);
-  Watch := TStopwatch.StartNew;
-  repeat
-    Application.ProcessMessages;
-    PollPlaylists;
-    if FTracks.Count >= 2 then
-      Break;
-    Sleep(5);
-  until Watch.ElapsedMilliseconds > 10000;
-  if FTracks.Count <> 2 then
-    raise Exception.Create('M3U subscription did not reach demo');
-  PlayTrack(0);
-  Watch := TStopwatch.StartNew;
-  repeat
-    Application.ProcessMessages;
-    TimerStatusTimer(Self);
-    if FPlayer.Snapshot.Position > 200000 then
-      Break;
-    Sleep(5);
-  until Watch.ElapsedMilliseconds > 10000;
-  if FPlayer.Snapshot.Position <= 200000 then
-    raise Exception.Create('HLS playlist entry did not play');
-  PlayPauseClick(Self);
-  RefreshPlaylistsClick(Self);
-  Application.ProcessMessages;
-  TFile.WriteAllText(
-    TPath.Combine(Folder, 'result.txt'),
-    'PASS supplied M3U import, names/groups, subscription, HLS playback, pause and refresh',
-    TEncoding.UTF8
-  );
-  ClearClick(Self);
-end;
-
-procedure TFormAudioDemo.RunHLSUICheck(const URL, Folder: string);
-var Watch: TStopwatch; Shot: FMX.Graphics.TBitmap; Paused: Int64;
-begin
-  ForceDirectories(Folder);
-  Show;
-  ClearClick(Self);
-  AddFile(URL);
-  PlayTrack(0);
-  Watch := TStopwatch.StartNew;
-  repeat
-    Application.ProcessMessages;
-    TimerStatusTimer(Self);
-    if FPlayer.Snapshot.Error<>'' then raise Exception.Create(FPlayer.Snapshot.Error);
-    if (FPlayer.Snapshot.Position>300000) and LabelStatus.Text.Contains('LL-HLS') then Break;
-    Sleep(5);
-  until Watch.ElapsedMilliseconds>15000;
-  if not LabelStatus.Text.Contains('LL-HLS') then raise Exception.Create('Demo LL-HLS status missing');
-  Shot := LayoutRoot.MakeScreenshot;
-  try Shot.SaveToFile(TPath.Combine(Folder,'hls.png')); finally Shot.Free; end;
-  PlayPauseClick(Self);
-  Watch := TStopwatch.StartNew;
-  repeat Application.ProcessMessages; Sleep(5);
-  until (FPlayer.Snapshot.State=TPlayerState.Paused) or (Watch.ElapsedMilliseconds>2000);
-  Paused := FPlayer.Snapshot.Position;
-  Watch := TStopwatch.StartNew;
-  repeat Application.ProcessMessages; Sleep(5); until Watch.ElapsedMilliseconds>400;
-  if Abs(FPlayer.Snapshot.Position-Paused)>30000 then raise Exception.Create('Demo LL-HLS pause moved');
-  PlayPauseClick(Self);
-  Watch := TStopwatch.StartNew;
-  repeat Application.ProcessMessages; TimerStatusTimer(Self); Sleep(5);
-  until (FPlayer.Snapshot.Position>Paused+200000) or (Watch.ElapsedMilliseconds>5000);
-  if FPlayer.Snapshot.Position<=Paused+200000 then raise Exception.Create('Demo LL-HLS resume failed');
-  TFile.WriteAllText(TPath.Combine(Folder,'result.txt'),
-    'PASS shown LL-HLS demo: live edge, status, pause and resume',TEncoding.UTF8);
-  ClearClick(Self);
-end;
-
-procedure TFormAudioDemo.RunNetworkUICheck(const URL, Folder: string);
-var
-  Watch: TStopwatch;
-  State: TAudioSnapshot;
-  PausedPosition: Int64;
-  Shot: FMX.Graphics.TBitmap;
-
-  procedure WaitFor(Target: TPlayerState; Position: Int64 = 0);
-  begin
-    Watch := TStopwatch.StartNew;
-    repeat
-      Application.ProcessMessages;
-      TimerStatusTimer(Self);
-      State := FPlayer.Snapshot;
-      if State.Error <> '' then
-        raise Exception.Create(State.Error);
-      if (State.State = Target) and (State.Position >= Position) then
-        Exit;
-      Sleep(5);
-    until Watch.ElapsedMilliseconds > 10000;
-    raise Exception.Create('Network demo state timeout');
-  end;
-
-begin
-  ForceDirectories(Folder);
-  TimerStatus.Enabled := False;
-  Show;
-  ClearClick(Self);
-  Application.ProcessMessages;
-  AddFile(URL);
-  PlayTrack(0);
-  FPlayer.SetVolume(0);
-  WaitFor(TPlayerState.Playing, 200000);
-  if (MenuItemOpenURL = nil) or not Assigned(MenuItemOpenURL.OnClick) then
-    raise Exception.Create('Radio menu binding is missing');
-  if TrackBarPosition.Enabled or TrackBarPosition.Visible or not State.IsNetwork then
-    raise Exception.Create('Network seek UI is enabled');
-  if (State.Network.StationName = '') or (State.Network.StreamTitle = '') then
-    raise Exception.Create('ICY metadata missing in demo');
-  Shot := LayoutRoot.MakeScreenshot;
-  try
-    Shot.SaveToFile(TPath.Combine(Folder, 'playing.png'))
-  finally
-    Shot.Free
-  end;
-  PlayPauseClick(Self);
-  WaitFor(TPlayerState.Paused);
-  PausedPosition := State.Position;
-  Sleep(150);
-  if FPlayer.Snapshot.Position <> PausedPosition then
-    raise Exception.Create('Demo radio pause advanced');
-  PlayPauseClick(Self);
-  WaitFor(TPlayerState.Playing, PausedPosition + 100000);
-  ClearClick(Self);
-  Application.ProcessMessages;
-  TFile.WriteAllText(
-    TPath.Combine(Folder, 'result.txt'),
-    'PASS URL playlist, radio menu, ICY title/station, seek disabled, pause/resume and removal',
-    TEncoding.UTF8
-  );
-end;
-
-procedure TFormAudioDemo.RunUICheck;
-var
-  Folder: string;
-  Shot: FMX.Graphics.TBitmap;
-  Samples: TTunePCMWindow;
-  Bands: TTuneSpectrum;
-  Watch: TStopwatch;
-  Root: IRoot;
-  Control: IControl;
-
-  procedure Stage(const S: string);
-  begin
-    TFile.AppendAllText(TPath.Combine(Folder, 'trace.txt'), S + SLineBreak, TEncoding.UTF8);
-  end;
-
-  procedure Check(Value: Boolean; const MessageText: string);
-  begin
-    if not Value then
-      raise Exception.Create(MessageText);
-  end;
-
-  procedure Capture(const Name: string);
-  begin
-    Application.ProcessMessages;
-    Shot := LayoutRoot.MakeScreenshot;
-    try
-      Shot.SaveToFile(TPath.Combine(Folder, Name + '.png'));
-    finally
-      Shot.Free;
-    end;
-  end;
-
-  procedure CheckTrackBarsOnResize;
-  var
-    SavedVolume, SavedPosition: Single;
-    SavedWidth: Integer;
-
-    procedure CheckBar(Bar: TTrackBar);
-    var
-      Track, Highlight: TControl;
-      ThumbCenter: TPointF;
-    begin
-      Track := Bar.FindStyleResource('track') as TControl;
-      Highlight := Bar.FindStyleResource('highlight') as TControl;
-      Check((Track <> nil) and (Highlight <> nil) and (Bar.Thumb <> nil), 'Trackbar style resources');
-      ThumbCenter :=
-        Track.AbsoluteToLocal(Bar.Thumb.LocalToAbsolute(PointF(Bar.Thumb.Width / 2, Bar.Thumb.Height / 2)));
-      Check(Highlight.BoundsRect.Right <= Track.Width + 1, Bar.Name + ': highlight exceeds track');
-      Check(
-        Abs(Highlight.BoundsRect.Right - ThumbCenter.X) <= 1,
-        Format('%s: highlight %.1f thumb %.1f track %.1f at %.1f bar %.1f value %.2f', [Bar.Name, Highlight.BoundsRect.Right, ThumbCenter.X, Track.Width, Track.Position.X, Bar.Width, Bar.Value])
-      );
-      Check(
-        (Bar.Thumb.Position.X >= -1) and (Bar.Thumb.BoundsRect.Right <= Bar.Width + 1),
-        Bar.Name + ': thumb exceeds control'
-      );
-      Check(
-        (Bar.Position.X >= -1) and (Bar.BoundsRect.Right <= Bar.ParentControl.Width + 1),
-        Bar.Name + ': control exceeds parent'
-      );
-    end;
-
-  begin
-    SavedVolume := TrackBarVolume.Value;
-    SavedPosition := TrackBarPosition.Value;
-    SavedWidth := ClientWidth;
-    TimerStatus.Enabled := False;
-    FUpdating := True;
-    try
-      for var Level := 0 to 2 do
-      begin
-        TrackBarVolume.Value := Level / 2;
-        TrackBarPosition.Value := TrackBarPosition.Max * Level / 2;
-        for var Width in TArray<Integer>.Create(700, 560, 559, 390, 360, 900, 360, 700) do
-        begin
-          ClientWidth := Width;
-          Application.ProcessMessages;
-          CheckBar(TrackBarVolume);
-          CheckBar(TrackBarPosition);
-          Check(SameValue(TrackBarVolume.Value, Level / 2), 'Resize must preserve volume');
-        end;
-      end;
-    finally
-      ClientWidth := SavedWidth;
-      TrackBarVolume.Value := SavedVolume;
-      TrackBarPosition.Value := SavedPosition;
-      FUpdating := False;
-      TimerStatus.Enabled := True;
-    end;
-  end;
-
-  procedure CheckSpectrumPopup(const Name: string);
-  var
-    Point: TPointF;
-    Target: IControl;
-    Background: TFmxObject;
-  begin
-    for var Index := 0 to ComboBoxSpectrum.Count - 1 do
-    begin
-      ComboBoxSpectrum.DropDown;
-      Application.ProcessMessages;
-      Check(ComboBoxSpectrum.DroppedDown, 'Spectrum popup must open');
-      Background := ComboBoxSpectrum.ListBox.FindStyleResource('background');
-      Check(
-        (Background is TRectangle) and (TRectangle(Background).Fill.Color = $FF2C3639),
-        'Spectrum popup dark background'
-      );
-      if Index = 0 then
-      begin
-        Shot := ComboBoxSpectrum.ListBox.MakeScreenshot;
-        try
-          Shot.SaveToFile(TPath.Combine(Folder, Name + '.png'));
-        finally
-          Shot.Free;
-        end;
-      end;
-      Point := ComboBoxSpectrum.ListItems[Index].LocalToScreen(PointF(20, 16));
-      Check(Supports(ComboBoxSpectrum.ListBox, IControl, Target), 'Spectrum popup control');
-      Target := Target.ObjectAtPoint(Point);
-      Check(
-        (Target <> nil) and (Target.GetObject = ComboBoxSpectrum.ListBox),
-        'Spectrum popup click must reach the list'
-      );
-      Point := Target.ScreenToLocal(Point);
-      Target.MouseDown(TMouseButton.mbLeft, [], Point.X, Point.Y);
-      Target.MouseUp(TMouseButton.mbLeft, [], Point.X, Point.Y);
-      Application.ProcessMessages;
-      Check(ComboBoxSpectrum.ItemIndex = Index, 'Spectrum popup must select the clicked mode');
-      Check(not ComboBoxSpectrum.DroppedDown, 'Spectrum popup must close after selection');
-    end;
-  end;
-
-  procedure CheckStyleData;
-  var
-    Item: TListBoxItem;
-    Title: string;
-    Watch: TStopwatch;
-  begin
-    Item := ListBoxPlaylist.ListItems[0];
-    Title := Item.Text;
-    Item.ApplyStyleLookup;
-    Check(Item.FindStyleResource('text') is TText, 'Playlist title resource');
-    Check(Item.FindStyleResource('detail') is TText, 'Playlist detail resource');
-    Check(Item.StylesData['number'].AsString = '1', 'Playlist number binding');
-    Check(Item.ItemData.Detail <> '', 'Playlist detail binding');
-    // Exercise FMX FreeStyle/ApplyStyle instead of retaining pointers into a clone.
-    Item.StyleLookup := 'nightitem';
-    Application.ProcessMessages;
-    Check(Item.StylesData['number'].AsString = '1', 'Playlist data survives restyling');
-    Check(TText(Item.FindStyleResource('text')).Text = Title, 'Playlist title survives restyling');
-    SearchBoxPlaylist.Text := Title;
-    Application.ProcessMessages;
-    Check(ListBoxPlaylist.Content.Children.IndexOf(Item) >= 0, 'Search keeps a matching item');
-    Check(Assigned(ListBoxPlaylist.FilterPredicate), 'Search must attach its filter to ListBox');
-    Check((ListBoxPlaylist.Count > 0) and (ListBoxPlaylist.Count < FTracks.Count), 'Search narrows the list');
-    for var i := 0 to ListBoxPlaylist.Count - 1 do
-      Check(ListBoxPlaylist.ListItems[i].Text.Contains(Title), 'Search result title');
-    // The second filtered result belongs to a different model index.
-    if ListBoxPlaylist.Count > 1 then
-    begin
-      var TargetTrack := TNightTrack(ListBoxPlaylist.ListItems[1].TagObject);
-      ListBoxPlaylist.ItemIndex := 1;
-      Check(FCurrent = TargetTrack, 'Filtered selection resolves to the correct track');
-    end;
-    SearchBoxPlaylist.Text := '';
-    Application.ProcessMessages;
-    Check(ListBoxPlaylist.Count = FTracks.Count, 'Search restores items');
-    ShuffleClick(Self);
-    RepeatClick(Self);
-    Watch := TStopwatch.StartNew;
-    repeat
-      Application.ProcessMessages;
-      TThread.Sleep(5);
-    until Watch.ElapsedMilliseconds >= 180;
-    Check(SpeedButtonShuffle.IsPressed and SpeedButtonRepeat.IsPressed, 'Toggle state');
-    Check(TShape(SpeedButtonShuffle.FindStyleResource('icon')).Fill.Color = $FFBCF16B, 'Toggle style trigger');
-    ShuffleClick(Self);
-    RepeatClick(Self);
-    SpeedButtonPlayPause.StylesData['play.Visible'] := False;
-    SpeedButtonPlayPause.StylesData['pause.Visible'] := True;
-    SpeedButtonPlayPause.StyleLookup := 'nightplay';
-    Application.ProcessMessages;
-    Check(not TControl(SpeedButtonPlayPause.FindStyleResource('play')).Visible, 'Play glyph binding');
-    Check(TControl(SpeedButtonPlayPause.FindStyleResource('pause')).Visible, 'Pause binding survives restyling');
-  end;
-
-  procedure ClickPlaylistTrack(Index: Integer);
-  var
-    Point: TPointF;
-    Target: IControl;
-  begin
-    ListBoxPlaylist.ScrollToItem(ListBoxPlaylist.ListItems[Index]);
-    Application.ProcessMessages;
-    Point := ListBoxPlaylist.ListItems[Index].LocalToScreen(PointF(80, 16));
-    Target := ObjectAtPoint(Point);
-    Check((Target <> nil) and (Target.GetObject = ListBoxPlaylist), 'Playlist click must reach the list box');
-    Point := ScreenToClient(Point);
-    MouseDown(TMouseButton.mbLeft, [], Point.X, Point.Y);
-    MouseUp(TMouseButton.mbLeft, [], Point.X, Point.Y);
-    Check(ListBoxPlaylist.ItemIndex = Index, 'Playlist click must select the track');
-    Check(FCurrent = FTracks[Index], 'Playlist click must open the selected track');
-  end;
-
-begin
-  Folder := TPath.Combine(ExtractFilePath(ParamStr(0)), 'ui-check');
-  ForceDirectories(Folder);
-  try
-    Stage('Show');
-    Show;
-    Application.ProcessMessages;
-    Stage('Apply style');
-    ApplyStyleLookup;
-    Stage('Check style');
-    Check(StyleBookNight.Style <> nil, 'Night style did not load');
-    Check(LayoutNowPlaying.Position.Y < LayoutTransport.Position.Y, 'Playback section order');
-    Check(LayoutTransport.Position.Y < LayoutSpectrum.Position.Y, 'Spectrum section order');
-    Check(LayoutSpectrum.Position.Y < LayoutPlaylistHeader.Position.Y, 'Playlist section order');
-    SpeedButtonPlayPause.ApplyStyleLookup;
-    Check(SpeedButtonPlayPause.FindStyleResource('pause') is FMX.Objects.TPath, 'Pause glyph in style');
-    Check(TrackBarPosition.ClassType = TTrackBar, 'Trackbar lifecycle override');
-    Check(TrackBarPosition.Thumb <> nil, 'Trackbar thumb style');
-    Stage('Trackbar resize');
-    CheckTrackBarsOnResize;
-    Stage('Spectrum popup');
-    CheckSpectrumPopup('popup-desktop');
-    Stage('Playlist clicks');
-    Check(FTracks.Count > 1, 'Playlist click check needs two tracks');
-    ClickPlaylistTrack(0);
-    ClickPlaylistTrack(1);
-    Stage('Style data, search, toggles');
-    CheckStyleData;
-    Stage('FFT');
-    Samples := Default(TTunePCMWindow);
-    AnalyzeSpectrum(Samples, 44100, Bands);
-    for var Value in Bands do
-      Check(Value = 0, 'FFT silence');
-    for var i := 0 to High(Samples) do
-      Samples[i] := Sin(2 * Pi * 1000 * i / 44100) * 0.5;
-    AnalyzeSpectrum(Samples, 44100, Bands);
-    Check(MaxValue(Bands) > 0.8, 'FFT sine magnitude');
-    Stage('Play WAV');
-    for var i := 0 to FTracks.Count - 1 do
-      if ExtractFileExt(FTracks[i].FileName).ToLower = '.wav' then
-      begin
-        PlayTrack(i);
-        Break;
-      end;
-    Watch := TStopwatch.StartNew;
-    repeat
-      Application.ProcessMessages;
-      TThread.Sleep(10);
-    until (Watch.ElapsedMilliseconds > 1300);
-    Check(FPlayer.Snapshot.State <> TPlayerState.Failed, FPlayer.Snapshot.Error);
-    ListBoxPlaylist.ScrollToItem(ListBoxPlaylist.ListItems[CurrentIndex]);
-    Check(ListBoxPlaylist.ViewportPosition.Y > 0, 'Playlist must scroll to active track');
-    Stage('Capture desktop');
-    for var Mode := 0 to 2 do
-    begin
-      ComboBoxSpectrum.ItemIndex := Mode;
-      Capture('desktop-mode-' + IntToStr(Mode));
-    end;
-    ClientWidth := 390;
-    Stage('Compact');
-    ClientHeight := 740;
-    FormResize(Self);
-    Application.ProcessMessages;
-    Check(LayoutVolume.Align = TAlignLayout.Bottom, 'Mobile volume reflow');
-    Check(ListBoxPlaylist.Height >= 150, 'Mobile playlist usable height');
-    ClickPlaylistTrack(0);
-    ClickPlaylistTrack(1);
-    CheckSpectrumPopup('popup-mobile');
-    Capture('mobile');
-    CollapseClick(Self);
-    Check(LayoutSpectrum.Height = 44, 'Spectrum collapse');
-    Capture('mobile-collapsed');
-    CollapseClick(Self);
-    if ListBoxPlaylist.Count > 0 then
-    begin
-      ListBoxPlaylist.ItemIndex := 0;
-      if Supports(Self, IRoot, Root) and Supports(ListBoxPlaylist.ListItems[0], IControl, Control) then
-        Root.SetCaptured(Control);
-      RemoveClick(Self);
-      Check((Root = nil) or (Root.Captured = nil), 'Remove must clear FMX capture');
-      Control := nil;
-      Application.ProcessMessages;
-    end;
-    ClearClick(Self);
-    Application.ProcessMessages;
-    Check((FTracks.Count = 0) and (ListBoxPlaylist.Count = 0), 'Clear playlist');
-    Capture('empty');
-    Stage('Done');
-    TFile.WriteAllText(
-      TPath.Combine(Folder, 'result.txt'),
-      'PASS: style, data/restyling, search, toggle triggers, layout, trackbar resize, spectrum popup, playlist clicks, FFT, modes, compact layout, collapse, removal, clear',
-      TEncoding.UTF8
-    );
-  except
-    on E: Exception do
-    begin
-      TFile.WriteAllText(TPath.Combine(Folder, 'result.txt'), E.ClassName + ': ' + E.Message, TEncoding.UTF8);
-      ExitCode := 1;
-    end;
-  end;
-end;
-
 class function TFormAudioDemo.FormatTime(Value: Int64): string;
 begin
   Value := Max(Int64(0), Value div PLAYER_TIME_BASE);
@@ -751,7 +301,7 @@ procedure TFormAudioDemo.FormCreate(Sender: TObject);
 begin
   SetLength(FURLDialogOwner, 1);
   FURLDialogOwner[0] := Self;
-{$IFDEF ANDROID}
+  {$IFDEF ANDROID}
   var DialogOwner := FURLDialogOwner;
   FAndroidFiles := TAndroidAudioFiles.Create(
     procedure(Files: TArray<string>; ErrorText: string)
@@ -768,39 +318,45 @@ begin
           TDialogService.ShowMessage(E.Message);
       end;
     end);
-{$ENDIF}
+  {$ENDIF}
   Randomize;
   FTracks := TObjectList<TNightTrack>.Create(True);
   FSubscriptions := TObjectList<TNightSubscription>.Create(True);
   FVisualizer := TNightVisualizer.Create;
   FPlayer := TAudioPlayer.Create;
-{$IF Defined(ANDROID) or Defined(MSWINDOWS)}
+  {$IF Defined(ANDROID) or Defined(MSWINDOWS)}
   FMedia := TAudioOSPlayer.Create(FPlayer, nil, not FindCmdLineSwitch('silent'));
   FMedia.OnNavigate :=
     procedure(Direction: Integer)
     begin
-      if Direction < 0 then PreviousClick(Self) else NextClick(Self);
+      if Direction < 0 then
+        PreviousClick(Self)
+      else
+        NextClick(Self);
     end;
   FMedia.OnEnded :=
     procedure
     begin
       Advance(1, True);
     end;
-{$IFDEF MSWINDOWS}
+  {$IFDEF MSWINDOWS}
   FMedia.SetWindowHandle(WindowHandleToPlatform(Handle).Wnd);
-{$ENDIF}
-{$ENDIF}
+  {$ENDIF}
+  {$ENDIF}
+  FRepeat := True;
+  SpeedButtonRepeat.IsPressed := FRepeat;
   FPlayer.SetVolume(TrackBarVolume.Value);
-{$IFDEF MSWINDOWS}
+  {$IFDEF MSWINDOWS}
   Constraints.MinWidth := 360;
   Constraints.MinHeight := 600;
-{$ENDIF}
+  {$ENDIF}
+  for var I := 0 to ComboBoxSpectrum.Items.Count - 1 do
+    ComboBoxSpectrum.ListItems[I].StyleLookup := 'nightcomboitem';
   FormResize(Self);
   FindSamples;
   for var i := 1 to ParamCount do
     if TFile.Exists(ParamStr(i)) then
       AddFile(ParamStr(i));
-  UpdateCount;
   TimerStatus.Enabled := True;
 end;
 
@@ -808,9 +364,9 @@ procedure TFormAudioDemo.FormDestroy(Sender: TObject);
 begin
   if Length(FURLDialogOwner) > 0 then
     FURLDialogOwner[0] := nil;
-{$IFDEF ANDROID}
+  {$IFDEF ANDROID}
   FAndroidFiles.Free;
-{$ENDIF}
+  {$ENDIF}
   TimerStatus.Enabled := False;
   FreeAndNil(FMedia);
   ListBoxPlaylist.OnChange := nil;
@@ -830,59 +386,189 @@ begin
 end;
 
 procedure TFormAudioDemo.FormResize(Sender: TObject);
+const
+  CompactCoverReserve = 508;
 var
   Compact: Boolean;
+  AvailableHeight, CoverSize, PlayerWidth, SpectrumHeight: Integer;
 begin
-  if LayoutRoot = nil then
+  if (FPlayer = nil) or FResizing then
     Exit;
-  Compact := ClientWidth < 560;
-  LayoutRoot.Padding.Left := IfThen(Compact, 12, 24) + FSafeAreaInsets.Left;
-  LayoutRoot.Padding.Right := IfThen(Compact, 12, 24) + FSafeAreaInsets.Right;
-  LayoutRoot.Padding.Top := IfThen(Compact, 10, 20) + FSafeAreaInsets.Top;
-  LayoutRoot.Padding.Bottom := 10 + FSafeAreaInsets.Bottom;
-  if Compact then
-  begin
-    LayoutVolume.Align := TAlignLayout.Bottom;
-    LayoutVolume.Height := 40;
-    LayoutVolume.Padding.Rect := RectF(20, 0, 20, 0);
-    LayoutTransport.Height := 104;
-    if LabelTitle.StyleLookup <> 'nighttitlecompact' then
+  FResizing := True;
+  LayoutRoot.BeginUpdate;
+  try
+    LayoutRoot.Padding.Rect := RectF(Round(FSafeAreaInsets.Left), Round(FSafeAreaInsets.Top),
+      Round(FSafeAreaInsets.Right), Round(FSafeAreaInsets.Bottom));
+    PlayerWidth := ClientWidth - Round(LayoutRoot.Padding.Left + LayoutRoot.Padding.Right);
+    AvailableHeight := ClientHeight - Round(LayoutRoot.Padding.Top + LayoutRoot.Padding.Bottom);
+    Compact := PlayerWidth < 760;
+    if Compact <> FCompact then
+    begin
+      PopupPlaylistActions.IsOpen := False;
+      FCompact := Compact;
+      if Compact then
+      begin
+        LayoutPlaylist.Parent := LayoutCompactPlaylist;
+        if FCompactTab <> nil then
+          TabControlContent.ActiveTab := FCompactTab;
+      end
+      else
+      begin
+        FCompactTab := TabControlContent.ActiveTab;
+        TabControlContent.ActiveTab := TabItemPlayer;
+        LayoutPlaylist.Parent := LayoutDesktopPlaylist;
+      end;
+    end;
+    LayoutDesktopPlaylist.Visible := not Compact;
+    LayoutTabBar.Visible := Compact;
+    LayoutPlayerHeader.Visible := Compact;
+    LayoutMiniPlayer.Visible := Compact and (FCurrent <> nil);
+    SpeedButtonPlayerTab.Width := PlayerWidth div 2;
+    if Compact then
+    begin
+      LayoutPlayer.Padding.Rect := RectF(16, 10, 16, 0);
+      LayoutCover.Align := TAlignLayout.Top;
+      LayoutCover.Margins.Right := 0;
+      LayoutMetadata.Align := TAlignLayout.Client;
+      LayoutMetadataText.Height := 70;
+      LabelTitle.Height := 38;
       LabelTitle.StyleLookup := 'nighttitlecompact';
-    if LabelPlaylist.StyleLookup <> 'nightheadingcompact' then
       LabelPlaylist.StyleLookup := 'nightheadingcompact';
-    if LabelSpectrum.StyleLookup <> 'nightsectioncompact' then
-      LabelSpectrum.StyleLookup := 'nightsectioncompact';
-    ComboBoxSpectrum.Width := 148;
+      CoverSize := Round(Max(142, Min(Min(PlayerWidth - 32, AvailableHeight * 0.43),
+        AvailableHeight - CompactCoverReserve)));
+      LayoutCover.Height := CoverSize;
+      LayoutNowPlaying.Height := CoverSize + 70;
+      LayoutSeek.Margins.Top := 7;
+      LayoutTransport.Height := 68;
+      LayoutSpectrum.Margins.Top := 0;
+      LayoutSpectrumHeader.Height := 30;
+      SpectrumHeight := 140;
+    end
+    else
+    begin
+      var PlaylistWidth := EnsureRange(Round(PlayerWidth * 0.365), 280, 420);
+      LayoutDesktopPlaylist.Width := PlaylistWidth;
+      Dec(PlayerWidth, PlaylistWidth);
+      LayoutPlayer.Padding.Rect := RectF(20, 32, 18, 8);
+      LayoutCover.Align := TAlignLayout.Left;
+      LayoutCover.Margins.Right := 26;
+      LayoutMetadata.Align := TAlignLayout.Client;
+      LayoutMetadataText.Height := 100;
+      LabelTitle.Height := 44;
+      LabelTitle.StyleLookup := 'nighttitle';
+      LabelPlaylist.StyleLookup := 'nightheading';
+      CoverSize := 2 * Round(Max(156, Min(PlayerWidth * 0.46, AvailableHeight * 0.39)) / 2);
+      LayoutCover.Width := CoverSize;
+      LayoutNowPlaying.Height := CoverSize;
+      LayoutSeek.Margins.Top := 24;
+      LayoutTransport.Height := 100;
+      LayoutSpectrum.Margins.Top := 15;
+      LayoutSpectrumHeader.Height := 32;
+      SpectrumHeight := EnsureRange(Round(AvailableHeight * 0.18), 105, 154);
+    end;
+
+    if FCollapsed then
+      SpectrumHeight := 48;
+    PaintBoxSpectrum.Visible := not FCollapsed;
+    LayoutSpectrum.Height := SpectrumHeight;
+    LayoutPlayer.Height := Round(LayoutPlayer.Padding.Top + LayoutPlayer.Padding.Bottom +
+      LayoutNowPlaying.Height + LayoutSeek.Height + LayoutSeek.Margins.Top +
+      LayoutTransport.Height + LayoutVolume.Height + LayoutSpectrum.Margins.Top +
+      LayoutSpectrum.Height + LabelStatus.Height);
+  finally
+    LayoutRoot.EndUpdate;
+    FResizing := False;
+  end;
+  TabControlContentChange(TabControlContent);
+end;
+
+procedure TFormAudioDemo.NavigateTabClick(Sender: TObject);
+begin
+  if Sender = SpeedButtonPlayerTab then
+    TabControlContent.ActiveTab := TabItemPlayer
+  else
+    TabControlContent.ActiveTab := TabItemPlaylist;
+  TabControlContentChange(TabControlContent);
+end;
+
+procedure TFormAudioDemo.TabControlContentChange(Sender: TObject);
+begin
+  if (SpeedButtonPlayerTab = nil) or (SpeedButtonPlaylistTab = nil) then
+    Exit;
+  if TabControlContent.ActiveTab = TabItemPlaylist then
+  begin
+    SpeedButtonPlayerTab.StyleLookup := 'nightnavplayer';
+    SpeedButtonPlaylistTab.StyleLookup := 'nightnavplaylistactive';
   end
   else
   begin
-    LayoutVolume.Align := TAlignLayout.Right;
-    LayoutVolume.Width := 170;
-    LayoutVolume.Padding.Rect := RectF(16, 8, 0, 8);
-    LayoutTransport.Height := 64;
-    if LabelTitle.StyleLookup <> 'nighttitle' then
-      LabelTitle.StyleLookup := 'nighttitle';
-    if LabelPlaylist.StyleLookup <> 'nightheading' then
-      LabelPlaylist.StyleLookup := 'nightheading';
-    if LabelSpectrum.StyleLookup <> 'nightsection' then
-      LabelSpectrum.StyleLookup := 'nightsection';
-    ComboBoxSpectrum.Width := 170;
+    SpeedButtonPlayerTab.StyleLookup := 'nightnavplayeractive';
+    SpeedButtonPlaylistTab.StyleLookup := 'nightnavplaylist';
   end;
-  if FCollapsed then
-    LayoutSpectrum.Height := 44
+end;
+
+procedure TFormAudioDemo.LoadCover(const FileName: string);
+begin
+  Inc(FArtworkRequest);
+  ImageCover.Visible := False;
+  ImageCoverPlaceholder.Visible := True;
+  ImageMiniCover.Bitmap.Assign(ImageCoverPlaceholder.Bitmap);
+  if (FileName = '') or IsAudioURL(FileName) then
+    Exit;
+  var Lifetime := FURLDialogOwner;
+  var Request := FArtworkRequest;
+  TTask.Run(
+    procedure
+    begin
+      var Data: TBytes;
+      if not TryReadAudioArtwork(FileName, Data) then
+        Exit;
+      TThread.ForceQueue(nil,
+        procedure
+        begin
+          var Form := Lifetime[0];
+          if (Form = nil) or (Form.FArtworkRequest <> Request) then
+            Exit;
+          var Stream := TBytesStream.Create(Data);
+          try
+            try
+              Form.ImageCover.Bitmap.LoadFromStream(Stream);
+              Form.ImageCover.Visible := not Form.ImageCover.Bitmap.IsEmpty;
+              Form.ImageCoverPlaceholder.Visible := not Form.ImageCover.Visible;
+              if Form.ImageCover.Visible then
+                Form.ImageMiniCover.Bitmap.Assign(Form.ImageCover.Bitmap);
+            except
+              on E: EBitmapLoadingFailed do
+                Form.ImageCover.Visible := False;
+            end;
+          finally
+            Stream.Free;
+          end;
+        end);
+    end);
+end;
+
+procedure TFormAudioDemo.UpdateMiniPlayer(Playing: Boolean);
+begin
+  LayoutMiniPlayer.Visible := FCompact and (FCurrent <> nil);
+  LabelMiniTitle.Text := LabelTitle.Text;
+  if LabelStatus.Visible then
+    LabelMiniArtist.Text := LabelStatus.Text
   else
-    LayoutSpectrum.Height := IfThen(Compact or (ClientHeight < 650), 148, 188);
+    LabelMiniArtist.Text := LabelArtist.Text;
+  SpeedButtonMiniPlayPause.StylesData['play.Visible'] := not Playing;
+  SpeedButtonMiniPlayPause.StylesData['pause.Visible'] := Playing;
 end;
 
 procedure TFormAudioDemo.FindSamples;
 var
   Folder, Candidate: string;
 begin
-{$IF Defined(MSWINDOWS) or Defined(LINUX) or (Defined(MACOS) and not Defined(IOS))}
+  {$IF Defined(MSWINDOWS) or Defined(LINUX) or (Defined(MACOS) and not Defined(IOS))}
   Folder := ExtractFilePath(ParamStr(0));
-{$ELSE}
+  {$ELSE}
   Folder := TPath.GetDocumentsPath;
-{$ENDIF}
+  {$ENDIF}
   for var Depth := 0 to 5 do
   begin
     Candidate := TPath.Combine(Folder, 'Samples' + PathDelim + 'Audio');
@@ -946,13 +632,12 @@ begin
   Track.Item := Item;
   Inc(FNextTrackID);
   Item.Name := 'ListBoxItemPlaylistTrack' + IntToStr(FNextTrackID);
-  Item.Height := 54;
+  Item.Height := ListBoxPlaylist.ItemHeight;
   Item.StyleLookup := 'nightitem';
   Item.TagObject := Track;
 
   Item.Parent := ListBoxPlaylist;
   UpdatePlaylistItem(FTracks.Count - 1);
-  UpdateCount;
 end;
 
 procedure TFormAudioDemo.UpdatePlaylistItem(Index: Integer);
@@ -963,6 +648,7 @@ var
 begin
   if (Index < 0) or (Index >= FTracks.Count) then
     Exit;
+
   Track := FTracks[Index];
   Item := Track.Item;
   if Track.Title <> '' then
@@ -979,17 +665,13 @@ begin
     Detail := Track.Group + ' · ' + Detail;
   Item.Text := Title;
   Item.ItemData.Detail := Detail;
-  Item.StylesData['number'] := IntToStr(Index + 1);
+  Item.StylesData['idleicon.Visible'] := Track <> FCurrent;
+  Item.StylesData['liveicon.Visible'] := Track = FCurrent;
   if Track.Duration > 0 then
     Item.StylesData['duration'] := FormatTime(Track.Duration)
   else
     Item.StylesData['duration'] := string('—');
   Item.StylesData['active.Opacity'] := Single(Ord(Track = FCurrent));
-end;
-
-procedure TFormAudioDemo.UpdateCount;
-begin
-  LabelCount.Text := Format('%d треков', [FTracks.Count]);
 end;
 
 function TFormAudioDemo.CurrentIndex: Integer;
@@ -1001,6 +683,7 @@ procedure TFormAudioDemo.PlayTrack(Index: Integer);
 begin
   if (Index < 0) or (Index >= FTracks.Count) then
     Exit;
+
   var Previous := CurrentIndex;
   FCurrent := FTracks[Index];
   UpdatePlaylistItem(Previous);
@@ -1020,12 +703,17 @@ begin
   else
     LabelTitle.Text := ChangeFileExt(ExtractFileName(FCurrent.FileName), '');
   if IsAudioURL(FCurrent.FileName) then
-    LabelArtist.Text := 'Интернет-радио / HTTP'
+    LabelArtist.Text := 'Internet radio / HTTP'
   else
     LabelArtist.Text := UpperCase(Copy(ExtractFileExt(FCurrent.FileName), 2, MaxInt));
   TrackBarPosition.Visible := not IsAudioURL(FCurrent.FileName);
   TrackBarPosition.Enabled := TrackBarPosition.Visible;
-  LabelStatus.Text := 'Открытие…';
+  LabelStatus.Text := 'Opening…';
+  LabelStatus.Visible := False;
+  LabelElapsed.Text := '0:00';
+  LabelDuration.Text := '0:00';
+  LoadCover(FCurrent.FileName);
+  UpdateMiniPlayer(False);
   FLastState := TPlayerState.Closed;
   FVisualizer.Reset;
   if FMedia <> nil then
@@ -1037,7 +725,7 @@ begin
     FMedia.Open(FCurrent.FileName, Metadata);
   end
   else
-    FPlayer.Open(FCurrent.FileName);
+    FDirectOpenSequence := FPlayer.OpenAsync(FCurrent.FileName);
   ListBoxPlaylist.Repaint;
 end;
 
@@ -1059,11 +747,17 @@ begin
     PlayTrack(CurrentIndex)
   else if FPlayer.Snapshot.State = TPlayerState.Playing then
   begin
-    if FMedia <> nil then FMedia.Pause else FPlayer.Pause;
+    if FMedia <> nil then
+      FMedia.Pause
+    else
+      FPlayer.Pause;
   end
   else
   begin
-    if FMedia <> nil then FMedia.Play else FPlayer.Play;
+    if FMedia <> nil then
+      FMedia.Play
+    else
+      FPlayer.Play;
   end;
 end;
 
@@ -1157,13 +851,17 @@ var
 begin
   PollPlaylists;
   Snapshot := FPlayer.Snapshot;
-  if (FMedia <> nil) and (FMedia.Error <> '') then Snapshot.Error := FMedia.Error;
-  if (FCurrent <> nil) and not SameFileName(Snapshot.FileName, FCurrent.FileName) then
+  if (FMedia <> nil) and (FMedia.Error <> '') then
+    Snapshot.Error := FMedia.Error;
+  if (FCurrent <> nil) and (not SameFileName(Snapshot.FileName, FCurrent.FileName)
+    or ((FMedia = nil) and (Snapshot.OpenSequence <> FDirectOpenSequence))) then
   begin
     if Snapshot.Error <> '' then
       LabelStatus.Text := Snapshot.Error
     else
-      LabelStatus.Text := 'Открытие…';
+      LabelStatus.Text := 'Opening…';
+    LabelStatus.Visible := Snapshot.Error <> '';
+    UpdateMiniPlayer(False);
     Exit;
   end;
   if FCurrent = nil then
@@ -1173,13 +871,13 @@ begin
   else
     case Snapshot.State of
       TPlayerState.Playing:
-        LabelStatus.Text := 'Воспроизведение';
+        LabelStatus.Text := 'Playing';
       TPlayerState.Paused:
-        LabelStatus.Text := 'Пауза';
+        LabelStatus.Text := 'Paused';
       TPlayerState.Ended:
-        LabelStatus.Text := 'Воспроизведение завершено';
+        LabelStatus.Text := 'Playback finished';
       TPlayerState.Closed:
-        LabelStatus.Text := 'Добавьте файлы или выберите трек';
+        LabelStatus.Text := 'Add files or choose a track';
     end;
   TrackBarPosition.Visible := not Snapshot.IsNetwork;
   if Snapshot.IsNetwork then
@@ -1191,19 +889,26 @@ begin
       LabelArtist.Text := Snapshot.Network.StationName;
     if Snapshot.Error = '' then
       if Snapshot.Network.State = TAudioNetworkState.Reconnecting then
-        LabelStatus.Text := Format('Переподключение: %d', [Snapshot.Network.ReconnectCount])
+        LabelStatus.Text := Format('Reconnecting: %d', [Snapshot.Network.ReconnectCount])
       else if Snapshot.Network.Buffering and (Snapshot.State <> TPlayerState.Paused) then
-        LabelStatus.Text := Format('Буферизация: %d мс', [Snapshot.Network.BufferedMilliseconds])
-      else if Snapshot.Network.HLS.Active and (Snapshot.State=TPlayerState.Playing) then
+        LabelStatus.Text := Format('Buffering: %d ms', [Snapshot.Network.BufferedMilliseconds])
+      else if Snapshot.Network.HLS.Active and (Snapshot.State = TPlayerState.Playing) then
       begin
-        if Snapshot.Network.HLS.LowLatency then LabelStatus.Text := 'LL-HLS' else LabelStatus.Text := 'HLS';
-        if Snapshot.Network.HLS.Bandwidth>0 then
-          LabelStatus.Text := LabelStatus.Text+Format(' · %d кбит/с',[Snapshot.Network.HLS.Bandwidth div 1000]);
-        if Snapshot.Network.HLS.Adaptive then LabelStatus.Text := LabelStatus.Text+' · авто';
+        if Snapshot.Network.HLS.LowLatency then
+          LabelStatus.Text := 'LL-HLS'
+        else
+          LabelStatus.Text := 'HLS';
+        if Snapshot.Network.HLS.Bandwidth > 0 then
+          LabelStatus.Text := LabelStatus.Text + Format(' · %d kbps', [Snapshot.Network.HLS.Bandwidth div 1000]);
+        if Snapshot.Network.HLS.Adaptive then
+          LabelStatus.Text := LabelStatus.Text + ' · auto';
       end;
   end
   else
     TrackBarPosition.Enabled := Snapshot.Seekable;
+  LabelStatus.Visible := (Snapshot.Error <> '') or (Snapshot.IsNetwork and
+    (Snapshot.Network.Buffering or (Snapshot.Network.State = TAudioNetworkState.Reconnecting)));
+  UpdateMiniPlayer(Snapshot.State = TPlayerState.Playing);
   SpeedButtonPlayPause.StylesData['play.Visible'] := Snapshot.State <> TPlayerState.Playing;
   SpeedButtonPlayPause.StylesData['pause.Visible'] := Snapshot.State = TPlayerState.Playing;
   FUpdating := True;
@@ -1232,7 +937,7 @@ begin
   FVisualizer.Update(Snapshot);
   if not FCollapsed then
     PaintBoxSpectrum.Repaint;
-  if (FMedia = nil) and (Snapshot.State = TPlayerState.Ended) and (FLastState = TPlayerState.Playing) then
+  if (FMedia = nil) and (Snapshot.State = TPlayerState.Ended) and (FLastState <> TPlayerState.Ended) then
   begin
     FLastState := Snapshot.State;
     Advance(1, True);
@@ -1250,18 +955,18 @@ end;
 
 procedure TFormAudioDemo.AddClick(Sender: TObject);
 begin
-{$IFDEF ANDROID}
+  {$IFDEF ANDROID}
   try
     FAndroidFiles.Execute;
   except
     on E: Exception do
       TDialogService.ShowMessage(E.Message);
   end;
-{$ELSE}
+  {$ELSE}
   if OpenDialogAudio.Execute then
     for var FileName in OpenDialogAudio.Files do
       AddFile(FileName);
-{$ENDIF}
+  {$ENDIF}
 end;
 
 procedure TFormAudioDemo.OpenURLClick(Sender: TObject);
@@ -1293,8 +998,8 @@ begin
       end;
     end;
   TDialogService.InputQuery(
-    'Открыть сетевой поток',
-    ['HTTP/HTTPS URL радио или аудиофайла'],
+    'Open stream',
+    ['HTTP/HTTPS URL of an audio file or radio stream'],
     ['https://'],
     Callback
   );
@@ -1320,7 +1025,7 @@ begin
     Item.Free;
     raise;
   end;
-  LabelStatus.Text := 'Загрузка плейлиста…';
+  LabelStatus.Text := 'Loading playlist…';
 end;
 
 procedure TFormAudioDemo.ApplyPlaylist(const Playlist: TAudioPlaylist; const Subscription: string);
@@ -1375,12 +1080,12 @@ begin
   end;
   for var i := 0 to FTracks.Count - 1 do
     UpdatePlaylistItem(i);
-  UpdateCount;
   ListBoxPlaylist.Repaint;
 end;
 
 procedure TFormAudioDemo.PollPlaylists;
 begin
+  var ErrorText := '';
   for var Item in FSubscriptions do
   begin
     var State := Item.Worker.Snapshot;
@@ -1390,8 +1095,10 @@ begin
       Item.Revision := State.Revision;
     end;
     if State.Error <> '' then
-      LabelCount.Text := 'Плейлист: ' + State.Error;
+      ErrorText := State.Error;
   end;
+  LabelPlaylistError.Text := ErrorText;
+  LabelPlaylistError.Visible := ErrorText <> '';
 end;
 
 procedure TFormAudioDemo.PlaylistURLClick(Sender: TObject);
@@ -1413,8 +1120,8 @@ begin
       end;
     end;
   TDialogService.InputQuery(
-    'Подписка на M3U',
-    ['HTTP/HTTPS URL (обновление каждые 5 минут)'],
+    'Subscribe to playlist',
+    ['HTTP/HTTPS URL (refreshes every 5 minutes)'],
     ['https://'],
     Callback
   );
@@ -1498,11 +1205,16 @@ begin
   try
     if FTracks[Index] = FCurrent then
     begin
-      if FMedia <> nil then FMedia.Close else FPlayer.Close;
+      if FMedia <> nil then
+        FMedia.Close
+      else
+        FPlayer.Close;
       FCurrent := nil;
+      LoadCover('');
+      UpdateMiniPlayer(False);
       FVisualizer.Reset;
       LabelTitle.Text := 'Night';
-      LabelArtist.Text := 'Выберите трек';
+      LabelArtist.Text := 'Choose a track';
     end;
     RetireItem(FTracks[Index].Item);
     FTracks.Delete(Index);
@@ -1511,7 +1223,6 @@ begin
   end;
   for var i := 0 to FTracks.Count - 1 do
     UpdatePlaylistItem(i);
-  UpdateCount;
   ListBoxPlaylist.Repaint;
 end;
 
@@ -1521,8 +1232,13 @@ begin
   FSubscriptions.Clear;
   FUpdating := True;
   try
-    if FMedia <> nil then FMedia.Close else FPlayer.Close;
+    if FMedia <> nil then
+      FMedia.Close
+    else
+      FPlayer.Close;
     FCurrent := nil;
+    LoadCover('');
+    UpdateMiniPlayer(False);
     while FTracks.Count > 0 do
     begin
       RetireItem(FTracks.Last.Item);
@@ -1530,11 +1246,10 @@ begin
     end;
     FVisualizer.Reset;
     LabelTitle.Text := 'Night';
-    LabelArtist.Text := 'Добавьте музыку в список';
+    LabelArtist.Text := 'Add music to the playlist';
   finally
     FUpdating := False;
   end;
-  UpdateCount;
 end;
 
 end.

@@ -6,14 +6,9 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  FMXAudio.Types,
-  FMXAudio.Sources,
-  FMXAudio.Codec.AudioTypes,
-  FMXAudio.Codec.FLACStreamDecoder,
-  FMXAudio.Codec.VorbisDecoder,
-  FMXAudio.Codec.OggPageReader;
+  System.SysUtils, System.Classes, FMXAudio.Types, FMXAudio.Sources,
+  FMXAudio.Codec.AudioTypes, FMXAudio.Codec.FLACStreamDecoder,
+  FMXAudio.Codec.VorbisDecoder, FMXAudio.Codec.OggPageReader;
 
 type
   TPlanarAudioSource = class abstract(TInterfacedObject, IAudioSource, IAudioSourceCancellation)
@@ -43,12 +38,8 @@ type
     function DecodeBlock(out Buffer: TAudioBuffer): Boolean; override;
     procedure ResetDecoder(Target: Int64); override;
   public
-    constructor Create(
-        Stream: TStream;
-        AllowMultichannel: Boolean = False;
-        TotalHint: Int64 = -1;
-        Streaming: Boolean = False
-    );
+    constructor Create(Stream: TStream; AllowMultichannel: Boolean = False; TotalHint: Int64 = -1; Streaming: Boolean = False
+);
     destructor Destroy; override;
     property ChannelMask: Int64 read GetChannelMask;
   end;
@@ -65,23 +56,16 @@ type
     function DecodeBlock(out Buffer: TAudioBuffer): Boolean; override;
     procedure ResetDecoder(Target: Int64); override;
   public
-    constructor Create(
-        Stream: TStream;
-        AllowMultichannel: Boolean = False;
-        TotalHint: Int64 = -1;
-        Streaming: Boolean = False
-    );
+    constructor Create(Stream: TStream; AllowMultichannel: Boolean = False; TotalHint: Int64 = -1; Streaming: Boolean = False
+);
     destructor Destroy; override;
   end;
 
 implementation
 
 uses
-  System.Math,
-  FMXAudio.Codec.OggTypes,
-  FMXAudio.Codec.VorbisTypes,
-  FMXAudio.Codec.AudioBitReader,
-  FMXAudio.Sources.Convert;
+  System.Math, FMXAudio.Codec.OggTypes, FMXAudio.Codec.VorbisTypes,
+  FMXAudio.Codec.AudioBitReader, FMXAudio.Sources.Convert;
 
 function TFLACAudioSource.GetChannelMask: Int64;
 begin
@@ -242,12 +226,7 @@ begin
   FDecodedPosition := FDecoder.SamplesDecoded;
 end;
 
-constructor TVorbisAudioSource.Create(
-    Stream: TStream;
-    AllowMultichannel: Boolean;
-    TotalHint: Int64;
-    Streaming: Boolean
-);
+constructor TVorbisAudioSource.Create(Stream: TStream; AllowMultichannel: Boolean; TotalHint: Int64; Streaming: Boolean);
 begin
   inherited Create;
   FStream := Stream;
@@ -443,36 +422,36 @@ end;
 
 initialization
   TAudioSourceRegistry.RegisterFormat(
-      'FLAC',
-      function(const Header: TBytes): Boolean
-      begin
+    'FLAC',
+    function(const Header: TBytes): Boolean
+    begin
+      Result :=
+        (Length(Header) >= 4)
+        and (Header[0] = $66)
+        and (Header[1] = $4C)
+        and (Header[2] = $61)
+        and (Header[3] = $43)
+    end,
+    function(Stream: TStream): IAudioSource
+    var
+      Raw: TFLACAudioSource;
+    begin
+      Raw := TFLACAudioSource.Create(Stream, True);
+      Result := Raw;
+      if (Raw.FChannels > 2) or (Raw.ChannelMask >= 0) then
         Result :=
-            (Length(Header) >= 4)
-                and (Header[0] = $66)
-                and (Header[1] = $4C)
-                and (Header[2] = $61)
-                and (Header[3] = $43)
-      end,
-      function(Stream: TStream): IAudioSource
-      var
-        Raw: TFLACAudioSource;
-      begin
-        Raw := TFLACAudioSource.Create(Stream, True);
-        Result := Raw;
-        if (Raw.FChannels > 2) or (Raw.ChannelMask >= 0) then
-          Result :=
-              TConvertedAudioSource.Create(
-                  Result,
-                  Raw.FRate,
-                  Raw.FChannels,
-                  Raw.FTotal,
-                  Raw.FRate,
-                  Min(2, Raw.FChannels),
-                  Raw.FTotal,
-                  TAudioChannelOrder.Wave,
-                  Raw.ChannelMask
-              );
-      end
-  );
+          TConvertedAudioSource.Create(
+          Result,
+          Raw.FRate,
+          Raw.FChannels,
+          Raw.FTotal,
+          Raw.FRate,
+          Min(2, Raw.FChannels),
+          Raw.FTotal,
+          TAudioChannelOrder.Wave,
+          Raw.ChannelMask
+        );
+    end);
 
 end.
+

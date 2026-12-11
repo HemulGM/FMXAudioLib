@@ -1,22 +1,5 @@
 ﻿unit FMXAudio.Codec.FLACTypes;
 
-{
-  FMXAudio.Codec.FLACTypes.pas - Types and constants for the FLAC codec
-
-  Covers the FLAC stream format (https://xiph.org/flac/format.html):
-    - Magic marker
-    - Metadata block types and STREAMINFO layout
-    - Frame header structure (channel assignment, block/sample-rate codes)
-    - Subframe types (CONSTANT, VERBATIM, FIXED, LPC)
-    - Residual coding methods
-
-  All fields follow the FLAC spec (MSB-first bit packing, big-endian integers
-  unless noted).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

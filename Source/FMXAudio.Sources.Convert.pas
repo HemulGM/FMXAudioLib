@@ -3,9 +3,7 @@
 interface
 
 uses
-  System.SysUtils,
-  FMXAudio.Types,
-  FMXAudio.Sources;
+  System.SysUtils, FMXAudio.Types, FMXAudio.Sources;
 
 type
   TAudioChannelOrder = (Wave, Vorbis, Discrete);
@@ -23,15 +21,7 @@ type
     procedure EnsureInput(ThroughFrame: Int64);
     procedure BuildMatrix(Order: TAudioChannelOrder);
   public
-    constructor Create(
-        const Source: IAudioSource;
-        InputRate, InputChannels: Integer;
-        InputFrames: Int64;
-        Rate, Channels: Integer;
-        Frames: Int64;
-        Order: TAudioChannelOrder;
-        ChannelMask: Int64 = -1;
-        AllowShortInput: Boolean = False
+    constructor Create(const Source: IAudioSource; InputRate, InputChannels: Integer; InputFrames: Int64; Rate, Channels: Integer; Frames: Int64; Order: TAudioChannelOrder; ChannelMask: Int64 = -1; AllowShortInput: Boolean = False
     );
     function ReadFrame(out Frame: TAudioFrame): Boolean;
     procedure Seek(Time: Int64);
@@ -44,16 +34,7 @@ implementation
 uses
   System.Math;
 
-constructor TConvertedAudioSource.Create(
-    const Source: IAudioSource;
-    InputRate, InputChannels: Integer;
-    InputFrames: Int64;
-    Rate, Channels: Integer;
-    Frames: Int64;
-    Order: TAudioChannelOrder;
-    ChannelMask: Int64;
-    AllowShortInput: Boolean
-);
+constructor TConvertedAudioSource.Create(const Source: IAudioSource; InputRate, InputChannels: Integer; InputFrames: Int64; Rate, Channels: Integer; Frames: Int64; Order: TAudioChannelOrder; ChannelMask: Int64; AllowShortInput: Boolean);
 begin
   inherited Create;
   FSource := Source;
@@ -97,14 +78,22 @@ begin
         if i >= FInputChannels then
           raise EPlayerFormat.Create('Channel mask exceeds input');
         case BitIndex of
-          0: Route(i, 1, 0);
-          1: Route(i, 0, 1);
-          2, 8: Route(i, Sqrt(0.5), Sqrt(0.5));
-          3, 11, 13, 16: Route(i, 0.5, 0.5);
-          4, 6, 9: Route(i, Sqrt(0.5), 0);
-          5, 7, 10: Route(i, 0, Sqrt(0.5));
-          12, 15: Route(i, 0.5, 0);
-          14, 17: Route(i, 0, 0.5);
+          0:
+            Route(i, 1, 0);
+          1:
+            Route(i, 0, 1);
+          2, 8:
+            Route(i, Sqrt(0.5), Sqrt(0.5));
+          3, 11, 13, 16:
+            Route(i, 0.5, 0.5);
+          4, 6, 9:
+            Route(i, Sqrt(0.5), 0);
+          5, 7, 10:
+            Route(i, 0, Sqrt(0.5));
+          12, 15:
+            Route(i, 0.5, 0);
+          14, 17:
+            Route(i, 0, 0.5);
         end;
         Inc(i);
       end;
@@ -152,35 +141,37 @@ begin
       Route(3, 0.707106781186548, 0);
       Route(4, 0, 0.707106781186548);
       case FInputChannels of
-        6: Route(5, 0.5, 0.5);
-        7:
-        begin
+        6:
           Route(5, 0.5, 0.5);
-          Route(6, 0.5, 0.5)
-        end;
+        7:
+          begin
+            Route(5, 0.5, 0.5);
+            Route(6, 0.5, 0.5)
+          end;
         8:
-        begin
-          Route(5, 0.707106781186548, 0);
-          Route(6, 0, 0.707106781186548);
-          Route(7, 0.5, 0.5)
-        end;
+          begin
+            Route(5, 0.707106781186548, 0);
+            Route(6, 0, 0.707106781186548);
+            Route(7, 0.5, 0.5)
+          end;
       end;
     end;
   end
   else
     case FInputChannels of
-      3: Route(2, 0.707106781186548, 0.707106781186548);
-      4:
-      begin
-        Route(2, 0.707106781186548, 0);
-        Route(3, 0, 0.707106781186548)
-      end;
-      5:
-      begin
+      3:
         Route(2, 0.707106781186548, 0.707106781186548);
-        Route(3, 0.707106781186548, 0);
-        Route(4, 0, 0.707106781186548)
-      end;
+      4:
+        begin
+          Route(2, 0.707106781186548, 0);
+          Route(3, 0, 0.707106781186548)
+        end;
+      5:
+        begin
+          Route(2, 0.707106781186548, 0.707106781186548);
+          Route(3, 0.707106781186548, 0);
+          Route(4, 0, 0.707106781186548)
+        end;
     else
       Route(2, 0.707106781186548, 0.707106781186548);
       Route(3, 0.5, 0.5);
@@ -235,8 +226,8 @@ begin
       Break
     end;
     if (Frame.SampleRate <> FInputRate)
-        or (Frame.Channels <> FInputChannels)
-        or (Frame.SamplePosition <> FReadPosition) then
+      or (Frame.Channels <> FInputChannels)
+      or (Frame.SamplePosition <> FReadPosition) then
       raise EPlayerFormat.Create('Discontinuous source while converting');
     Needed := Max(Int64(0), RescaleTime(FPosition, FRate, FInputRate) - 32);
     Skip := Min(Int64(Frame.Frames), Max(Int64(0), Needed - FReadPosition));
@@ -353,3 +344,4 @@ begin
 end;
 
 end.
+

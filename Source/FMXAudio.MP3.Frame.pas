@@ -1,16 +1,5 @@
 ﻿unit FMXAudio.MP3.Frame;
 
-{
-  FMXAudio.MP3.Frame.pas - MP3 frame header and side information parser
-
-  Supports MPEG1, MPEG2, and MPEG2.5 Layer III
-  Translated from minimp3.h L3_read_side_info() by lieff
-  Original: https://github.com/lieff/minimp3
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

@@ -1,8 +1,5 @@
 ﻿unit FMXAudio.WMA.Standard;
 
-// WMA Standard 1/2 scalar decoder adapted from FFmpeg n7.1 wma.c/wmadec.c.
-// Copyright (c) 2002-2007 The FFmpeg Project. LGPL-2.1-or-later.
-
 interface
 
 uses

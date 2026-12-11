@@ -1,28 +1,5 @@
 ﻿unit FMXAudio.Codec.FLACFrameDecoder;
 
-{
-  FMXAudio.Codec.FLACFrameDecoder.pas - FLAC frame and subframe decoder
-
-  Decodes one FLAC audio frame from a byte buffer into a TAudioBuffer.
-
-  A FLAC frame is self-contained:
-    Frame header  (variable size, ends with CRC-8)
-    Per-channel subframes (CONSTANT / VERBATIM / FIXED / LPC)
-    Bit alignment padding
-    Frame footer  CRC-16 (covers entire frame including header)
-
-  Entry point:
-    FLACDecodeFrame(Buf, BufLen, StreamInfo, out Header, out Buffer, out FrameBytes)
-
-  The caller is responsible for:
-    - Locating the frame sync bytes (0xFF 0xF8 or 0xFF 0xF9)
-    - Passing the buffer starting at the sync byte
-    - Advancing the stream/buffer by FrameBytes after a successful decode
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

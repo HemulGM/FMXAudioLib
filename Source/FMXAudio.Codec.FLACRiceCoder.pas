@@ -1,29 +1,5 @@
 ﻿unit FMXAudio.Codec.FLACRiceCoder;
 
-{
-  FMXAudio.Codec.FLACRiceCoder.pas - FLAC Rice residual decoding
-
-  Decodes Rice-coded residuals for FLAC FIXED and LPC subframes.
-
-  Two coding methods:
-    FLAC_RESIDUAL_RICE  (method 0): 4-bit Rice parameter per partition
-    FLAC_RESIDUAL_RICE2 (method 1): 5-bit Rice parameter per partition
-
-  Escape coding: if Rice parameter = 0b1111 (method 0) or 0b11111 (method 1),
-  the next 5 bits give the raw sample size; then samples are stored verbatim
-  (unencoded, signed integers of that many bits each).
-
-  Partition structure:
-    partition_count = 2 ^ partition_order
-    Partition 0 contains (BlockSize >> partition_order) - WarmupCount samples.
-    Partitions 1..N-1 contain (BlockSize >> partition_order) samples each.
-
-  Output: Residuals[] is filled in order from partition 0 to N-1.
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

@@ -1,22 +1,5 @@
 ﻿unit FMXAudio.Codec.VorbisFloor;
 
-{
-  FMXAudio.Codec.VorbisFloor.pas - Vorbis floor type 1 decode (spec section 7.2)
-
-  Two stages, mirroring the specification:
-    1. VorbisFloor1Decode   - packet decode (7.2.3) + amplitude value synthesis (7.2.4).
-                              Produces FinalY[] and Step2Flag[] in X-list order.
-    2. VorbisFloor1Render   - curve synthesis (7.2.4, second half): walks the
-                              points in sorted X order, draws Bresenham lines and
-                              multiplies the target spectrum by the inverse-dB
-                              amplitude (floor1_inverse_dB_table).
-
-  Floor type 0 LSP decoding and Bark-axis curve synthesis follow Vorbis I 6.2.
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

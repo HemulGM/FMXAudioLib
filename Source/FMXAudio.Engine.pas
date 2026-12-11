@@ -5,14 +5,8 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  System.SyncObjs,
-  System.Generics.Collections,
-  FMXAudio.Types,
-  FMXAudio.Sources,
-  FMXAudio.Network,
-  FMXAudio.Sources.Network,
+  System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
+  FMXAudio.Types, FMXAudio.Sources, FMXAudio.Network, FMXAudio.Sources.Network,
   FMXAudio.Playlists;
 
 type
@@ -45,19 +39,19 @@ type
   private
     type
       TCommandKind = (
-          OpenURL,
-          OpenFile,
-          OpenMemoryFile,
-          OpenStream,
-          OpenSource,
-          Play,
-          Pause,
-          Seek,
-          Close,
-          Volume,
-          FadeInSettings,
-          FadeOutStop
-      );
+        OpenURL,
+        OpenFile,
+        OpenMemoryFile,
+        OpenStream,
+        OpenSource,
+        Play,
+        Pause,
+        Seek,
+        Close,
+        Volume,
+        FadeInSettings,
+        FadeOutStop
+        );
 
       TCommand = record
         Kind: TCommandKind;
@@ -141,16 +135,9 @@ type
 implementation
 
 uses
-  System.Math,
-  System.Diagnostics,
-  FMXAudio.Audio.PCM,
-  FMXAudio.Sources.MP4,
-  FMXAudio.Sources.WAV,
-  FMXAudio.Sources.MP3,
-  FMXAudio.Sources.Compressed,
-  FMXAudio.Sources.ADTS,
-  FMXAudio.Sources.WMA,
-  FMXAudio.Sources.Ogg;
+  System.Math, System.Diagnostics, FMXAudio.Audio.PCM, FMXAudio.Sources.MP4,
+  FMXAudio.Sources.WAV, FMXAudio.Sources.MP3, FMXAudio.Sources.Compressed,
+  FMXAudio.Sources.ADTS, FMXAudio.Sources.WMA, FMXAudio.Sources.Ogg;
 
 type
   TStreamLease = class(TInterfacedObject, IAudioStreamLease)
@@ -475,64 +462,60 @@ var
   Location: string;
 begin
   case Command.Kind of
-    TCommandKind.OpenURL,
-    TCommandKind.OpenFile,
-    TCommandKind.OpenMemoryFile,
-    TCommandKind.OpenStream,
-    TCommandKind.OpenSource:
-    begin
-      ReleaseMedia;
-      if Command.Kind = TCommandKind.OpenURL then
+    TCommandKind.OpenURL, TCommandKind.OpenFile, TCommandKind.OpenMemoryFile, TCommandKind.OpenStream, TCommandKind.OpenSource:
       begin
-        FNetworkOptions := Command.NetworkOptions;
-        FSource := TNetworkAudioSource.Create(Command.FileName, Command.NetworkOptions);
-      end
-      else if Command.Kind = TCommandKind.OpenSource then
-        FSource := Command.Source
-      else
-      begin
-        if Command.Kind = TCommandKind.OpenFile then
+        ReleaseMedia;
+        if Command.Kind = TCommandKind.OpenURL then
         begin
-          Location := Command.FileName;
-          for var Depth := 0 to 5 do
+          FNetworkOptions := Command.NetworkOptions;
+          FSource := TNetworkAudioSource.Create(Command.FileName, Command.NetworkOptions);
+        end
+        else if Command.Kind = TCommandKind.OpenSource then
+          FSource := Command.Source
+        else
+        begin
+          if Command.Kind = TCommandKind.OpenFile then
           begin
-            var Extension := LowerCase(ExtractFileExt(Location));
-            if (Extension <> '.m3u') and (Extension <> '.m3u8') then
-              Break;
-            if Depth = 5 then
-              raise EPlayerFormat.Create('Too many nested local playlists');
-            var Input := TFileStream.Create(Location, FmOpenRead or FmShareDenyWrite);
-            try
-              Location := TAudioPlaylist.Load(Input, ExpandFileName(Location)).Entries[0].Location;
-            finally
-              Input.Free;
+            Location := Command.FileName;
+            for var Depth := 0 to 5 do
+            begin
+              var Extension := LowerCase(ExtractFileExt(Location));
+              if (Extension <> '.m3u') and (Extension <> '.m3u8') then
+                Break;
+              if Depth = 5 then
+                raise EPlayerFormat.Create('Too many nested local playlists');
+              var Input := TFileStream.Create(Location, FmOpenRead or FmShareDenyWrite);
+              try
+                Location := TAudioPlaylist.Load(Input, ExpandFileName(Location)).Entries[0].Location;
+              finally
+                Input.Free;
+              end;
+              if (Copy(LowerCase(Location), 1, 7) = 'http://') or (Copy(LowerCase(Location), 1, 8) = 'https://') then
+                Break;
             end;
             if (Copy(LowerCase(Location), 1, 7) = 'http://') or (Copy(LowerCase(Location), 1, 8) = 'https://') then
-              Break;
-          end;
-          if (Copy(LowerCase(Location), 1, 7) = 'http://') or (Copy(LowerCase(Location), 1, 8) = 'https://') then
+            begin
+              FNetworkOptions := TAudioNetworkOptions.Default;
+              FSource := TNetworkAudioSource.Create(Location, FNetworkOptions);
+            end
+            else
+              FInput := TStreamLease.Create(TFileStream.Create(Location, FmOpenRead or FmShareDenyWrite), True);
+          end
+          else if Command.Kind = TCommandKind.OpenMemoryFile then
           begin
-            FNetworkOptions := TAudioNetworkOptions.Default;
-            FSource := TNetworkAudioSource.Create(Location, FNetworkOptions);
+            Memory := TMemoryStream.Create;
+            FInput := TStreamLease.Create(Memory, True);
+            Memory.LoadFromFile(Command.FileName);
           end
           else
-            FInput := TStreamLease.Create(TFileStream.Create(Location, FmOpenRead or FmShareDenyWrite), True);
-        end
-        else if Command.Kind = TCommandKind.OpenMemoryFile then
-        begin
-          Memory := TMemoryStream.Create;
-          FInput := TStreamLease.Create(Memory, True);
-          Memory.LoadFromFile(Command.FileName);
-        end
-        else
-          FInput := Command.Input;
-        if FSource = nil then
-          FSource := TAudioSourceRegistry.Open(FInput.GetStream, False);
-      end;
-      if FSource.Duration < 0 then
-        raise EPlayerFormat.Create('Invalid audio duration');
-      if Supports(FSource, IAudioSourceCancellation, Control) then
-        Control.SetCancellation(
+            FInput := Command.Input;
+          if FSource = nil then
+            FSource := TAudioSourceRegistry.Open(FInput.GetStream, False);
+        end;
+        if FSource.Duration < 0 then
+          raise EPlayerFormat.Create('Invalid audio duration');
+        if Supports(FSource, IAudioSourceCancellation, Control) then
+          Control.SetCancellation(
             function: Boolean
             begin
               Result := FWorker.Terminated;
@@ -544,35 +527,34 @@ begin
               finally
                 FLock.Release
               end;
-            end
-        );
-      FLock.Acquire;
-      try
-        FSnapshot.Duration := FSource.Duration
-      finally
-        FLock.Release
+            end);
+        FLock.Acquire;
+        try
+          FSnapshot.Duration := FSource.Duration
+        finally
+          FLock.Release
+        end;
+        Supports(FSource, IAudioNetworkSource, FNetwork);
+        FLock.Acquire;
+        try
+          FSnapshot.IsNetwork := FNetwork <> nil;
+          FSnapshot.Seekable := FNetwork = nil;
+        finally
+          FLock.Release
+        end;
+        if FNetwork <> nil then
+        begin
+          FNetworkAutoPlay := Command.AutoPlay;
+          SetState(TPlayerState.Closed);
+        end
+        else
+        begin
+          SetState(TPlayerState.Ready);
+          MoveTo(0);
+          if Command.AutoPlay then
+            SetState(TPlayerState.Playing);
+        end;
       end;
-      Supports(FSource, IAudioNetworkSource, FNetwork);
-      FLock.Acquire;
-      try
-        FSnapshot.IsNetwork := FNetwork <> nil;
-        FSnapshot.Seekable := FNetwork = nil;
-      finally
-        FLock.Release
-      end;
-      if FNetwork <> nil then
-      begin
-        FNetworkAutoPlay := Command.AutoPlay;
-        SetState(TPlayerState.Closed);
-      end
-      else
-      begin
-        SetState(TPlayerState.Ready);
-        MoveTo(0);
-        if Command.AutoPlay then
-          SetState(TPlayerState.Playing);
-      end;
-    end;
     TCommandKind.Play:
       if (FSource <> nil) and ((FState <> TPlayerState.Playing) or FStopping) then
       begin
@@ -594,10 +576,10 @@ begin
           FStartedAt := TStopwatch.GetTimeStamp;
           FBase := FClock;
           if FNetworkBufferPaused
-              and not FNetwork.NetworkSnapshot.Buffering
-              and (FOutput <> nil)
-              and (FOutput.BufferedFrames > 0)
-              and Supports(FOutput, IAudioOutputPlaybackControl, Playback) then
+            and not FNetwork.NetworkSnapshot.Buffering
+            and (FOutput <> nil)
+            and (FOutput.BufferedFrames > 0)
+            and Supports(FOutput, IAudioOutputPlaybackControl, Playback) then
           begin
             Playback.SetPaused(False);
             FNetworkBufferPaused := False
@@ -620,8 +602,8 @@ begin
         if FNetwork <> nil then
         begin
           if (FOutput <> nil)
-              and Supports(FOutput, IAudioOutputPlaybackControl, Playback)
-              and Playback.SetPaused(True) then
+            and Supports(FOutput, IAudioOutputPlaybackControl, Playback)
+            and Playback.SetPaused(True) then
             FNetworkBufferPaused := True
           else
           begin
@@ -647,12 +629,14 @@ begin
           SetState(TPlayerState.Paused);
       end;
     TCommandKind.Close:
-    begin
-      ReleaseMedia;
-      SetState(TPlayerState.Closed)
-    end;
-    TCommandKind.Volume: FVolume := Command.Position / 1000000;
-    TCommandKind.FadeInSettings: FFadeInMilliseconds := Command.Position;
+      begin
+        ReleaseMedia;
+        SetState(TPlayerState.Closed)
+      end;
+    TCommandKind.Volume:
+      FVolume := Command.Position / 1000000;
+    TCommandKind.FadeInSettings:
+      FFadeInMilliseconds := Command.Position;
     TCommandKind.FadeOutStop:
       if FSource <> nil then
       begin
@@ -768,9 +752,9 @@ var
   NetworkResult: TNetworkReadResult;
 begin
   Result := False;
-  if not FEOF
-      and (not FStarted
-          or (FOutput.BufferedFrames < Max(Int64(3072), Int64(FRate) * PLAYBACK_BUFFER div PLAYER_TIME_BASE))) then
+  NetworkResult := TNetworkReadResult.Ended;
+  if not FEOF and (not FStarted
+    or (FOutput.BufferedFrames < Max(Int64(3072), Int64(FRate) * PLAYBACK_BUFFER div PLAYER_TIME_BASE))) then
   begin
     Result := True;
     if FNetwork <> nil then
@@ -801,11 +785,11 @@ begin
     if HaveFrame then
     begin
       if (Frame.Frames <= 0)
-          or (Frame.SampleRate <= 0)
-          or (Frame.Channels < 1)
-          or (Frame.Channels > 2)
-          or (Frame.Frames > Length(Frame.Samples) div Frame.Channels)
-          or (Length(Frame.Samples) <> Int64(Frame.Frames) * Frame.Channels) then
+        or (Frame.SampleRate <= 0)
+        or (Frame.Channels < 1)
+        or (Frame.Channels > 2)
+        or (Frame.Frames > Length(Frame.Samples) div Frame.Channels)
+        or (Length(Frame.Samples) <> Int64(Frame.Frames) * Frame.Channels) then
         raise EPlayerFormat.Create('Invalid audio source frame');
       if FDecoded.Count >= 128 then
         raise EPlayerError.Create('Audio decode queue overflow');
@@ -822,10 +806,10 @@ begin
     Exit;
   end;
   if not FStarted
-      and not FEOF
-      and (FDecoded.Count < 128)
-      and (FDecodedEnd - FDecoded.Peek.PTS
-          < Max(Int64(STARTUP_PREROLL), RescaleTime(3072, FDecoded.Peek.SampleRate, PLAYER_TIME_BASE))) then
+    and not FEOF
+    and (FDecoded.Count < 128)
+    and (FDecodedEnd - FDecoded.Peek.PTS
+    < Max(Int64(STARTUP_PREROLL), RescaleTime(3072, FDecoded.Peek.SampleRate, PLAYER_TIME_BASE))) then
     Exit;
 
   Paused := False;
@@ -892,9 +876,9 @@ begin
   if (not FStarted or FEOF) and Supports(FOutput, IAudioOutputDrain, Drain) then
     Drain.Flush;
   if FNetworkBufferPaused
-      and (FOutput <> nil)
-      and (FOutput.BufferedFrames > 0)
-      and Supports(FOutput, IAudioOutputPlaybackControl, Control) then
+    and (FOutput <> nil)
+    and (FOutput.BufferedFrames > 0)
+    and Supports(FOutput, IAudioOutputPlaybackControl, Control) then
   begin
     if not Control.SetPaused(False) then
       raise EPlayerError.Create('Cannot resume network audio output');
@@ -954,8 +938,8 @@ begin
           if NetworkState.State = TAudioNetworkState.Failed then
             raise EPlayerError.Create(NetworkState.LastError);
           if (FState = TPlayerState.Closed)
-              and ((NetworkState.BufferedMilliseconds >= FNetworkOptions.BufferMilliseconds)
-                  or (FSource.Duration > 0)) then
+            and ((NetworkState.BufferedMilliseconds >= FNetworkOptions.BufferMilliseconds)
+            or (FSource.Duration > 0)) then
           begin
             SetState(TPlayerState.Ready);
             if FNetworkAutoPlay then
@@ -1019,3 +1003,4 @@ begin
 end;
 
 end.
+

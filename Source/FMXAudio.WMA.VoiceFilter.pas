@@ -1,6 +1,4 @@
 ﻿unit FMXAudio.WMA.VoiceFilter;
-// Scalar Delphi WMA Voice postfilter, from FFmpeg n7.1 wmavoice.c.
-// Copyright 2009 Ronald S. Bultje. LGPL-2.1-or-later.
 
 interface
 

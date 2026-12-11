@@ -1,11 +1,5 @@
 ﻿unit FMXAudio.AAC.SBR;
 
-// Native SBR, adapted from FFmpeg n7.1 aacsbr/sbrdsp.
-// USAC preprocessing/inter-TES: Android libxaac, Apache-2.0;
-// Copyright (C) 2018 The Android Open Source Project / Ittiam Systems.
-// Copyright 2008-2009 Robert Swain, 2009-2010 Alex Converse.
-// LGPL-2.1-or-later; originals and generated constants in reference/.
-
 interface
 
 uses

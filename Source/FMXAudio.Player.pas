@@ -3,14 +3,8 @@
 interface
 
 uses
-  System.SysUtils,
-  System.Classes,
-  System.SyncObjs,
-  System.Generics.Collections,
-  FMXAudio.Types,
-  FMXAudio.Sources,
-  FMXAudio.Engine,
-  FMXAudio.Network;
+  System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
+  FMXAudio.Types, FMXAudio.Sources, FMXAudio.Engine, FMXAudio.Network;
 
 type
   TAudioTransitionOptions = record
@@ -26,8 +20,7 @@ type
   TAudioPlayer = class
   private
     type
-      TKind =
-          (OpenURL, OpenFile, OpenMemoryFile, OpenStream, OpenSource, Play, Pause, Stop, Seek, Close, Volume, Options);
+      TKind = (OpenURL, OpenFile, OpenMemoryFile, OpenStream, OpenSource, Play, Pause, Stop, Seek, Close, Volume, Options);
 
       TCommand = record
         Kind: TKind;
@@ -140,9 +133,9 @@ end;
 procedure TAudioTransitionOptions.Validate;
 begin
   if (FadeInMilliseconds < 0)
-      or (FadeInMilliseconds > 600000)
-      or (FadeOutMilliseconds < 0)
-      or (FadeOutMilliseconds > 600000) then
+    or (FadeInMilliseconds > 600000)
+    or (FadeOutMilliseconds < 0)
+    or (FadeOutMilliseconds > 600000) then
     raise EArgumentOutOfRangeException.Create('Fade duration must be in 0..600000 milliseconds');
 end;
 
@@ -376,88 +369,93 @@ var
 begin
   case Command.Kind of
     TKind.OpenURL, TKind.OpenFile, TKind.OpenMemoryFile, TKind.OpenStream, TKind.OpenSource:
-    begin
-      FOpenSequence := Command.OpenSequence;
-      FreeAndNil(FPending);
-      FError := '';
-      FPending := TAudioEngine.Create(FOutputFactory);
-      FPendingFileName := Command.FileName;
-      FPending.SetVolume(FVolume);
-      if FOptions.Enabled then
-        FPending.SetFadeIn(FOptions.FadeInMilliseconds);
-      FAutoPlay := Command.AutoPlay;
-      FRequestedPause := False;
-      case Command.Kind of
-        TKind.OpenURL: FPending.OpenURL(Command.FileName, Command.NetworkOptions, False);
-        TKind.OpenFile: FPending.Open(Command.FileName, False);
-        TKind.OpenMemoryFile: FPending.OpenFileAsStream(Command.FileName, False);
-        TKind.OpenStream: FPending.Open(Command.Input, False);
-        TKind.OpenSource: FPending.Open(Command.Source, False);
-      end;
-    end;
-    TKind.Play:
-    begin
-      FAutoPlay := True;
-      FRequestedPause := False;
-      if (FCurrent <> nil) and (FPending = nil) then
       begin
-        if FOptions.Enabled then
-          FCurrent.SetFadeIn(FOptions.FadeInMilliseconds)
-        else
-          FCurrent.SetFadeIn(0);
-        FCurrent.Play;
-      end;
-    end;
-    TKind.Pause:
-    begin
-      FAutoPlay := False;
-      FRequestedPause := True;
-      FRetiring.Clear;
-      if FCurrent <> nil then
-        FCurrent.Pause;
-    end;
-    TKind.Stop:
-    begin
-      FreeAndNil(FPending);
-      FAutoPlay := False;
-      if FCurrent <> nil then
-        if FOptions.Enabled then
-          FCurrent.FadeOutAndStop(FOptions.FadeOutMilliseconds)
-        else
-          FCurrent.Stop;
-      if not FOptions.Enabled then
-        FRetiring.Clear;
-    end;
-    TKind.Seek:
-    begin
-      FRetiring.Clear;
-      if FCurrent <> nil then
-        FCurrent.Seek(Command.Position);
-    end;
-    TKind.Close:
-    begin
-      ReleaseVoices;
-      FError := ''
-    end;
-    TKind.Volume:
-    begin
-      FVolume := Command.Position / 1000000;
-      if FCurrent <> nil then
-        FCurrent.SetVolume(FVolume);
-      if FPending <> nil then
+        FOpenSequence := Command.OpenSequence;
+        FreeAndNil(FPending);
+        FError := '';
+        FPending := TAudioEngine.Create(FOutputFactory);
+        FPendingFileName := Command.FileName;
         FPending.SetVolume(FVolume);
-      for Voice in FRetiring do
-        Voice.SetVolume(FVolume);
-    end;
-    TKind.Options:
-    begin
-      FLock.Acquire;
-      try
-        FOptions := Command.Options
-      finally
-        FLock.Release
+        if FOptions.Enabled then
+          FPending.SetFadeIn(FOptions.FadeInMilliseconds);
+        FAutoPlay := Command.AutoPlay;
+        FRequestedPause := False;
+        case Command.Kind of
+          TKind.OpenURL:
+            FPending.OpenURL(Command.FileName, Command.NetworkOptions, False);
+          TKind.OpenFile:
+            FPending.Open(Command.FileName, False);
+          TKind.OpenMemoryFile:
+            FPending.OpenFileAsStream(Command.FileName, False);
+          TKind.OpenStream:
+            FPending.Open(Command.Input, False);
+          TKind.OpenSource:
+            FPending.Open(Command.Source, False);
+        end;
       end;
-    end;
+    TKind.Play:
+      begin
+        FAutoPlay := True;
+        FRequestedPause := False;
+        if (FCurrent <> nil) and (FPending = nil) then
+        begin
+          if FOptions.Enabled then
+            FCurrent.SetFadeIn(FOptions.FadeInMilliseconds)
+          else
+            FCurrent.SetFadeIn(0);
+          FCurrent.Play;
+        end;
+      end;
+    TKind.Pause:
+      begin
+        FAutoPlay := False;
+        FRequestedPause := True;
+        FRetiring.Clear;
+        if FCurrent <> nil then
+          FCurrent.Pause;
+      end;
+    TKind.Stop:
+      begin
+        FreeAndNil(FPending);
+        FAutoPlay := False;
+        if FCurrent <> nil then
+          if FOptions.Enabled then
+            FCurrent.FadeOutAndStop(FOptions.FadeOutMilliseconds)
+          else
+            FCurrent.Stop;
+        if not FOptions.Enabled then
+          FRetiring.Clear;
+      end;
+    TKind.Seek:
+      begin
+        FRetiring.Clear;
+        if FCurrent <> nil then
+          FCurrent.Seek(Command.Position);
+      end;
+    TKind.Close:
+      begin
+        ReleaseVoices;
+        FError := ''
+      end;
+    TKind.Volume:
+      begin
+        FVolume := Command.Position / 1000000;
+        if FCurrent <> nil then
+          FCurrent.SetVolume(FVolume);
+        if FPending <> nil then
+          FPending.SetVolume(FVolume);
+        for Voice in FRetiring do
+          Voice.SetVolume(FVolume);
+      end;
+    TKind.Options:
+      begin
+        FLock.Acquire;
+        try
+          FOptions := Command.Options
+        finally
+          FLock.Release
+        end;
+      end;
   end;
 end;
 
@@ -573,3 +571,4 @@ begin
 end;
 
 end.
+

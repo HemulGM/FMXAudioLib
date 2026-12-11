@@ -1,4 +1,5 @@
 ﻿unit FMXAudio.Opus.Packet;
+
 // Packet framing from RFC 6716 section 3; no external codec dependencies.
 
 interface

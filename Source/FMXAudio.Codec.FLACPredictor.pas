@@ -1,21 +1,5 @@
 ﻿unit FMXAudio.Codec.FLACPredictor;
 
-{
-  FMXAudio.Codec.FLACPredictor.pas - FLAC fixed and LPC predictor restoration
-
-  Converts residuals + warm-up samples back into the original PCM signal.
-
-  Two predictor types:
-    Fixed (order 0-4): closed-form finite-difference predictors
-    LPC   (order 1-32): quantized linear predictive coding coefficients
-
-  All arithmetic is on Int32/Int64 (samples are up to 24-bit, coefficients
-  up to 16-bit signed; LPC accumulator must be 64-bit to avoid overflow).
-
-  License: CC0 1.0 Universal (Public Domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-}
-
 {$POINTERMATH ON}
 
 interface

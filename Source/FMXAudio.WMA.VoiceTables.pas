@@ -1,5 +1,4 @@
 ﻿unit FMXAudio.WMA.VoiceTables;
-// FFmpeg WMA Voice tables, copyright 2009 Ronald S. Bultje. LGPL-2.1-or-later.
 
 interface
 

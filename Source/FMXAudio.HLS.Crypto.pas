@@ -1,8 +1,10 @@
 ﻿unit FMXAudio.HLS.Crypto;
 
 interface
+
 uses
   System.SysUtils;
+
 type
   TAES128 = class
   private
@@ -11,16 +13,14 @@ type
     procedure Block(const Input; var Output);
   public
     constructor Create(const Key: TBytes);
-    function CBC(
-        const Data, IV: TBytes;
-        Padding: Boolean = False;
-        CryptBlocks: Integer = 0;
-        SkipBlocks: Integer = 0
-    ): TBytes;
+    function CBC(const Data, IV: TBytes; Padding: Boolean = False; CryptBlocks: Integer = 0; SkipBlocks: Integer = 0): TBytes;
   end;
+
 implementation
+
 uses
   FMXAudio.Types;
+
 function Multiply(A, B: Byte): Byte;
 begin
   Result := 0;
@@ -90,6 +90,7 @@ begin
     end;
   end;
 end;
+
 procedure TAES128.Block(const Input; var Output);
 var
   State, Temp: array[0..15] of Byte;
@@ -122,6 +123,7 @@ begin
   end;
   Move(State[0], Output, 16);
 end;
+
 function TAES128.CBC(const Data, IV: TBytes; Padding: Boolean; CryptBlocks, SkipBlocks: Integer): TBytes;
 var
   Chain: array[0..15] of Byte;
@@ -159,4 +161,6 @@ begin
     SetLength(Result, Length(Result) - Pad);
   end;
 end;
+
 end.
+
