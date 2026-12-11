@@ -100,6 +100,9 @@ type
     LayoutVolumeHigh: TLayout;
     PathVolumeHigh: TPath;
     TrackBarVolume: TTrackBar;
+    LayoutAudioBackend: TLayout;
+    LabelAudioBackend: TLabel;
+    ComboBoxAudioBackend: TComboBox;
     LayoutSpectrum: TLayout;
     PanelSpectrum: TPanel;
     LayoutSpectrumHeader: TLayout;
@@ -142,6 +145,7 @@ type
     procedure RepeatClick(Sender: TObject);
     procedure CollapseClick(Sender: TObject);
     procedure SpectrumChange(Sender: TObject);
+    procedure AudioBackendChange(Sender: TObject);
     procedure SpectrumPaint(Sender: TObject; Canvas: TCanvas);
     procedure AddClick(Sender: TObject);
     procedure OpenURLClick(Sender: TObject);
@@ -174,6 +178,7 @@ type
     procedure PollPlaylists;
     procedure AddFile(const FileName: string);
     procedure FindSamples;
+    procedure InitAudioBackends;
     procedure PlayTrack(Index: Integer);
     procedure Advance(Direction: Integer; Automatic: Boolean = False);
     procedure LoadCover(const FileName: string);
@@ -199,7 +204,7 @@ implementation
 
 uses
   System.IOUtils, System.Math, System.Diagnostics, System.Threading, AudioDemo.Spectrum,
-  FMXAudio.UI.Artwork
+  FMXAudio.UI.Artwork, PCM.Audio.Backend, PCM.Audio.Factory, System.TypInfo
 {$IFDEF MSWINDOWS}
     , FMX.Platform.Win, Winapi.Windows, Winapi.Messages, Winapi.ShlObj, Winapi.Dwmapi,
     FMXAudio.UI.OS.Windows.Taskbar
@@ -352,12 +357,45 @@ begin
   {$ENDIF}
   for var I := 0 to ComboBoxSpectrum.Items.Count - 1 do
     ComboBoxSpectrum.ListItems[I].StyleLookup := 'nightcomboitem';
+  InitAudioBackends;
   FormResize(Self);
   FindSamples;
   for var i := 1 to ParamCount do
     if TFile.Exists(ParamStr(i)) then
       AddFile(ParamStr(i));
   TimerStatus.Enabled := True;
+end;
+
+procedure TFormAudioDemo.InitAudioBackends;
+
+  procedure AddBackend(Kind: TPCMAudioBackendKind);
+  begin
+    ComboBoxAudioBackend.Items.Add(GetEnumName(TypeInfo(TPCMAudioBackendKind), Ord(Kind)));
+    var Item := ComboBoxAudioBackend.ListItems[ComboBoxAudioBackend.Count - 1];
+    Item.Tag := Ord(Kind);
+    Item.StyleLookup := 'nightcomboitem';
+  end;
+
+begin
+  var NativeBackends := SupportedPCMAudioBackends - [TPCMAudioBackendKind.Null];
+  var Count := 0;
+  for var Kind in NativeBackends do
+    Inc(Count);
+  LayoutAudioBackend.Visible := Count > 1;
+  if not LayoutAudioBackend.Visible then
+    Exit;
+
+  AddBackend(TPCMAudioBackendKind.Auto);
+  for var Kind in NativeBackends do
+    AddBackend(Kind);
+  AddBackend(TPCMAudioBackendKind.Null);
+  ComboBoxAudioBackend.ItemIndex := 0;
+end;
+
+procedure TFormAudioDemo.AudioBackendChange(Sender: TObject);
+begin
+  if (FPlayer <> nil) and (ComboBoxAudioBackend.Selected <> nil) then
+    FPlayer.SetBackend(TPCMAudioBackendKind(ComboBoxAudioBackend.Selected.Tag));
 end;
 
 procedure TFormAudioDemo.FormDestroy(Sender: TObject);
@@ -475,6 +513,8 @@ begin
       LayoutNowPlaying.Height + LayoutSeek.Height + LayoutSeek.Margins.Top +
       LayoutTransport.Height + LayoutVolume.Height + LayoutSpectrum.Margins.Top +
       LayoutSpectrum.Height + LabelStatus.Height);
+    if LayoutAudioBackend.Visible then
+      LayoutPlayer.Height := LayoutPlayer.Height + LayoutAudioBackend.Height;
   finally
     LayoutRoot.EndUpdate;
     FResizing := False;
@@ -906,8 +946,11 @@ begin
   end
   else
     TrackBarPosition.Enabled := Snapshot.Seekable;
-  LabelStatus.Visible := (Snapshot.Error <> '') or (Snapshot.IsNetwork and
-    (Snapshot.Network.Buffering or (Snapshot.Network.State = TAudioNetworkState.Reconnecting)));
+  if (Snapshot.Error = '') and (Snapshot.BackendSelectionError <> '') then
+    LabelStatus.Text := 'Silent output: ' + Snapshot.BackendSelectionError;
+  LabelStatus.Visible := (Snapshot.Error <> '') or (Snapshot.BackendSelectionError <> '') or
+    (Snapshot.IsNetwork and (Snapshot.Network.Buffering or
+      (Snapshot.Network.State = TAudioNetworkState.Reconnecting)));
   UpdateMiniPlayer(Snapshot.State = TPlayerState.Playing);
   SpeedButtonPlayPause.StylesData['play.Visible'] := Snapshot.State <> TPlayerState.Playing;
   SpeedButtonPlayPause.StylesData['pause.Visible'] := Snapshot.State = TPlayerState.Playing;

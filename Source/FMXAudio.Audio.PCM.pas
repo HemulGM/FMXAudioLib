@@ -11,6 +11,10 @@ type
   TPCMAudioOutput = class(TInterfacedObject, IAudioOutput, IAudioOutputPlaybackControl, IAudioOutputDrain)
   private
     FAudio: TPCMAudio;
+    FBackendKind: TPCMAudioBackendKind;
+    FSilent, FPaused: Boolean;
+    FSilentSubmitted, FSilentPlayed, FSilentStartedAt, FSilentTotal: Int64;
+    FSubmittedAtClear: UInt64;
     FRate, FChannels: Integer;
     FPlayed: Int64;
     FLastPlayed: Cardinal;
@@ -18,8 +22,14 @@ type
     FPending: TArray<SmallInt>;
     FPendingFrames: Integer;
     FBackendFactory: TPCMAudioBackendFactory;
+    procedure RefreshSilentOutput;
+    procedure QueueSilentFrames;
+    function SilentPlayedFrames: Int64;
+    function GetBackendKind: TPCMAudioBackendKind;
+    function GetSelectionError: string;
   public
-    constructor Create(const BackendFactory: TPCMAudioBackendFactory = nil);
+    constructor Create(const BackendFactory: TPCMAudioBackendFactory = nil); overload;
+    constructor Create(BackendKind: TPCMAudioBackendKind); overload;
     destructor Destroy; override;
     procedure Open(SampleRate, Channels: Integer);
     procedure Write(const Frame: TAudioFrame);
@@ -28,17 +38,35 @@ type
     function BufferedFrames: Integer;
     function PlayedFrames(out Frames: Int64): Boolean;
     function SetPaused(Value: Boolean): Boolean;
+    property BackendKind: TPCMAudioBackendKind read GetBackendKind;
+    property SelectionError: string read GetSelectionError;
   end;
 
 implementation
 
 uses
-  System.Math;
+  System.Math, System.Diagnostics;
 
 constructor TPCMAudioOutput.Create(const BackendFactory: TPCMAudioBackendFactory);
 begin
   inherited Create;
-  FBackendFactory := BackendFactory
+  FBackendFactory := BackendFactory;
+end;
+
+constructor TPCMAudioOutput.Create(BackendKind: TPCMAudioBackendKind);
+begin
+  inherited Create;
+  FBackendKind := BackendKind;
+end;
+
+function TPCMAudioOutput.GetBackendKind: TPCMAudioBackendKind;
+begin
+  Result := FAudio.BackendKind;
+end;
+
+function TPCMAudioOutput.GetSelectionError: string;
+begin
+  Result := FAudio.SelectionError;
 end;
 
 destructor TPCMAudioOutput.Destroy;
@@ -59,17 +87,24 @@ begin
   if Assigned(FBackendFactory) then
     FAudio := TPCMAudio.Create(Format, FBackendFactory(Format))
   else
-    FAudio := TPCMAudio.Create(Format, TPCMAudioUsage.Media);
+    FAudio := TPCMAudio.Create(Format, FBackendKind, TPCMAudioUsage.Media);
   if FAudio.Error <> '' then
     raise EPlayerError.Create('PCM audio: ' + FAudio.Error);
   FRate := SampleRate;
   FChannels := Channels;
-  FPlayed := 0;
-  FLastPlayed := 0;
+  FSilent := FAudio.BackendKind = TPCMAudioBackendKind.Null;
+  FPaused := False;
   FAttackFrames := Max(2, SampleRate div 200); // 5 ms removes the initial sample step.
   FAttackPosition := 0;
   SetLength(FPending, 1024 * Channels);
+  FPlayed := 0;
+  FLastPlayed := 0;
   FPendingFrames := 0;
+  FSilentSubmitted := 0;
+  FSilentPlayed := 0;
+  FSilentTotal := 0;
+  FSubmittedAtClear := 0;
+  FSilentStartedAt := TStopwatch.GetTimeStamp;
 end;
 
 procedure TPCMAudioOutput.Write(const Frame: TAudioFrame);
@@ -109,40 +144,123 @@ var
 begin
   if FPendingFrames = 0 then
     Exit;
+  RefreshSilentOutput;
+  if FSilent then
+  begin
+    QueueSilentFrames;
+    Exit;
+  end;
   Before := FAudio.QueueState;
   FAudio.Submit(FPending, FPendingFrames);
   After := FAudio.QueueState;
   if FAudio.Error <> '' then
     raise EPlayerError.Create('PCM audio: ' + FAudio.Error);
   if After.DroppedSamples <> Before.DroppedSamples then
-    raise EPlayerError.Create('PCM output queue overflow');
+  begin
+    RefreshSilentOutput;
+    if not FSilent then
+      raise EPlayerError.Create('PCM output queue overflow');
+    QueueSilentFrames;
+  end;
   FPendingFrames := 0;
 end;
 
 procedure TPCMAudioOutput.Clear;
 begin
   if FAudio <> nil then
+  begin
     FAudio.Clear;
+    FSubmittedAtClear := FAudio.QueueState.SubmittedSamples;
+  end;
   FPlayed := 0;
   FLastPlayed := 0;
   FAttackPosition := 0;
   FPendingFrames := 0;
+  FSilentSubmitted := 0;
+  FSilentPlayed := 0;
+  FSilentTotal := 0;
+  FSilentStartedAt := TStopwatch.GetTimeStamp;
+end;
+
+procedure TPCMAudioOutput.RefreshSilentOutput;
+begin
+  var Silent := FAudio.BackendKind = TPCMAudioBackendKind.Null;
+  if Silent = FSilent then
+    Exit;
+  if Silent then
+  begin
+    // Endpoint replacement discards the old queue. Keep the stream position
+    // aligned with the next frame, just as when switching between devices.
+    var Submitted := FAudio.QueueState.SubmittedSamples - FSubmittedAtClear;
+    FPlayed := Max(FPlayed, Int64(Submitted));
+    FLastPlayed := UInt64(FPlayed) and High(Cardinal);
+  end
+  else
+  begin
+    Inc(FSilentTotal, FSilentSubmitted);
+    if FPaused then
+      FAudio.SetPaused(True);
+  end;
+  FSilent := Silent;
+  FSilentSubmitted := 0;
+  FSilentPlayed := 0;
+  FSilentStartedAt := TStopwatch.GetTimeStamp;
+end;
+
+procedure TPCMAudioOutput.QueueSilentFrames;
+begin
+  if SilentPlayedFrames = FSilentSubmitted then
+  begin
+    FSilentPlayed := FSilentSubmitted;
+    FSilentStartedAt := TStopwatch.GetTimeStamp;
+  end;
+  Inc(FSilentSubmitted, FPendingFrames);
+  FPendingFrames := 0;
+end;
+
+function TPCMAudioOutput.SilentPlayedFrames: Int64;
+begin
+  Result := FSilentPlayed;
+  if not FPaused and (Result < FSilentSubmitted) then
+  begin
+    var Elapsed := TStopwatch.GetTimeStamp - FSilentStartedAt;
+    var Frequency := TStopwatch.Frequency;
+    Result := Min(FSilentSubmitted, Result + (Elapsed div Frequency) * FRate +
+      (Elapsed mod Frequency) * FRate div Frequency);
+  end;
 end;
 
 function TPCMAudioOutput.SetPaused(Value: Boolean): Boolean;
 begin
-  Result := (FAudio <> nil) and FAudio.SetPaused(Value)
+  if FAudio = nil then
+    Exit(False);
+  RefreshSilentOutput;
+  if not FSilent then
+  begin
+    Result := FAudio.SetPaused(Value);
+    if Result or not Value then
+      FPaused := Value;
+    Exit;
+  end;
+  if Value <> FPaused then
+  begin
+    FSilentPlayed := SilentPlayedFrames;
+    FSilentStartedAt := TStopwatch.GetTimeStamp;
+    FPaused := Value;
+  end;
+  Result := True;
 end;
 
 function TPCMAudioOutput.BufferedFrames: Integer;
 begin
-  Result := 0;
-  if FAudio <> nil then
-  begin
-    Result := FAudio.QueueState.QueuedBlocks * 1024 + FPendingFrames;
-    if FAudio.Error <> '' then
-      raise EPlayerError.Create('PCM audio: ' + FAudio.Error);
-  end;
+  if FAudio = nil then
+    Exit(0);
+  RefreshSilentOutput;
+  if FSilent then
+    Exit(FSilentSubmitted - SilentPlayedFrames + FPendingFrames);
+  Result := FAudio.QueueState.QueuedBlocks * 1024 + FPendingFrames;
+  if FAudio.Error <> '' then
+    raise EPlayerError.Create('PCM audio: ' + FAudio.Error);
 end;
 
 function TPCMAudioOutput.PlayedFrames(out Frames: Int64): Boolean;
@@ -153,6 +271,12 @@ begin
   Result := False;
   if FAudio = nil then
     Exit;
+  RefreshSilentOutput;
+  if FSilent then
+  begin
+    Frames := FPlayed + FSilentTotal + SilentPlayedFrames;
+    Exit(True);
+  end;
   State := FAudio.QueueState;
   if FAudio.Error <> '' then
     raise EPlayerError.Create('PCM audio: ' + FAudio.Error);
@@ -160,9 +284,8 @@ begin
     Exit;
   Inc(FPlayed, Int64((UInt64(State.PlayedSamples) + UInt64($100000000) - UInt64(FLastPlayed)) and UInt64($FFFFFFFF)));
   FLastPlayed := State.PlayedSamples;
-  Frames := FPlayed;
+  Frames := FPlayed + FSilentTotal;
   Result := True;
 end;
 
 end.
-

@@ -124,6 +124,12 @@
         <Cfg_2>true</Cfg_2>
         <Base>true</Base>
     </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Linux64' and '$(Cfg_2)'=='true') or '$(Cfg_2_Linux64)'!=''">
+        <Cfg_2_Linux64>true</Cfg_2_Linux64>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
     <PropertyGroup Condition="('$(Platform)'=='OSX64' and '$(Cfg_2)'=='true') or '$(Cfg_2_OSX64)'!=''">
         <Cfg_2_OSX64>true</Cfg_2_OSX64>
         <CfgParent>Cfg_2</CfgParent>
@@ -348,6 +354,11 @@
     <PropertyGroup Condition="'$(Cfg_2_iOSDevice64)'!=''">
         <BT_BuildType>Debug</BT_BuildType>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Linux64)'!=''">
+        <Debugger_Launcher>/usr/bin/gnome-terminal -- &quot;%debuggee%&quot;</Debugger_Launcher>
+        <Manifest_File>(None)</Manifest_File>
+        <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_OSX64)'!=''">
         <BT_BuildType>Debug</BT_BuildType>
     </PropertyGroup>
@@ -361,6 +372,9 @@
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <BT_BuildType>Debug</BT_BuildType>
+        <VerInfo_Locale>1049</VerInfo_Locale>
+        <Icon_MainIcon>Assets\Night.ico</Icon_MainIcon>
+        <Icns_MainIcns>$(ProjectName).Artwork\Windows\AppIcon.icns</Icns_MainIcns>
     </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
@@ -421,6 +435,7 @@
         <DCCReference Include="..\Source\FMXAudio.Opus.pas"/>
         <DCCReference Include="..\Dependencies\PCMAudio\PCM.Audio.Backend.pas"/>
         <DCCReference Include="..\Dependencies\PCMAudio\PCM.Audio.Factory.pas"/>
+        <DCCReference Include="..\Dependencies\PCMAudio\PCM.Audio.Platform.pas"/>
         <DCCReference Include="..\Dependencies\PCMAudio\PCM.Audio.pas"/>
         <DCCReference Include="..\Source\FMXAudio.Player.pas"/>
         <DCCReference Include="..\Source\FMXAudio.Sources.ADTS.pas"/>
@@ -453,6 +468,8 @@
         <DCCReference Include="..\Source\ui\FMXAudio.UI.Artwork.pas"/>
         <DCCReference Include="..\Source\ui\FMXAudio.UI.OS.pas"/>
         <DCCReference Include="..\Source\ui\FMXAudio.UI.Player.pas"/>
+        <DCCReference Include="..\Dependencies\PCMAudio\PCM.Audio.EndpointPlayback.pas"/>
+        <DCCReference Include="..\Dependencies\PCMAudio\PCM.Audio.Null.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -950,6 +967,12 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
+                <DeployFile LocalName="Linux64\Release\AudioDemo" Configuration="Release" Class="ProjectOutput">
+                    <Platform Name="Linux64">
+                        <RemoteName>AudioDemo</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
                 <DeployFile LocalName="Win32\Debug\AudioDemo.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
                         <RemoteName>AudioDemo.exe</RemoteName>
@@ -957,6 +980,12 @@
                     </Platform>
                 </DeployFile>
                 <DeployFile LocalName="Win64\Debug\AudioDemo.exe" Configuration="Debug" Class="ProjectOutput">
+                    <Platform Name="Win64">
+                        <RemoteName>AudioDemo.exe</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Win64\Release\AudioDemo.exe" Configuration="Release" Class="ProjectOutput">
                     <Platform Name="Win64">
                         <RemoteName>AudioDemo.exe</RemoteName>
                         <Overwrite>true</Overwrite>

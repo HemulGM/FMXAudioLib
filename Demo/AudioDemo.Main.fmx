@@ -6588,6 +6588,28 @@
                 OnChange = TrackBarVolumeChange
               end
             end
+            object LayoutAudioBackend: TLayout
+              Align = Top
+              Size.Height = 36.0
+              Size.PlatformDefault = False
+              Position.Y = 484.0
+              Visible = False
+              object ComboBoxAudioBackend: TComboBox
+                Align = Right
+                Size.Width = 136.0
+                Size.PlatformDefault = False
+                ItemHeight = 36.0
+                ListBoxResource = 'nightcombolist'
+                DropDownKind = Custom
+                StyleLookup = 'nightcombo'
+                OnChange = AudioBackendChange
+              end
+              object LabelAudioBackend: TLabel
+                Align = Client
+                StyleLookup = 'nightsection'
+                Text = 'Audio backend'
+              end
+            end
             object LayoutSpectrum: TLayout
               Align = Top
               Size.Height = 144.0

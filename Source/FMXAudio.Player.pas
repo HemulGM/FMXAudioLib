@@ -4,7 +4,7 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
-  FMXAudio.Types, FMXAudio.Sources, FMXAudio.Engine, FMXAudio.Network;
+  FMXAudio.Types, FMXAudio.Sources, FMXAudio.Engine, FMXAudio.Network, PCM.Audio;
 
 type
   TAudioTransitionOptions = record
@@ -20,7 +20,7 @@ type
   TAudioPlayer = class
   private
     type
-      TKind = (OpenURL, OpenFile, OpenMemoryFile, OpenStream, OpenSource, Play, Pause, Stop, Seek, Close, Volume, Options);
+      TKind = (OpenURL, OpenFile, OpenMemoryFile, OpenStream, OpenSource, Play, Pause, Stop, Seek, Close, Volume, Options, Backend);
 
       TCommand = record
         Kind: TKind;
@@ -32,6 +32,7 @@ type
         Position: Int64;
         Options: TAudioTransitionOptions;
         OpenSequence: UInt64;
+        BackendKind: TPCMAudioBackendKind;
       end;
 
       TWorker = class(TThread)
@@ -57,6 +58,7 @@ type
     FAutoPlay: Boolean;
     FRequestedPause: Boolean;
     FVolume: Single;
+    FBackendKind: TPCMAudioBackendKind;
     FError: string;
     FNextOpenSequence, FOpenSequence: UInt64;
     function Post(const Command: TCommand): UInt64;
@@ -84,6 +86,7 @@ type
     procedure Seek(Time: Int64);
     procedure Close;
     procedure SetVolume(Value: Single);
+    procedure SetBackend(Kind: TPCMAudioBackendKind);
     function Snapshot: TAudioSnapshot;
     property Transitions: TAudioTransitionOptions read GetTransitions write SetTransitions;
   end;
@@ -344,6 +347,16 @@ begin
   Post(Command);
 end;
 
+procedure TAudioPlayer.SetBackend(Kind: TPCMAudioBackendKind);
+var
+  Command: TCommand;
+begin
+  Command := Default(TCommand);
+  Command.Kind := TKind.Backend;
+  Command.BackendKind := Kind;
+  Post(Command);
+end;
+
 function TAudioPlayer.Snapshot: TAudioSnapshot;
 begin
   FLock.Acquire;
@@ -376,6 +389,7 @@ begin
         FPending := TAudioEngine.Create(FOutputFactory);
         FPendingFileName := Command.FileName;
         FPending.SetVolume(FVolume);
+        FPending.SetBackend(FBackendKind);
         if FOptions.Enabled then
           FPending.SetFadeIn(FOptions.FadeInMilliseconds);
         FAutoPlay := Command.AutoPlay;
@@ -446,6 +460,16 @@ begin
           FPending.SetVolume(FVolume);
         for Voice in FRetiring do
           Voice.SetVolume(FVolume);
+      end;
+    TKind.Backend:
+      begin
+        FBackendKind := Command.BackendKind;
+        if FCurrent <> nil then
+          FCurrent.SetBackend(FBackendKind);
+        if FPending <> nil then
+          FPending.SetBackend(FBackendKind);
+        for Voice in FRetiring do
+          Voice.SetBackend(FBackendKind);
       end;
     TKind.Options:
       begin

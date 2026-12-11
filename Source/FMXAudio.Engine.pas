@@ -7,7 +7,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
   FMXAudio.Types, FMXAudio.Sources, FMXAudio.Network, FMXAudio.Sources.Network,
-  FMXAudio.Playlists;
+  FMXAudio.Playlists, PCM.Audio;
 
 type
   TAudioOutputFactory = reference to function: IAudioOutput;
@@ -18,6 +18,8 @@ type
     State: TPlayerState;
     Position, Duration: Int64;
     Error: string;
+    BackendKind: TPCMAudioBackendKind;
+    BackendSelectionError: string;
     IsNetwork, Seekable: Boolean;
     Network: TAudioNetworkSnapshot;
     FileName: string; // Track identity supplied by TAudioPlayer.
@@ -49,6 +51,7 @@ type
         Seek,
         Close,
         Volume,
+        Backend,
         FadeInSettings,
         FadeOutStop
         );
@@ -61,6 +64,7 @@ type
         Source: IAudioSource;
         Position: Int64;
         AutoPlay: Boolean;
+        BackendKind: TPCMAudioBackendKind;
       end;
 
       TWorker = class(TThread)
@@ -90,6 +94,7 @@ type
     FNetworkAutoPlay, FNetworkBufferPaused: Boolean;
     FNetworkOptions: TAudioNetworkOptions;
     FOutput: IAudioOutput;
+    FBackendKind: TPCMAudioBackendKind;
     FState: TPlayerState;
     FRate, FChannels: Integer;
     FClock, FBase, FStartedAt, FLastEnd, FOrigin: Int64;
@@ -105,7 +110,9 @@ type
     procedure Handle(const Command: TCommand);
     procedure ReleaseMedia;
     procedure SetState(Value: TPlayerState);
+    procedure ResetOutput(Time: Int64);
     procedure MoveTo(Time: Int64);
+    procedure ChangeBackend(Kind: TPCMAudioBackendKind);
     procedure UpdateClock;
     procedure CaptureVisualization(const Frame: TAudioFrame);
     function ProcessAudio: Boolean;
@@ -127,6 +134,7 @@ type
     procedure Seek(Time: Int64);
     procedure Close;
     procedure SetVolume(Value: Single);
+    procedure SetBackend(Kind: TPCMAudioBackendKind);
     procedure SetFadeIn(DurationMilliseconds: Integer);
     procedure FadeOutAndStop(DurationMilliseconds: Integer);
     function Snapshot: TAudioSnapshot;
@@ -366,6 +374,16 @@ begin
   PostSimple(TCommandKind.Volume, Round(Value * 1000000));
 end;
 
+procedure TAudioEngine.SetBackend(Kind: TPCMAudioBackendKind);
+var
+  Command: TCommand;
+begin
+  Command := Default(TCommand);
+  Command.Kind := TCommandKind.Backend;
+  Command.BackendKind := Kind;
+  Post(Command);
+end;
+
 function TAudioEngine.Snapshot: TAudioSnapshot;
 begin
   FLock.Acquire;
@@ -423,16 +441,15 @@ begin
   end;
 end;
 
-procedure TAudioEngine.MoveTo(Time: Int64);
+procedure TAudioEngine.ResetOutput(Time: Int64);
 begin
-  FClock := EnsureRange(Time, Int64(0), FSource.Duration);
   if FOutput <> nil then
     FOutput.Clear;
   FOutput := nil;
-  FSource.Seek(FClock);
-  FBase := FClock;
-  FLastEnd := FClock;
-  FDecodedEnd := FClock;
+  FClock := Time;
+  FBase := Time;
+  FLastEnd := Time;
+  FDecodedEnd := Time;
   FDecoded.Clear;
   FVisualizationStart := 0;
   FVisualizationEnd := 0;
@@ -441,16 +458,50 @@ begin
   try
     FSnapshot.VisualizationRate := 0;
     FSnapshot.Visualization := Default(TAudioVisualization);
+    FSnapshot.BackendKind := TPCMAudioBackendKind.Auto;
+    FSnapshot.BackendSelectionError := '';
   finally
     FLock.Release;
   end;
   FStarted := False;
   FEOF := False;
   FDeviceClock := False;
+  FNetworkBufferPaused := False;
+  FStartedAt := TStopwatch.GetTimeStamp;
+end;
+
+procedure TAudioEngine.MoveTo(Time: Int64);
+begin
+  ResetOutput(EnsureRange(Time, Int64(0), FSource.Duration));
+  FSource.Seek(FClock);
   FStopping := False;
   FFadeInPosition := 0;
   FFadeOutPosition := 0;
-  FStartedAt := TStopwatch.GetTimeStamp;
+  SetState(FState);
+end;
+
+procedure TAudioEngine.ChangeBackend(Kind: TPCMAudioBackendKind);
+begin
+  if Assigned(FOutputFactory) or (Kind = FBackendKind) then
+    Exit;
+  FBackendKind := Kind;
+  if (FOutput = nil) or not (FState in [TPlayerState.Playing, TPlayerState.Paused]) then
+    Exit;
+
+  UpdateClock;
+  if FNetwork <> nil then
+  begin
+    try
+      FSource.Seek(FClock);
+    except
+      on E: EPlayerUnsupported do
+        FClock := FLastEnd; // Live history was already evicted. Resume from the next frame.
+    end;
+  end
+  else
+    FSource.Seek(FClock);
+
+  ResetOutput(FClock);
   SetState(FState);
 end;
 
@@ -633,6 +684,8 @@ begin
         ReleaseMedia;
         SetState(TPlayerState.Closed)
       end;
+    TCommandKind.Backend:
+      ChangeBackend(Command.BackendKind);
     TCommandKind.Volume:
       FVolume := Command.Position / 1000000;
     TCommandKind.FadeInSettings:
@@ -748,6 +801,7 @@ var
   Gain: Double;
   Control: IAudioOutputPlaybackControl;
   Drain: IAudioOutputDrain;
+  PCMOutput: TPCMAudioOutput;
   Paused, HaveFrame: Boolean;
   NetworkResult: TNetworkReadResult;
 begin
@@ -816,13 +870,29 @@ begin
   if not FStarted then
   begin
     Frame := FDecoded.Peek;
+    PCMOutput := nil;
     if Assigned(FOutputFactory) then
       FOutput := FOutputFactory()
     else
-      FOutput := TPCMAudioOutput.Create;
+    begin
+      PCMOutput := TPCMAudioOutput.Create(FBackendKind);
+      FOutput := PCMOutput;
+    end;
     if FOutput = nil then
       raise EPlayerError.Create('Audio output factory returned nil');
     FOutput.Open(Frame.SampleRate, Frame.Channels);
+    if PCMOutput <> nil then
+    begin
+      var ActiveBackend := PCMOutput.BackendKind;
+      var SelectionError := PCMOutput.SelectionError;
+      FLock.Acquire;
+      try
+        FSnapshot.BackendKind := ActiveBackend;
+        FSnapshot.BackendSelectionError := SelectionError;
+      finally
+        FLock.Release;
+      end;
+    end;
     FRate := Frame.SampleRate;
     FChannels := Frame.Channels;
     FOrigin := Frame.PTS;

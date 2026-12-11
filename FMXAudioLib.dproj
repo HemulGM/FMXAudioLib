@@ -209,10 +209,14 @@
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Apple.AudioQueue.pas" />
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Backend.pas" />
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Factory.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Platform.pas" />
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Linux.Alsa.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Linux.PulseAudio.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.EndpointPlayback.pas" />
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Null.pas" />
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.pas" />
         <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Windows.MMSystem.pas" />
+        <DCCReference Include="Dependencies\PCMAudio\PCM.Audio.Windows.DirectSound.pas" />
         <DCCReference Include="Source\FMXAudio.Sources.MP4.pas" />
         <DCCReference Include="Source\FMXAudio.Sources.pas" />
         <DCCReference Include="Source\FMXAudio.Sources.PCM.pas" />

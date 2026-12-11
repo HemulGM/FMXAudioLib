@@ -64,6 +64,7 @@ uses
   FMXAudio.Opus in '..\Source\FMXAudio.Opus.pas',
   PCM.Audio.Backend in '..\Dependencies\PCMAudio\PCM.Audio.Backend.pas',
   PCM.Audio.Factory in '..\Dependencies\PCMAudio\PCM.Audio.Factory.pas',
+  PCM.Audio.Platform in '..\Dependencies\PCMAudio\PCM.Audio.Platform.pas',
   PCM.Audio in '..\Dependencies\PCMAudio\PCM.Audio.pas',
   FMXAudio.Player in '..\Source\FMXAudio.Player.pas',
   FMXAudio.Sources.ADTS in '..\Source\FMXAudio.Sources.ADTS.pas',
@@ -95,7 +96,9 @@ uses
   FMXAudio.WMA.VoiceTables in '..\Source\FMXAudio.WMA.VoiceTables.pas',
   FMXAudio.UI.Artwork in '..\Source\ui\FMXAudio.UI.Artwork.pas',
   FMXAudio.UI.OS in '..\Source\ui\FMXAudio.UI.OS.pas',
-  FMXAudio.UI.Player in '..\Source\ui\FMXAudio.UI.Player.pas';
+  FMXAudio.UI.Player in '..\Source\ui\FMXAudio.UI.Player.pas',
+  PCM.Audio.EndpointPlayback in '..\Dependencies\PCMAudio\PCM.Audio.EndpointPlayback.pas',
+  PCM.Audio.Null in '..\Dependencies\PCMAudio\PCM.Audio.Null.pas';
 
 {$R *.res}
 
@@ -111,7 +114,7 @@ begin
     {$ENDIF}
     Application.Initialize;
     Application.CreateForm(TFormAudioDemo, FormAudioDemo);
-    Application.Run;
+  Application.Run;
   except
     on E: Exception do
     begin
